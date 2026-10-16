@@ -5408,14 +5408,7 @@ extern __bank0 __bit __powerdown;
 extern __bank0 __bit __timeout;
 # 29 "D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\\pic\\include\\xc.h" 2 3
 # 4 "./adc.h" 2
-
-
-
-
-
-
-
-
+# 16 "./adc.h"
 void ADC_Init(void);
 uint16_t ADC_Read(uint8_t channel);
 # 2 "adc.c" 2

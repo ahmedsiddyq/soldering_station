@@ -121,7 +121,7 @@ void main(void)
             {
                 /* Display set temperature */
 
-                display_write_number(srt_temp);
+                display_write_number(srt_temp+8000);
             }
         }
 

@@ -5572,7 +5572,7 @@ void UART_Write16String(uint16_t value, const char *str);
 # 42 "./header.h" 2
 
 # 1 "./adc.h" 1
-# 12 "./adc.h"
+# 16 "./adc.h"
 void ADC_Init(void);
 uint16_t ADC_Read(uint8_t channel);
 # 43 "./header.h" 2
@@ -5597,9 +5597,6 @@ void PWM_SetDuty(uint16_t permille);
 
 
 int32_t i_PID = 0;
-
-
-
 
 
 
@@ -5707,7 +5704,7 @@ void main(void)
 
 
     uint16_t srt_temp =
-        (uint16_t)((ADC_Read(4) * 351UL) / 553UL);
+        (uint16_t)(((ADC_Read(4)+200) * 351UL) / 553UL);
 
     uint16_t oldsrt_temp = srt_temp;
 
@@ -5724,7 +5721,7 @@ void main(void)
 
 
         srt_temp =
-            (uint16_t)((ADC_Read(4) * 351UL) / 553UL);
+            (uint16_t)(((ADC_Read(4)+200) * 351UL) / 553UL);
 
 
 
@@ -5778,7 +5775,7 @@ void main(void)
             {
 
 
-                display_write_number(srt_temp);
+                display_write_number(srt_temp+8000);
             }
         }
 

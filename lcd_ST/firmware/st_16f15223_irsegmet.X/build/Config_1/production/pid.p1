@@ -1,6 +1,6 @@
 Version 4.0 HI-TECH Software Intermediate Code
-"13 ./adc.h
-[; ;./adc.h: 13: uint16_t ADC_Read(uint8_t channel);
+"17 ./adc.h
+[; ;./adc.h: 17: uint16_t ADC_Read(uint8_t channel);
 [v _ADC_Read `(us ~T0 @X0 0 ef1`uc ]
 "8 ./pwm.h
 [; ;./pwm.h: 8: void PWM_SetDuty(uint16_t permille);
@@ -518,9 +518,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _temp_now `l ~T0 @X0 1 a ]
 [e = _temp_now -> _tempNa `l ]
 "4
-[; ;pid.c: 4: int32_t set_now = (int32_t)ADC_Read(4);
+[; ;pid.c: 4: int32_t set_now = (int32_t)(ADC_Read(4)+200);
 [v _set_now `l ~T0 @X0 1 a ]
-[e = _set_now -> ( _ADC_Read (1 -> -> 4 `i `uc `l ]
+[e = _set_now -> + -> ( _ADC_Read (1 -> -> 4 `i `uc `ui -> -> 200 `i `ui `l ]
 "6
 [; ;pid.c: 6: int32_t err = set_now - temp_now;
 [v _err `l ~T0 @X0 1 a ]
