@@ -5436,7 +5436,7 @@ void tempSit(uint16_t tempNa);
 
 void tempSit(uint16_t tempNa){
 int32_t temp_now = (int32_t)tempNa;
-int32_t set_now = (int32_t)(ADC_Read(4)+200);
+int32_t set_now = (int32_t)(((ADC_Read(4) * 35U) / 45U) + 200U);
 
 int32_t err = set_now - temp_now;
 

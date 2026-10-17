@@ -5704,7 +5704,7 @@ void main(void)
 
 
     uint16_t srt_temp =
-        (uint16_t)(((ADC_Read(4)+200) * 351UL) / 553UL);
+        (uint16_t)(((((ADC_Read(4) * 35U) / 45U) + 200U) * 351UL) / 553UL);
 
     uint16_t oldsrt_temp = srt_temp;
 
@@ -5721,7 +5721,7 @@ void main(void)
 
 
         srt_temp =
-            (uint16_t)(((ADC_Read(4)+200) * 351UL) / 553UL);
+            (uint16_t)(((((ADC_Read(4) * 35U) / 45U) + 200U) * 351UL) / 553UL);
 
 
 

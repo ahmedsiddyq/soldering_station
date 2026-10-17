@@ -872,7 +872,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 "52
 [; ;main.c: 52:     uint16_t srt_temp =
 [v _srt_temp `us ~T0 @X0 1 a ]
-[e = _srt_temp -> / * -> + -> ( _ADC_Read (1 -> -> 4 `i `uc `ui -> -> 200 `i `ui `ul -> 351 `ul -> 553 `ul `us ]
+[e = _srt_temp -> / * -> + / * -> ( _ADC_Read (1 -> -> 4 `i `uc `ui -> 35 `ui -> 45 `ui -> 200 `ui `ul -> 351 `ul -> 553 `ul `us ]
 "55
 [; ;main.c: 55:     uint16_t oldsrt_temp = srt_temp;
 [v _oldsrt_temp `us ~T0 @X0 1 a ]
@@ -889,7 +889,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "69
 [; ;main.c: 69:         srt_temp =
-[e = _srt_temp -> / * -> + -> ( _ADC_Read (1 -> -> 4 `i `uc `ui -> -> 200 `i `ui `ul -> 351 `ul -> 553 `ul `us ]
+[e = _srt_temp -> / * -> + / * -> ( _ADC_Read (1 -> -> 4 `i `uc `ui -> 35 `ui -> 45 `ui -> 200 `ui `ul -> 351 `ul -> 553 `ul `us ]
 "77
 [; ;main.c: 77:         if (pid_en)
 [e $ ! != -> _pid_en `i -> 0 `i 472  ]

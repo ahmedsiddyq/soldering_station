@@ -19,6 +19,8 @@
 [v ___lwmod __lwmod `(ui  1 e 2 0 ]
 "10 C:\Program Files\Microchip\xc8\v2.41\pic\sources\c99\common\sprcadd.c
 [v ___fladd __fladd `(d  1 e 4 0 ]
+"15 C:\Program Files\Microchip\xc8\v2.41\pic\sources\c99\common\Umul16.c
+[v ___wmul __wmul `(ui  1 e 2 0 ]
 "15 C:\Program Files\Microchip\xc8\v2.41\pic\sources\c99\common\Umul32.c
 [v ___lmul __lmul `(ul  1 e 4 0 ]
 "4 C:\Program Files\Microchip\xc8\v2.41\pic\sources\c99\common\Umul8_16.c
@@ -560,24 +562,34 @@
 [v _tempSit tempSit `(v  1 e 1 0 ]
 {
 "6
-[v tempSit@err err `l  1 a 4 54 ]
+[v tempSit@err err `l  1 a 4 68 ]
 "26
-[v tempSit@duty duty `l  1 a 4 50 ]
+[v tempSit@duty duty `l  1 a 4 64 ]
 "11
-[v tempSit@duty_check duty_check `l  1 a 4 46 ]
+[v tempSit@duty_check duty_check `l  1 a 4 60 ]
 "8
-[v tempSit@p p `l  1 a 4 42 ]
+[v tempSit@p p `l  1 a 4 56 ]
 "25
-[v tempSit@iterm iterm `l  1 a 4 38 ]
+[v tempSit@iterm iterm `l  1 a 4 52 ]
 "10
-[v tempSit@iterm_now iterm_now `l  1 a 4 34 ]
+[v tempSit@iterm_now iterm_now `l  1 a 4 48 ]
 "4
-[v tempSit@set_now set_now `l  1 a 4 30 ]
+[v tempSit@set_now set_now `l  1 a 4 44 ]
 "3
-[v tempSit@temp_now temp_now `l  1 a 4 26 ]
+[v tempSit@temp_now temp_now `l  1 a 4 40 ]
 "2
-[v tempSit@tempNa tempNa `us  1 p 2 20 ]
+[v tempSit@tempNa tempNa `us  1 p 2 34 ]
 "35
+} 0
+"15 C:\Program Files\Microchip\xc8\v2.41\pic\sources\c99\common\Umul16.c
+[v ___wmul __wmul `(ui  1 e 2 0 ]
+{
+"17
+[v ___wmul@product product `ui  1 a 2 24 ]
+"15
+[v ___wmul@multiplier multiplier `ui  1 p 2 20 ]
+[v ___wmul@multiplicand multiplicand `ui  1 p 2 22 ]
+"53
 } 0
 "5 C:\Program Files\Microchip\xc8\v2.41\pic\sources\c99\common\aldiv.c
 [v ___aldiv __aldiv `(l  1 e 4 0 ]
@@ -623,19 +635,19 @@
 [v _display_write_number display_write_number `(a  1 e 1 0 ]
 {
 "107
-[v display_write_number@isLast isLast `a  1 a 1 8 ]
+[v display_write_number@isLast isLast `a  1 a 1 41 ]
 "106
-[v display_write_number@i_670 i `uc  1 a 1 14 ]
+[v display_write_number@i_670 i `uc  1 a 1 47 ]
 "99
-[v display_write_number@i i `c  1 a 1 13 ]
+[v display_write_number@i i `c  1 a 1 46 ]
 "98
-[v display_write_number@digits digits `[4]uc  1 a 4 4 ]
+[v display_write_number@digits digits `[4]uc  1 a 4 37 ]
 "104
-[v display_write_number@ok ok `a  1 a 1 12 ]
+[v display_write_number@ok ok `a  1 a 1 45 ]
 "105
-[v display_write_number@leading leading `a  1 a 1 9 ]
+[v display_write_number@leading leading `a  1 a 1 42 ]
 "94
-[v display_write_number@value value `us  1 p 2 2 ]
+[v display_write_number@value value `us  1 p 2 34 ]
 "116
 } 0
 "72
@@ -666,12 +678,12 @@
 [v ___lwdiv __lwdiv `(ui  1 e 2 0 ]
 {
 "10
-[v ___lwdiv@quotient quotient `ui  1 a 2 5 ]
+[v ___lwdiv@quotient quotient `ui  1 a 2 31 ]
 "11
-[v ___lwdiv@counter counter `uc  1 a 1 7 ]
+[v ___lwdiv@counter counter `uc  1 a 1 33 ]
 "5
-[v ___lwdiv@divisor divisor `ui  1 p 2 0 ]
-[v ___lwdiv@dividend dividend `ui  1 p 2 2 ]
+[v ___lwdiv@divisor divisor `ui  1 p 2 26 ]
+[v ___lwdiv@dividend dividend `ui  1 p 2 28 ]
 "30
 } 0
 "59 C:\Users\siddyq\OneDrive\project\solder_staion\lcd_ST\firmware\st_16f15223_irsegmet.X\display.c

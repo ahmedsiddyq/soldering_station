@@ -518,9 +518,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _temp_now `l ~T0 @X0 1 a ]
 [e = _temp_now -> _tempNa `l ]
 "4
-[; ;pid.c: 4: int32_t set_now = (int32_t)(ADC_Read(4)+200);
+[; ;pid.c: 4: int32_t set_now = (int32_t)(((ADC_Read(4) * 35U) / 45U) + 200U);
 [v _set_now `l ~T0 @X0 1 a ]
-[e = _set_now -> + -> ( _ADC_Read (1 -> -> 4 `i `uc `ui -> -> 200 `i `ui `l ]
+[e = _set_now -> + / * -> ( _ADC_Read (1 -> -> 4 `i `uc `ui -> 35 `ui -> 45 `ui -> 200 `ui `l ]
 "6
 [; ;pid.c: 6: int32_t err = set_now - temp_now;
 [v _err `l ~T0 @X0 1 a ]
