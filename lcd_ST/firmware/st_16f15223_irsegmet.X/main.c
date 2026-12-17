@@ -208,7 +208,7 @@ void main(void)
                Set temperature changed significantly
                ====================================== */
 
-            if (dtt > 20)
+            if (dtt > 10)
             {
                 oldsrt_temp = srt_temp;
 
