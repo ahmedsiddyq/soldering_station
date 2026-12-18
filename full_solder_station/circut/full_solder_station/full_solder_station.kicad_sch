@@ -3267,6 +3267,12 @@
 		(uuid "0e509102-7984-4657-8ed9-ee686f188e8c")
 	)
 	(junction
+		(at 76.2 88.9)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "154293f5-dde2-4cf2-883c-27727dd19f22")
+	)
+	(junction
 		(at 46.99 48.26)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3313,6 +3319,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "994301b9-e97e-4211-b7d8-10540333ad09")
+	)
+	(junction
+		(at 76.2 96.52)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a957a982-868e-454f-af0f-4050a3416726")
 	)
 	(junction
 		(at 92.71 135.89)
@@ -3598,6 +3610,16 @@
 	)
 	(wire
 		(pts
+			(xy 71.12 88.9) (xy 76.2 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5048b71d-ed04-4ca0-9a13-2657b71a7e74")
+	)
+	(wire
+		(pts
 			(xy 46.99 49.53) (xy 46.99 48.26)
 		)
 		(stroke
@@ -3698,6 +3720,16 @@
 	)
 	(wire
 		(pts
+			(xy 71.12 96.52) (xy 76.2 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "873d909d-0d1d-4e75-8f84-901e8edb5f83")
+	)
+	(wire
+		(pts
 			(xy 92.71 140.97) (xy 91.44 140.97)
 		)
 		(stroke
@@ -3705,6 +3737,16 @@
 			(type default)
 		)
 		(uuid "87d33e55-0595-48e6-b2d0-c129669f5a7c")
+	)
+	(wire
+		(pts
+			(xy 76.2 96.52) (xy 81.28 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8a08e745-1cbc-4f33-bd12-a24166bbafba")
 	)
 	(wire
 		(pts
@@ -3768,6 +3810,16 @@
 	)
 	(wire
 		(pts
+			(xy 76.2 97.79) (xy 76.2 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6c496b3-84cd-413e-b3bb-0d13ad2003b3")
+	)
+	(wire
+		(pts
 			(xy 152.4 153.67) (xy 91.44 153.67)
 		)
 		(stroke
@@ -3818,6 +3870,16 @@
 	)
 	(wire
 		(pts
+			(xy 76.2 86.36) (xy 76.2 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c9e33b0c-5d34-48c9-ae5c-78db8eee2f68")
+	)
+	(wire
+		(pts
 			(xy 91.44 163.83) (xy 214.63 163.83)
 		)
 		(stroke
@@ -3865,6 +3927,16 @@
 			(type default)
 		)
 		(uuid "e95deaf0-bc4c-4f38-bfc9-7c8609a21240")
+	)
+	(wire
+		(pts
+			(xy 76.2 88.9) (xy 81.28 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "efd36cce-bdf3-429c-ac26-d2fa8a45a195")
 	)
 	(wire
 		(pts
@@ -4486,7 +4558,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_DIP:DIP-24_W7.62mm_SMDSocket_SmallPads"
 			(at 80.01 152.4 0)
 			(effects
 				(font
@@ -5642,6 +5714,210 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:C")
+		(at 81.28 92.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "88e77969-8fca-486e-a800-241b0797c1ab")
+		(property "Reference" "C3"
+			(at 85.09 91.4399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2uf"
+			(at 85.09 93.9799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+			(at 82.2452 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 81.28 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 81.28 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "06e80056-bd76-4920-a325-dfe7f124f36b")
+		)
+		(pin "2"
+			(uuid "a7bfebee-3f61-441a-989b-d8018668f11c")
+		)
+		(instances
+			(project "full_solder_station"
+				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 71.12 92.71 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "90eeaf89-e9e5-4879-ad20-e99d40cb8291")
+		(property "Reference" "C8"
+			(at 74.93 91.4399 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nf"
+			(at 63.5 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+			(at 72.0852 96.52 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 71.12 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 71.12 92.71 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "742e26d5-9a3a-44ca-9882-3423dde80bee")
+		)
+		(pin "2"
+			(uuid "c2ac9c32-a3b7-4571-b39e-d79a2bd0932e")
+		)
+		(instances
+			(project "full_solder_station"
+				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5"
+					(reference "C8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+24V")
+		(at 76.2 86.36 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "9562c363-3f13-4696-811b-04993e99eb87")
+		(property "Reference" "#PWR0102"
+			(at 76.2 90.17 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "+24V"
+			(at 74.93 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 76.2 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+24V\""
+			(at 76.2 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "afba516c-4cb6-4c7b-8517-c7255d118c53")
+		)
+		(instances
+			(project "full_solder_station"
+				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5"
+					(reference "#PWR0102")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Display_Character:CA56-12CGKWA")
 		(at 120.65 140.97 0)
 		(unit 1)
@@ -5734,6 +6010,72 @@
 			(project ""
 				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5"
 					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 76.2 97.79 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "985d4d74-d040-4ea9-a8af-319359d59c36")
+		(property "Reference" "#PWR016"
+			(at 76.2 104.14 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 76.2 102.87 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 76.2 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 76.2 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 76.2 97.79 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "5fafaeca-ac2d-4d63-a3bd-d5445819c4a2")
+		)
+		(instances
+			(project "full_solder_station"
+				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5"
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
@@ -5974,7 +6316,7 @@
 				)
 			)
 		)
-		(property "Footprint" "SSOP20_SS_MCH"
+		(property "Footprint" "PIC16F15243:SSOP20_SS_MCH"
 			(at 105.41 50.8 0)
 			(effects
 				(font

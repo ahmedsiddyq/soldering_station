@@ -2,7 +2,7 @@
 	(version 20250114)
 	(generator "eeschema")
 	(generator_version "9.0")
-	(uuid "497c53ab-c1b2-4bf8-91ca-5c702e0e050c")
+	(uuid "75a07dd7-6a58-4fee-86f9-d53c1b42d744")
 	(paper "A4")
 	(lib_symbols
 		(symbol "Amplifier_Operational:LM358"
@@ -1897,15 +1897,16 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Transistor_FET:Si4162DY"
+		(symbol "Transistor_FET:AO3400A"
 			(pin_names
+				(offset 0)
 				(hide yes)
 			)
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "Q"
-				(at 5.08 2.54 0)
+				(at 5.08 1.905 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1913,7 +1914,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "Si4162DY"
+			(property "Value" "AO3400A"
 				(at 5.08 0 0)
 				(effects
 					(font
@@ -1922,7 +1923,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
 				(at 5.08 -1.905 0)
 				(effects
 					(font
@@ -1933,7 +1934,7 @@
 					(hide yes)
 				)
 			)
-			(property "Datasheet" "http://www.vishay.com/docs/68967/si4162dy.pdf"
+			(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
 				(at 5.08 -3.81 0)
 				(effects
 					(font
@@ -1943,7 +1944,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "19.3A Id, 30V Vds, TrenchFET N-Channel Power MOSFET, SO-8"
+			(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1961,7 +1962,7 @@
 					(hide yes)
 				)
 			)
-			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm*"
+			(property "ki_fp_filters" "SOT?23*"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1970,7 +1971,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "Si4162DY_0_1"
+			(symbol "AO3400A_0_1"
 				(polyline
 					(pts
 						(xy 0.254 1.905) (xy 0.254 -1.905)
@@ -2114,7 +2115,7 @@
 				)
 				(polyline
 					(pts
-						(xy 2.794 0.508) (xy 2.921 0.381) (xy 3.683 0.381) (xy 3.81 0.254)
+						(xy 2.921 0.381) (xy 3.683 0.381)
 					)
 					(stroke
 						(width 0)
@@ -2137,104 +2138,11 @@
 					)
 				)
 			)
-			(symbol "Si4162DY_1_1"
+			(symbol "AO3400A_1_1"
 				(pin input line
 					(at -5.08 0 0)
 					(length 2.54)
 					(name "G"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 5.08 270)
-					(length 2.54)
-					(name "D"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 5.08 270)
-					(length 2.54)
-					(hide yes)
-					(name "D"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 5.08 270)
-					(length 2.54)
-					(hide yes)
-					(name "D"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 5.08 270)
-					(length 2.54)
-					(hide yes)
-					(name "D"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 2.54 -5.08 90)
-					(length 2.54)
-					(name "S"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2250,17 +2158,16 @@
 					)
 				)
 				(pin passive line
-					(at 2.54 -5.08 90)
+					(at 2.54 5.08 270)
 					(length 2.54)
-					(hide yes)
-					(name "S"
+					(name "D"
 						(effects
 							(font
 								(size 1.27 1.27)
 							)
 						)
 					)
-					(number "2"
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2271,7 +2178,6 @@
 				(pin passive line
 					(at 2.54 -5.08 90)
 					(length 2.54)
-					(hide yes)
 					(name "S"
 						(effects
 							(font
@@ -2279,7 +2185,7 @@
 							)
 						)
 					)
-					(number "3"
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2996,10 +2902,10 @@
 		(uuid "3b1a8985-0265-41d1-9d91-ca952853599d")
 	)
 	(junction
-		(at 106.68 86.36)
+		(at 102.87 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "60ad3d7f-fdb2-47d2-b8c3-36fbb7c3b7d8")
+		(uuid "485278af-9955-4789-bd68-aa7449bcbfa7")
 	)
 	(junction
 		(at 189.23 30.48)
@@ -3020,12 +2926,6 @@
 		(uuid "6e348333-7035-43d3-a5f5-5a0ef5e7185e")
 	)
 	(junction
-		(at 123.19 92.71)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "6fe79353-f911-42be-ad9e-6a531bb7e313")
-	)
-	(junction
 		(at 85.09 135.89)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3036,6 +2936,18 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "890770b9-40e1-41de-b45b-c5e4511ab703")
+	)
+	(junction
+		(at 86.36 128.27)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "98bc59f7-032f-4738-87e9-00328f2e1205")
+	)
+	(junction
+		(at 123.19 92.71)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "aa67a1d4-d353-47f4-9a93-a532f83c1bea")
 	)
 	(junction
 		(at 85.09 128.27)
@@ -3185,16 +3097,6 @@
 	)
 	(wire
 		(pts
-			(xy 107.95 92.71) (xy 106.68 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2af9c76c-5e2b-4071-8465-2f93f3636a60")
-	)
-	(wire
-		(pts
 			(xy 123.19 71.12) (xy 123.19 78.74)
 		)
 		(stroke
@@ -3202,26 +3104,6 @@
 			(type default)
 		)
 		(uuid "30df6bda-e57b-4b8b-9e61-4e215ca5c593")
-	)
-	(wire
-		(pts
-			(xy 114.3 78.74) (xy 123.19 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "30e23d0e-25a9-482f-b75e-3d4309bcc826")
-	)
-	(wire
-		(pts
-			(xy 115.57 92.71) (xy 123.19 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3228d8e3-103a-49b4-a974-32d2689566b9")
 	)
 	(wire
 		(pts
@@ -3235,6 +3117,16 @@
 	)
 	(wire
 		(pts
+			(xy 102.87 86.36) (xy 119.38 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "428a7b3d-6417-43d3-bef1-d7f0d6835a01")
+	)
+	(wire
+		(pts
 			(xy 128.27 99.06) (xy 123.19 99.06)
 		)
 		(stroke
@@ -3245,7 +3137,7 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 83.82) (xy 106.68 86.36)
+			(xy 102.87 83.82) (xy 102.87 86.36)
 		)
 		(stroke
 			(width 0)
@@ -3262,16 +3154,6 @@
 			(type default)
 		)
 		(uuid "481d498b-9ed8-42f7-a919-1e6a7c0ab559")
-	)
-	(wire
-		(pts
-			(xy 106.68 86.36) (xy 119.38 86.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "484bbdd3-1f1a-4532-99a1-f2ba515ab1b7")
 	)
 	(wire
 		(pts
@@ -3295,7 +3177,7 @@
 	)
 	(wire
 		(pts
-			(xy 245.11 121.92) (xy 243.84 121.92)
+			(xy 247.65 114.3) (xy 246.38 114.3)
 		)
 		(stroke
 			(width 0)
@@ -3345,7 +3227,17 @@
 	)
 	(wire
 		(pts
-			(xy 102.87 78.74) (xy 106.68 78.74)
+			(xy 86.36 128.27) (xy 87.63 128.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55da36a4-1f99-44ec-8a15-7312ea3e91ad")
+	)
+	(wire
+		(pts
+			(xy 102.87 78.74) (xy 109.22 78.74)
 		)
 		(stroke
 			(width 0)
@@ -3362,16 +3254,6 @@
 			(type default)
 		)
 		(uuid "5a7b27f0-37a2-40f6-944f-46fac5d9a51f")
-	)
-	(wire
-		(pts
-			(xy 102.87 83.82) (xy 106.68 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5a820bf8-0f32-4512-9024-4954f27f84f8")
 	)
 	(wire
 		(pts
@@ -3405,7 +3287,7 @@
 	)
 	(wire
 		(pts
-			(xy 85.09 128.27) (xy 87.63 128.27)
+			(xy 85.09 128.27) (xy 86.36 128.27)
 		)
 		(stroke
 			(width 0)
@@ -3472,6 +3354,16 @@
 			(type default)
 		)
 		(uuid "8c8ba473-a793-484b-b724-5bd604da83a5")
+	)
+	(wire
+		(pts
+			(xy 102.87 92.71) (xy 106.68 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "91e27b4a-aab5-45fb-aaea-1564d86000e9")
 	)
 	(wire
 		(pts
@@ -3545,16 +3437,6 @@
 	)
 	(wire
 		(pts
-			(xy 123.19 87.63) (xy 123.19 92.71)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b2df38a9-dc03-44f2-bec9-6dee7fd3deb5")
-	)
-	(wire
-		(pts
 			(xy 224.79 138.43) (xy 224.79 139.7)
 		)
 		(stroke
@@ -3605,13 +3487,23 @@
 	)
 	(wire
 		(pts
-			(xy 245.11 120.65) (xy 245.11 121.92)
+			(xy 247.65 113.03) (xy 247.65 114.3)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "d059cafa-de2e-44de-9f86-066deca54dbc")
+	)
+	(wire
+		(pts
+			(xy 123.19 87.63) (xy 123.19 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d07632eb-98f2-43aa-9f6e-9b763f84eeda")
 	)
 	(wire
 		(pts
@@ -3665,6 +3557,16 @@
 	)
 	(wire
 		(pts
+			(xy 116.84 78.74) (xy 123.19 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f02855f6-dd73-4e08-ac7d-a9034cec0cd3")
+	)
+	(wire
+		(pts
 			(xy 113.03 124.46) (xy 116.84 124.46)
 		)
 		(stroke
@@ -3675,7 +3577,17 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 92.71) (xy 106.68 86.36)
+			(xy 114.3 92.71) (xy 123.19 92.71)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f91434af-bf10-4744-9232-87965312ea59")
+	)
+	(wire
+		(pts
+			(xy 102.87 92.71) (xy 102.87 86.36)
 		)
 		(stroke
 			(width 0)
@@ -4037,7 +3949,7 @@
 	)
 	(global_label "fan+"
 		(shape input)
-		(at 243.84 121.92 180)
+		(at 246.38 114.3 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4047,7 +3959,7 @@
 		)
 		(uuid "dc7c3437-c4ec-4f6e-820f-783041118b4c")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 236.2587 121.92 0)
+			(at 238.7987 114.3 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4351,97 +4263,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_FET:Si4162DY")
-		(at 222.25 133.35 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "28c7f505-53cc-44d7-9ee2-275b694b7296")
-		(property "Reference" "Q1"
-			(at 228.6 132.0799 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "Si4162DY"
-			(at 228.6 134.6199 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
-			(at 227.33 135.255 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.vishay.com/docs/68967/si4162dy.pdf"
-			(at 227.33 137.16 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-		(property "Description" "19.3A Id, 30V Vds, TrenchFET N-Channel Power MOSFET, SO-8"
-			(at 222.25 133.35 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "6"
-			(uuid "52d0e312-5470-4ac4-a23c-e1788a12cb38")
-		)
-		(pin "4"
-			(uuid "ca966138-049c-45da-bf34-2cae110f28a6")
-		)
-		(pin "1"
-			(uuid "a2f09b0f-894d-4df2-913f-eed90b0dc5a0")
-		)
-		(pin "8"
-			(uuid "a3902cd7-7064-45e0-af34-d32b336878df")
-		)
-		(pin "7"
-			(uuid "f61e179c-cf72-43d4-a04f-63fc16457a8e")
-		)
-		(pin "3"
-			(uuid "80d676f8-0b70-468f-9c78-b1f81d8b50db")
-		)
-		(pin "2"
-			(uuid "efce913e-6064-4d03-837b-a07f8c5efb65")
-		)
-		(pin "5"
-			(uuid "28b170b4-2b90-4317-9308-e171d877a943")
-		)
-		(instances
-			(project "full_solder_station"
-				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
-					(reference "Q1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 185.42 60.96 0)
 		(unit 1)
@@ -4649,7 +4470,7 @@
 	)
 	(symbol
 		(lib_id "power:VCC")
-		(at 245.11 120.65 0)
+		(at 247.65 113.03 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4658,7 +4479,7 @@
 		(fields_autoplaced yes)
 		(uuid "3b8e32e9-61ad-4d3c-9797-fbc4e2f880ad")
 		(property "Reference" "#PWR031"
-			(at 245.11 124.46 0)
+			(at 247.65 116.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4667,7 +4488,7 @@
 			)
 		)
 		(property "Value" "+24V"
-			(at 245.11 115.57 0)
+			(at 247.65 107.95 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4675,7 +4496,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 245.11 120.65 0)
+			(at 247.65 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4684,7 +4505,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 245.11 120.65 0)
+			(at 247.65 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4693,7 +4514,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 245.11 120.65 0)
+			(at 247.65 113.03 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4979,6 +4800,74 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 113.03 78.74 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "44c22c48-1f22-4213-b102-cf06bc1a2788")
+		(property "Reference" "R14"
+			(at 113.03 72.39 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "360 0.5w"
+			(at 113.03 74.93 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0309_L9.0mm_D3.2mm_P12.70mm_Horizontal"
+			(at 113.03 80.518 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 113.03 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 113.03 78.74 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "7d59a24f-3a46-4eae-b6dc-cab3673f6b33")
+		)
+		(pin "2"
+			(uuid "c18ab296-f5d7-45fc-952d-05c22d1595ce")
+		)
+		(instances
+			(project "full_solder_station"
+				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
+					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 85.09 132.08 0)
 		(unit 1)
@@ -5140,7 +5029,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
 			(at 80.01 80.518 90)
 			(effects
 				(font
@@ -5277,7 +5166,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Capacitor_THT:C_Disc_D6.0mm_W4.4mm_P5.00mm"
 			(at 135.5852 88.9 0)
 			(effects
 				(font
@@ -5321,74 +5210,6 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 110.49 78.74 90)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "63f83eb8-7797-43db-be47-81aa3710a956")
-		(property "Reference" "R17"
-			(at 110.49 72.39 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "360"
-			(at 110.49 74.93 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 110.49 80.518 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 110.49 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 110.49 78.74 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "25c5fbc8-f1fb-434f-9aca-455f3800fca2")
-		)
-		(pin "2"
-			(uuid "0029f4e2-ca93-4359-8689-9552c0a23e30")
-		)
-		(instances
-			(project ""
-				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
-					(reference "R17")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
 		(at 134.62 74.93 180)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5412,7 +5233,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0414_L11.9mm_D4.5mm_P15.24mm_Horizontal"
 			(at 136.398 74.93 90)
 			(effects
 				(font
@@ -5480,7 +5301,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_DIP:DIP-6_W7.62mm"
 			(at 90.17 86.36 0)
 			(effects
 				(font
@@ -5605,7 +5426,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 111.76 92.71 90)
+		(at 110.49 92.71 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5613,23 +5434,23 @@
 		(dnp no)
 		(uuid "7184049b-f6f6-49a8-b779-d87624ab4cd3")
 		(property "Reference" "R18"
-			(at 107.95 96.52 90)
+			(at 106.68 96.52 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "360"
-			(at 113.03 96.52 90)
+		(property "Value" "360 0.5w"
+			(at 115.57 96.52 90)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Footprint" ""
-			(at 111.76 94.488 90)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0309_L9.0mm_D3.2mm_P12.70mm_Horizontal"
+			(at 110.49 94.488 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5638,7 +5459,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 111.76 92.71 0)
+			(at 110.49 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5647,7 +5468,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 111.76 92.71 0)
+			(at 110.49 92.71 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5698,7 +5519,7 @@
 				(hide yes)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Package_TO_SOT_SMD:TO-263-3_TabPin2"
 			(at 125.095 83.185 90)
 			(effects
 				(font
@@ -5905,7 +5726,7 @@
 				)
 			)
 		)
-		(property "Footprint" ""
+		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"
 			(at 242.57 81.28 0)
 			(effects
 				(font
@@ -6727,6 +6548,82 @@
 		)
 	)
 	(symbol
+		(lib_id "Transistor_FET:AO3400A")
+		(at 222.25 133.35 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f3866c87-21cb-427b-9d49-22dff53c6991")
+		(property "Reference" "Q3"
+			(at 228.6 132.0799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AO3400A"
+			(at 228.6 134.6199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23_Handsoldering"
+			(at 227.33 135.255 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf"
+			(at 227.33 137.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+				(hide yes)
+			)
+		)
+		(property "Description" "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23"
+			(at 222.25 133.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "2767c03a-d66a-4478-b952-12ae8e4fb711")
+		)
+		(pin "1"
+			(uuid "60c98ae7-3001-41be-83d1-7e0ac460c673")
+		)
+		(pin "3"
+			(uuid "63b1f06a-d4d0-4dc2-9492-a1bbac7d267e")
+		)
+		(instances
+			(project "full_solder_station"
+				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
+					(reference "Q3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Connector:Conn_01x03_Pin")
 		(at 212.09 58.42 180)
 		(unit 1)
@@ -6791,6 +6688,72 @@
 			(project "full_solder_station"
 				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
 					(reference "J13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 86.36 128.27 180)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "fea1db97-53d3-4963-a287-0afb556de51e")
+		(property "Reference" "#PWR028"
+			(at 86.36 121.92 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 86.36 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 86.36 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 86.36 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 86.36 128.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "6daca4f4-ac86-44cb-8a82-d81563a2b85a")
+		)
+		(instances
+			(project "full_solder_station"
+				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
