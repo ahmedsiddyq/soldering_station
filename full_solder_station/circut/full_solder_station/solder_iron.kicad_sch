@@ -2,7 +2,7 @@
 	(version 20250114)
 	(generator "eeschema")
 	(generator_version "9.0")
-	(uuid "3cf90eda-1c38-4a21-85d1-f70404750093")
+	(uuid "f1611411-d73d-4f22-abcb-883a4ad1f59b")
 	(paper "A4")
 	(lib_symbols
 		(symbol "Amplifier_Operational:LM358"
