@@ -2,7 +2,7 @@
 	(version 20250114)
 	(generator "eeschema")
 	(generator_version "9.0")
-	(uuid "4438b971-f3f2-4ae4-8b8d-8f8a6a3dd14d")
+	(uuid "8f534ba7-3cee-4a71-8e87-dd2f7c5119ae")
 	(paper "A4")
 	(lib_symbols
 		(symbol "Amplifier_Operational:LM358"
@@ -3537,7 +3537,7 @@
 			)
 		)
 	)
-	(global_label "current"
+	(global_label "coil_temp"
 		(shape input)
 		(at 124.46 132.08 0)
 		(fields_autoplaced yes)
@@ -3549,7 +3549,7 @@
 		)
 		(uuid "158d3f34-9261-43f7-a046-7f8e204c2af1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 134.2185 132.08 0)
+			(at 136.577 132.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
