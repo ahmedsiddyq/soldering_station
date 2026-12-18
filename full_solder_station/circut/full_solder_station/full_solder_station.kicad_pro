@@ -412,6 +412,14 @@
     [
       "43a4b625-c447-4290-8e5f-8f72247bfdb5",
       "Root"
+    ],
+    [
+      "88fca9b5-1b56-4949-826c-7447cfac21aa",
+      "hotair"
+    ],
+    [
+      "2abcebb2-a4ea-4364-b98e-2f375ba7d2b9",
+      "solder_iron"
     ]
   ],
   "text_variables": {}
