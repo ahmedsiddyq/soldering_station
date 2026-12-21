@@ -621,6 +621,10 @@
     [
       "2abcebb2-a4ea-4364-b98e-2f375ba7d2b9",
       "solder_iron"
+    ],
+    [
+      "fbfc89e7-5ce3-4791-9035-4e8c896898b9",
+      "display"
     ]
   ],
   "text_variables": {}
