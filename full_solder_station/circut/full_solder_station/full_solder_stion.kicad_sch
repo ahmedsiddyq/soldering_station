@@ -3887,6 +3887,30 @@
 			)
 		)
 	)
+	(global_label "hall_sensor"
+		(shape input)
+		(at 247.65 83.82 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1bc08669-0037-4725-a08c-fe0bddbde7ea")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 261.4602 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "thermocpl+"
 		(shape input)
 		(at 81.28 135.89 180)
@@ -3908,6 +3932,30 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "thermocpl+"
+		(shape input)
+		(at 247.65 88.9 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "29303df9-86d8-45e3-8b81-946b485a66ef")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 261.7022 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)
@@ -4140,54 +4188,6 @@
 		(uuid "b71d5557-2ad1-47fe-979f-9108d083af47")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 148.007 92.71 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "thermocpl+"
-		(shape input)
-		(at 247.65 83.82 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "bfea66f8-042e-4456-ac62-bb53aa5cba82")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 261.7022 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "hall_sensor"
-		(shape input)
-		(at 247.65 88.9 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "d40881bf-bdea-4ed7-98e3-1998bfc9a3d7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 261.4602 88.9 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

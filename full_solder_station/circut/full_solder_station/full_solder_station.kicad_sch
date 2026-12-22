@@ -2383,6 +2383,54 @@
 			)
 		)
 	)
+	(global_label "heater_coil_en"
+		(shape input)
+		(at 120.65 96.52 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "0d87c419-f78a-44df-8ce4-07b95f4ffbf6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 103.9973 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(global_label "heater_gate"
+		(shape input)
+		(at 196.85 114.3 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1122ca77-283b-41aa-8205-946586426a37")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 210.9022 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "PGC"
 		(shape input)
 		(at 248.92 114.3 180)
@@ -2479,9 +2527,9 @@
 			)
 		)
 	)
-	(global_label "TEMP"
+	(global_label "hall_sensor"
 		(shape input)
-		(at 120.65 96.52 180)
+		(at 120.65 106.68 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2489,9 +2537,9 @@
 			)
 			(justify right)
 		)
-		(uuid "6847150b-5be7-4aa2-b887-c0dd8c549510")
+		(uuid "4934a1ca-832b-484d-b141-0708e7393d29")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 112.8268 96.52 0)
+			(at 106.8398 106.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2503,9 +2551,9 @@
 			)
 		)
 	)
-	(global_label "heater_coil_en"
+	(global_label "TEMP"
 		(shape input)
-		(at 120.65 109.22 180)
+		(at 120.65 111.76 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2513,9 +2561,9 @@
 			)
 			(justify right)
 		)
-		(uuid "6ac97353-db13-492b-84c4-34d111fd8560")
+		(uuid "4d183e4f-09d2-4250-82ab-de1f9a190763")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 103.9973 109.22 0)
+			(at 112.8268 111.76 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2599,6 +2647,30 @@
 			)
 		)
 	)
+	(global_label "fan_gate"
+		(shape input)
+		(at 196.85 116.84 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "aa3682d1-0691-498f-b1ab-bc38a40fc4ec")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 207.9388 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "coil_temp_set"
 		(shape input)
 		(at 120.65 114.3 180)
@@ -2612,54 +2684,6 @@
 		(uuid "c85d4ac1-8b75-46ca-a6ce-038544f0fbe8")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 104.723 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "fan_gate"
-		(shape input)
-		(at 120.65 111.76 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "ccac7ac9-9e79-4ae3-a756-841978184568")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 109.5612 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "coil_temp"
-		(shape input)
-		(at 120.65 104.14 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "d57a8f3a-4bf9-46be-addb-d34987cbe414")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 108.533 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2743,30 +2767,6 @@
 			)
 		)
 	)
-	(global_label "heater_gate"
-		(shape input)
-		(at 196.85 114.3 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "ead39610-bd9f-4a7d-9b48-4cdcff780495")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 210.9022 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(global_label "PGD"
 		(shape input)
 		(at 248.92 116.84 180)
@@ -2812,6 +2812,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "coil_temp"
+		(shape input)
+		(at 120.65 99.06 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f36db9d5-fa8a-4799-bb13-2f949088ddf2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 108.533 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
