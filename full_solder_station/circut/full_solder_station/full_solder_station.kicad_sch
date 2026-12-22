@@ -2287,6 +2287,30 @@
 		)
 		(uuid "efd36cce-bdf3-429c-ac26-d2fa8a45a195")
 	)
+	(global_label "sda"
+		(shape input)
+		(at 196.85 109.22 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "00e312d2-0ecc-4d55-9c19-023a4be8707e")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 203.1613 109.22 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "PGD"
 		(shape input)
 		(at 196.85 96.52 0)
@@ -2356,30 +2380,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "temp_set"
-		(shape input)
-		(at 120.65 99.06 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "17c2b79c-665d-4e8e-9458-2861e9de568b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 109.1982 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
@@ -2479,30 +2479,6 @@
 			)
 		)
 	)
-	(global_label "scl"
-		(shape input)
-		(at 196.85 109.22 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "51f114f7-5179-4fc8-9129-736fa11f5fdd")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 202.6171 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(global_label "TEMP"
 		(shape input)
 		(at 120.65 96.52 180)
@@ -2551,6 +2527,30 @@
 			)
 		)
 	)
+	(global_label "temp_set"
+		(shape input)
+		(at 196.85 106.68 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7296a7a5-e5c8-460a-82fb-aee7be14f421")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 208.3018 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "PGC"
 		(shape input)
 		(at 196.85 99.06 0)
@@ -2575,30 +2575,6 @@
 			)
 		)
 	)
-	(global_label "heater_gate"
-		(shape input)
-		(at 120.65 106.68 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "7c8eea7b-bdfc-4b68-bf19-cb08e33f2793")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 106.5978 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "VPP"
 		(shape input)
 		(at 248.92 124.46 180)
@@ -2620,30 +2596,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-			)
-		)
-	)
-	(global_label "sda"
-		(shape input)
-		(at 196.85 106.68 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "bcb12748-759e-4bb2-a826-46ddcbc82672")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 203.1613 106.68 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 			)
 		)
 	)
@@ -2791,6 +2743,30 @@
 			)
 		)
 	)
+	(global_label "heater_gate"
+		(shape input)
+		(at 196.85 114.3 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ead39610-bd9f-4a7d-9b48-4cdcff780495")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 210.9022 114.3 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "PGD"
 		(shape input)
 		(at 248.92 116.84 180)
@@ -2812,6 +2788,30 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+	)
+	(global_label "scl"
+		(shape input)
+		(at 196.85 111.76 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "f320f285-856d-4164-ae48-73574613e956")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 202.6171 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)
