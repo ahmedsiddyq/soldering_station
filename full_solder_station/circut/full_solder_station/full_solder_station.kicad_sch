@@ -3882,7 +3882,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Connector:NS-Tech_Grove_1x04_P2mm_Vertical"
+		(property "Footprint" "Connector:FanPinHeader_1x04_P2.54mm_Vertical"
 			(at 245.11 99.06 0)
 			(hide yes)
 			(show_name no)
