@@ -3317,6 +3317,16 @@
 	)
 	(wire
 		(pts
+			(xy 83.82 83.82) (xy 87.63 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b14aa38-0f9c-4b3b-83b7-13068cc6a2cf")
+	)
+	(wire
+		(pts
 			(xy 123.19 71.12) (xy 123.19 78.74)
 		)
 		(stroke
@@ -3324,16 +3334,6 @@
 			(type default)
 		)
 		(uuid "30df6bda-e57b-4b8b-9e61-4e215ca5c593")
-	)
-	(wire
-		(pts
-			(xy 71.12 78.74) (xy 76.2 78.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "415fc235-0ffe-4231-b5da-2481364f49a7")
 	)
 	(wire
 		(pts
@@ -3577,6 +3577,16 @@
 	)
 	(wire
 		(pts
+			(xy 87.63 77.47) (xy 87.63 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8cdcbb16-4192-48fb-8f7d-29d6246d45ad")
+	)
+	(wire
+		(pts
 			(xy 102.87 92.71) (xy 106.68 92.71)
 		)
 		(stroke
@@ -3624,16 +3634,6 @@
 			(type default)
 		)
 		(uuid "a4e1e0fa-cca8-4ecd-b6a6-cb1eed73e9b1")
-	)
-	(wire
-		(pts
-			(xy 87.63 85.09) (xy 87.63 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ac65ae71-917a-4ff4-954d-b14d6571e973")
 	)
 	(wire
 		(pts
@@ -3747,13 +3747,13 @@
 	)
 	(wire
 		(pts
-			(xy 83.82 78.74) (xy 87.63 78.74)
+			(xy 71.12 83.82) (xy 76.2 83.82)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "d93d616f-87f9-400b-93bc-6c389bac2107")
+		(uuid "d6144d16-0666-4fa8-afd5-a281b1de2fb0")
 	)
 	(wire
 		(pts
@@ -3876,30 +3876,6 @@
 		(uuid "158d3f34-9261-43f7-a046-7f8e204c2af1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 136.577 132.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "hall_sensor"
-		(shape input)
-		(at 247.65 83.82 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "1bc08669-0037-4725-a08c-fe0bddbde7ea")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 261.4602 83.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4127,6 +4103,30 @@
 			)
 		)
 	)
+	(global_label "hall_sensor"
+		(shape input)
+		(at 247.65 91.44 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "959c0016-7548-4172-acb5-e99a2fe2d967")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 261.4602 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "fan-"
 		(shape input)
 		(at 247.65 81.28 0)
@@ -4151,30 +4151,6 @@
 			)
 		)
 	)
-	(global_label "heater_coil_en"
-		(shape input)
-		(at 71.12 78.74 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "a1ceb1df-23fa-4517-8adb-8a2ff06ecc3b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 54.4673 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
 	(global_label "heater_ac2"
 		(shape input)
 		(at 134.62 92.71 0)
@@ -4196,6 +4172,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "heater_coil_en"
+		(shape input)
+		(at 71.12 83.82 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c0388538-a1e2-41f6-8907-262feca08be2")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 54.4673 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -4642,6 +4642,85 @@
 			(project "full_solder_station"
 				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
 					(reference "C12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 87.63 77.47 0)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2cbe2d94-b7e0-473d-859d-9748d9ee956b")
+		(property "Reference" "#PWR034"
+			(at 87.63 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 87.63 72.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 87.63 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 87.63 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 87.63 77.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "bd96ffab-43cd-47a2-92e7-66a41b925057")
+		)
+		(instances
+			(project "full_solder_station"
+				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -5440,86 +5519,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 80.01 78.74 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "5b951805-b458-4b15-897d-2aa8b95120fc")
-		(property "Reference" "R20"
-			(at 80.01 72.39 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "330"
-			(at 80.01 74.93 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
-			(at 80.01 80.518 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 80.01 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Resistor"
-			(at 80.01 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a5810f60-82ca-479f-ac05-872d42d6795e")
-		)
-		(pin "2"
-			(uuid "8f966b35-58dd-4216-93d7-28332708b109")
-		)
-		(instances
-			(project "full_solder_station"
-				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
-					(reference "R20")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:VCC")
 		(at 193.04 35.56 180)
 		(unit 1)
@@ -5682,6 +5681,87 @@
 	)
 	(symbol
 		(lib_id "Device:R")
+		(at 80.01 83.82 90)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "63035f4b-083d-4efd-8744-bf390a89f5f0")
+		(property "Reference" "R20"
+			(at 80.01 90.17 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "330"
+			(at 80.01 87.63 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric_Pad1.30x1.75mm_HandSolder"
+			(at 80.01 82.042 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 80.01 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 80.01 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "edf00e89-3380-4f8c-81e2-41a4b9a3de27")
+		)
+		(pin "2"
+			(uuid "d39ae7ae-1e8f-4b9c-91ae-9ef5c3bf68f9")
+		)
+		(instances
+			(project "full_solder_station"
+				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
+					(reference "R20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
 		(at 134.62 74.93 180)
 		(unit 1)
 		(body_style 1)
@@ -5754,101 +5834,6 @@
 			(project "full_solder_station"
 				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
 					(reference "R19")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Relay_SolidState:MOC3063M")
-		(at 95.25 81.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "6b19d909-05cc-4c23-ac2a-d03754e09860")
-		(property "Reference" "U5"
-			(at 95.25 72.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "MOC3063M"
-			(at 95.25 74.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_DIP:DIP-6_W7.62mm"
-			(at 90.17 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(italic yes)
-				)
-				(justify left)
-			)
-		)
-		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/MOC3163M-D.pdf"
-			(at 95.25 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Description" "Zero Cross Opto-Triac, Vdrm 600V, Ift 5mA, DIP6"
-			(at 95.25 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "3"
-			(uuid "85db6110-8615-49aa-a1f1-59eebc7713f6")
-		)
-		(pin "2"
-			(uuid "587c2f6a-b6bf-4b7e-ae26-120ea7cb482e")
-		)
-		(pin "4"
-			(uuid "c08cb021-bcbd-41f0-bd3f-22091bff7413")
-		)
-		(pin "5"
-			(uuid "e6bce117-ddc2-4d69-9827-237f92dce92c")
-		)
-		(pin "1"
-			(uuid "6e2ad414-a718-4fd0-8e9e-3245cf6d593c")
-		)
-		(pin "6"
-			(uuid "c2edaf19-0e17-4316-9b13-36b355aa8d6a")
-		)
-		(instances
-			(project "full_solder_station"
-				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
-					(reference "U5")
 					(unit 1)
 				)
 			)
@@ -6169,6 +6154,102 @@
 			(project "full_solder_station"
 				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
 					(reference "#PWR038")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Relay_SolidState:MOC3063M")
+		(at 95.25 81.28 0)
+		(mirror x)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "85ff1ae5-daac-490b-9e40-97acf1cca37c")
+		(property "Reference" "U5"
+			(at 95.25 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MOC3063M"
+			(at 95.25 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_DIP:DIP-6_W7.62mm"
+			(at 90.17 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" "https://www.onsemi.com/pub/Collateral/MOC3163M-D.pdf"
+			(at 95.25 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "Zero Cross Opto-Triac, Vdrm 600V, Ift 5mA, DIP6"
+			(at 95.25 81.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "1ac666dd-7173-4edb-8ddf-50fb92d1ed8e")
+		)
+		(pin "2"
+			(uuid "32406ce6-ba0d-4fa1-adca-eab795c66379")
+		)
+		(pin "4"
+			(uuid "d43cebdd-4180-4b2e-a563-71ce96c9e34e")
+		)
+		(pin "5"
+			(uuid "01844b3e-9e26-45eb-be81-262af2e0c191")
+		)
+		(pin "1"
+			(uuid "c4c4843b-6dfa-43d0-b19f-6e2060b43874")
+		)
+		(pin "6"
+			(uuid "0631e480-380c-452d-a31f-83236de0ef40")
+		)
+		(instances
+			(project "full_solder_station"
+				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
+					(reference "U5")
 					(unit 1)
 				)
 			)
@@ -7085,84 +7166,6 @@
 			(project "full_solder_station"
 				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
 					(reference "RV2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 87.63 85.09 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "f075df5b-0dc0-499b-a4e5-cf14cbdcdb51")
-		(property "Reference" "#PWR034"
-			(at 87.63 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 87.63 90.17 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 87.63 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 87.63 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 87.63 85.09 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "16c99962-4057-498d-b113-e37728deac4e")
-		)
-		(instances
-			(project "full_solder_station"
-				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
-					(reference "#PWR034")
 					(unit 1)
 				)
 			)
