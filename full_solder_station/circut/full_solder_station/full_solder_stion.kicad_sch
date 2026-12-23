@@ -499,7 +499,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector:Conn_01x08_Pin"
+		(symbol "Connector:Conn_01x05_Pin"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -510,7 +510,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
-				(at 0 10.16 0)
+				(at 0 7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -519,8 +519,8 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x08_Pin"
-				(at 0 -12.7 0)
+			(property "Value" "Conn_01x05_Pin"
+				(at 0 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -551,7 +551,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x08, script generated"
+			(property "Description" "Generic connector, single row, 01x05, script generated"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -594,18 +594,7 @@
 					)
 				)
 			)
-			(symbol "Conn_01x08_Pin_1_1"
-				(rectangle
-					(start 0.8636 7.747)
-					(end 0 7.493)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
+			(symbol "Conn_01x05_Pin_1_1"
 				(rectangle
 					(start 0.8636 5.207)
 					(end 0 4.953)
@@ -659,40 +648,6 @@
 					)
 					(fill
 						(type outline)
-					)
-				)
-				(rectangle
-					(start 0.8636 -7.493)
-					(end 0 -7.747)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start 0.8636 -10.033)
-					(end 0 -10.287)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 7.62) (xy 0.8636 7.62)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
 					)
 				)
 				(polyline
@@ -755,32 +710,8 @@
 						(type none)
 					)
 				)
-				(polyline
-					(pts
-						(xy 1.27 -7.62) (xy 0.8636 -7.62)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 1.27 -10.16) (xy 0.8636 -10.16)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
 				(pin passive line
-					(at 5.08 7.62 180)
+					(at 5.08 5.08 180)
 					(length 3.81)
 					(name "Pin_1"
 						(effects
@@ -798,7 +729,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 5.08 180)
+					(at 5.08 2.54 180)
 					(length 3.81)
 					(name "Pin_2"
 						(effects
@@ -816,7 +747,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 2.54 180)
+					(at 5.08 0 180)
 					(length 3.81)
 					(name "Pin_3"
 						(effects
@@ -834,7 +765,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 0 180)
+					(at 5.08 -2.54 180)
 					(length 3.81)
 					(name "Pin_4"
 						(effects
@@ -852,7 +783,7 @@
 					)
 				)
 				(pin passive line
-					(at 5.08 -2.54 180)
+					(at 5.08 -5.08 180)
 					(length 3.81)
 					(name "Pin_5"
 						(effects
@@ -862,60 +793,6 @@
 						)
 					)
 					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -5.08 180)
-					(length 3.81)
-					(name "Pin_6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "6"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -7.62 180)
-					(length 3.81)
-					(name "Pin_7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "7"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -10.16 180)
-					(length 3.81)
-					(name "Pin_8"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -3815,54 +3692,6 @@
 		)
 		(uuid "fa58196d-e3fa-43e9-8f94-4cd0bd4d415b")
 	)
-	(global_label "heater_ac1"
-		(shape input)
-		(at 247.65 73.66 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "024b88f0-4972-40d7-9c73-e7af5636f7e4")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 261.037 73.66 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "heater_ac2"
-		(shape input)
-		(at 247.65 76.2 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "06fb71cc-e48e-4d4b-a3c1-30dfcf05fb83")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 261.037 76.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(global_label "coil_temp"
 		(shape input)
 		(at 124.46 132.08 0)
@@ -3911,30 +3740,6 @@
 			)
 		)
 	)
-	(global_label "thermocpl+"
-		(shape input)
-		(at 247.65 88.9 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "29303df9-86d8-45e3-8b81-946b485a66ef")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 261.7022 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(global_label "heater_ac1"
 		(shape input)
 		(at 128.27 99.06 0)
@@ -3948,6 +3753,54 @@
 		(uuid "52277589-fe2c-49b9-a06b-fd96b65c8235")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 141.657 99.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "heater_ac2"
+		(shape input)
+		(at 245.11 55.88 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "54d0c637-af13-455f-85d9-91fd305b124d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 258.497 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "thermocpl-"
+		(shape input)
+		(at 243.84 82.55 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5597e415-9718-4379-9dbc-a276dc9b7453")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 257.8922 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4055,9 +3908,9 @@
 			)
 		)
 	)
-	(global_label "thermocpl-"
+	(global_label "fan+"
 		(shape input)
-		(at 247.65 86.36 0)
+		(at 243.84 77.47 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -4065,9 +3918,9 @@
 			)
 			(justify left)
 		)
-		(uuid "86138d88-3bed-4cb4-95ed-4cde9bf2c752")
+		(uuid "7d616e3b-ec21-4e5b-bb1f-7b047d4be849")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 261.7022 86.36 0)
+			(at 251.4213 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4100,54 +3953,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-			)
-		)
-	)
-	(global_label "hall_sensor"
-		(shape input)
-		(at 247.65 91.44 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "959c0016-7548-4172-acb5-e99a2fe2d967")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 261.4602 91.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "fan-"
-		(shape input)
-		(at 247.65 81.28 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "9b19f0b9-a68f-4bf4-9381-31d5c5e4804f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 255.2313 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 			)
 		)
 	)
@@ -4199,6 +4004,102 @@
 			)
 		)
 	)
+	(global_label "heater_ac1"
+		(shape input)
+		(at 245.11 53.34 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c8057391-ca40-4e85-8b43-e7ec580f4270")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 258.497 53.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "thermocpl+"
+		(shape input)
+		(at 243.84 85.09 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d22bd3c6-7cb3-4fd0-8d1f-e867b486e467")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 257.8922 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "hall_sensor"
+		(shape input)
+		(at 243.84 87.63 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "d25f1adb-53d6-4cd0-a15e-a56a13236e67")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 257.6502 87.63 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(global_label "fan-"
+		(shape input)
+		(at 243.84 80.01 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "dc2638a9-0542-4a12-9785-c47df5ab123b")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 251.4213 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "fan+"
 		(shape input)
 		(at 246.38 114.3 180)
@@ -4220,30 +4121,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-			)
-		)
-	)
-	(global_label "fan+"
-		(shape input)
-		(at 247.65 78.74 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "dfc5d27c-6931-4c76-89cc-8febb8bb300b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 255.2313 78.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 			)
 		)
 	)
@@ -5519,6 +5396,87 @@
 		)
 	)
 	(symbol
+		(lib_id "Connector:Screw_Terminal_01x02")
+		(at 240.03 55.88 180)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4ff096ba-87a7-4cc6-a814-9baff1fcb91e")
+		(property "Reference" "J14"
+			(at 237.49 55.8801 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Screw_Terminal_01x02"
+			(at 254 41.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "TerminalBlock:TerminalBlock_MaiXu_MX126-5.0-02P_1x02_P5.00mm"
+			(at 240.03 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 240.03 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 240.03 55.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "a40c0722-22b7-4242-a9d3-f443f9e49490")
+		)
+		(pin "1"
+			(uuid "5ea8d15d-93f9-4041-9c49-3ee1455625d6")
+		)
+		(instances
+			(project "full_solder_station"
+				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
+					(reference "J14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:VCC")
 		(at 193.04 35.56 180)
 		(unit 1)
@@ -5834,6 +5792,95 @@
 			(project "full_solder_station"
 				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
 					(reference "R19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Conn_01x05_Pin")
+		(at 238.76 82.55 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7157550b-da96-44a1-afe2-c42d1b0de1b7")
+		(property "Reference" "J15"
+			(at 239.395 72.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Conn_01x05_Pin"
+			(at 239.395 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_Molex:Molex_KK-254_AE-6410-05A_1x05_P2.54mm_Vertical"
+			(at 238.76 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 238.76 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x05, script generated"
+			(at 238.76 82.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "4"
+			(uuid "3feb6c44-96c9-48d6-a606-d39b24592eb8")
+		)
+		(pin "1"
+			(uuid "9c4a5b90-5f15-402c-a626-36b8b6e53739")
+		)
+		(pin "5"
+			(uuid "c5895679-df39-4b66-8e5b-f1229b9fbd1f")
+		)
+		(pin "2"
+			(uuid "3665907c-0cc8-4bb7-8081-243b39d41be9")
+		)
+		(pin "3"
+			(uuid "3f78a1c5-b80d-4fc4-a449-d1d2480bebf0")
+		)
+		(instances
+			(project "full_solder_station"
+				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
+					(reference "J15")
 					(unit 1)
 				)
 			)
@@ -6332,104 +6379,6 @@
 			(project "full_solder_station"
 				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
 					(reference "J12")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Conn_01x08_Pin")
-		(at 242.57 81.28 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "91583b31-f20a-4230-9ad4-cc0dd2696fe6")
-		(property "Reference" "J11"
-			(at 243.205 68.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "Conn_01x08_Pin"
-			(at 243.205 71.12 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"
-			(at 242.57 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 242.57 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Generic connector, single row, 01x08, script generated"
-			(at 242.57 81.28 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "f7c0c097-c931-4b6c-a8bc-bf1f7c11a15e")
-		)
-		(pin "2"
-			(uuid "9051dad2-d22d-4ede-b415-85c362d8029f")
-		)
-		(pin "4"
-			(uuid "4228231f-8d68-423b-9312-f9e630bcec2f")
-		)
-		(pin "7"
-			(uuid "242f9b4b-0dc7-4672-80ba-b45640c48008")
-		)
-		(pin "6"
-			(uuid "0f072990-4fba-46d9-b5c2-db8bdacef1ee")
-		)
-		(pin "5"
-			(uuid "0e4572c4-621b-4d84-8e32-6cec10bed8bd")
-		)
-		(pin "3"
-			(uuid "a377a769-98f7-4d07-b7e9-b2200c4b70be")
-		)
-		(pin "8"
-			(uuid "c86706a2-f295-4f64-8fd7-54686f1a73e8")
-		)
-		(instances
-			(project "full_solder_station"
-				(path "/43a4b625-c447-4290-8e5f-8f72247bfdb5/88fca9b5-1b56-4949-826c-7447cfac21aa"
-					(reference "J11")
 					(unit 1)
 				)
 			)
