@@ -6063,5 +6063,4 @@ void PWM_SetDuty(uint16_t permille)
 
 
 
-    LATAbits.LATA5 = (permille > 0u) ? 1u : 0u;
 }

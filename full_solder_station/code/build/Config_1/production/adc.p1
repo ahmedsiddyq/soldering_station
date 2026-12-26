@@ -679,18 +679,18 @@ Version 4.0 HI-TECH Software Intermediate Code
 "33
 [; ;adc.c: 33:     adc = ((uint16_t)ADRESH << 8) | ADRESL;
 [e = _adc -> | << -> -> _ADRESH `us `ui -> 8 `i -> _ADRESL `ui `us ]
-"35
-[; ;adc.c: 35:     if (channel == 4u)
-[e $ ! == -> _channel `ui -> 4 `ui 515  ]
 "36
-[; ;adc.c: 36:         adc = (adc * 47u) / 60u;
+[; ;adc.c: 36:     if ((channel == 4u) || (channel == 1u))
+[e $ ! || == -> _channel `ui -> 4 `ui == -> _channel `ui -> 1 `ui 515  ]
+"37
+[; ;adc.c: 37:         adc = (adc * 47u) / 60u;
 [e = _adc -> / * -> _adc `ui -> 47 `ui -> 60 `ui `us ]
 [e :U 515 ]
-"38
-[; ;adc.c: 38:     return adc;
+"39
+[; ;adc.c: 39:     return adc;
 [e ) _adc ]
 [e $UE 511  ]
-"39
-[; ;adc.c: 39: }
+"40
+[; ;adc.c: 40: }
 [e :UE 511 ]
 }

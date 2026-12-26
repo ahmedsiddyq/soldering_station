@@ -6034,7 +6034,7 @@ extern __bank0 __bit __timeout;
 
 
 # 1 "./adc.h" 1
-# 21 "./adc.h"
+# 23 "./adc.h"
 void ADC_Init(void);
 uint16_t ADC_Read(uint8_t channel);
 # 6 "./pid.h" 2
@@ -6063,7 +6063,7 @@ int16_t i_PID = 0;
 
 void tempSit(uint16_t tempNa)
 {
-    int16_t err = (int16_t)(((ADC_Read(4u) * 7u) / 9u) + 200u) - (int16_t)tempNa;
+    int16_t err = (int16_t)(((ADC_Read(1u) * 7u) / 9u) + 200u) - (int16_t)tempNa;
     int16_t p = (int16_t)(err * 5);
     int16_t iterm_now = (int16_t)((i_PID * 1) / 20);
     int16_t duty_check = (int16_t)(iterm_now + p);

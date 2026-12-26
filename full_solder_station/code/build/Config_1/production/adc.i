@@ -6033,7 +6033,7 @@ extern __bank0 __bit __powerdown;
 extern __bank0 __bit __timeout;
 # 29 "D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\\pic\\include\\xc.h" 2 3
 # 5 "./adc.h" 2
-# 21 "./adc.h"
+# 23 "./adc.h"
 void ADC_Init(void);
 uint16_t ADC_Read(uint8_t channel);
 # 2 "adc.c" 2
@@ -6070,7 +6070,8 @@ uint16_t ADC_Read(uint8_t channel)
 
     adc = ((uint16_t)ADRESH << 8) | ADRESL;
 
-    if (channel == 4u)
+
+    if ((channel == 4u) || (channel == 1u))
         adc = (adc * 47u) / 60u;
 
     return adc;

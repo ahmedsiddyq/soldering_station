@@ -6090,6 +6090,7 @@ void pins(void)
 
     TRISAbits.TRISA5 = 0;
     TRISAbits.TRISA4 = 1;
+    TRISAbits.TRISA1 = 1;
     TRISCbits.TRISC5 = 1;
     TRISCbits.TRISC4 = 1;
     TRISCbits.TRISC3 = 1;
@@ -6105,6 +6106,7 @@ void pins(void)
     TRISAbits.TRISA2 = 1;
 
 
+    ANSELAbits.ANSA1 = 1;
     ANSELAbits.ANSA4 = 1;
     ANSELBbits.ANSB7 = 1;
     ANSELCbits.ANSC4 = 1;
@@ -6178,7 +6180,7 @@ void UART_Write16String(uint16_t value, const char *str);
 # 42 "./header.h" 2
 
 # 1 "./adc.h" 1
-# 21 "./adc.h"
+# 23 "./adc.h"
 void ADC_Init(void);
 uint16_t ADC_Read(uint8_t channel);
 # 43 "./header.h" 2
@@ -6301,7 +6303,7 @@ void main(void)
 
 
     uint16_t srt_temp =
-        (uint16_t)(((uint16_t)(((ADC_Read(4u) * 7u) / 9u) + 200u) * 33u) / 52u);
+        (uint16_t)(((uint16_t)(((ADC_Read(1u) * 7u) / 9u) + 200u) * 33u) / 52u);
 
     uint16_t oldsrt_temp = srt_temp;
 
@@ -6318,7 +6320,7 @@ void main(void)
 
 
         srt_temp =
-            (uint16_t)(((((ADC_Read(4u) * 7u) / 9u) + 200u) * 33u) / 52u);
+            (uint16_t)(((((ADC_Read(1u) * 7u) / 9u) + 200u) * 33u) / 52u);
 
 
 
@@ -6391,7 +6393,7 @@ void main(void)
 
 
             avr_t[ADC_Read_i] =
-                ADC_Read(20u);
+                ADC_Read(15u);
 
 
             ADC_Read_i++;
