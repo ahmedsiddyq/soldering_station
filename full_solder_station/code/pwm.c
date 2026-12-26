@@ -3,7 +3,7 @@
 
 void PWM_Init(void)
 {
-    // Timer2 = period base for PWM3. Fosc/4 = 8MHz, /32 prescale -> 250kHz tick
+    // Timer2 = period base for PWM3 routed to RB5 (heater_gate). Fosc/4 = 8MHz, /32 prescale -> 250kHz tick
     PWM3CON = 0;
     T2CLKCONbits.T2CS = 0b001;   // clock source = Fosc/4
     T2CONbits.CKPS    = 0b101;   // 1:32 prescale
