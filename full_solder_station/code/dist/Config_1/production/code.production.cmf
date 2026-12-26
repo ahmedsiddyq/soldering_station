@@ -12,54 +12,60 @@
 # in delta units.  Any other numeric values are decimal.
 %PSECTS
 $dist/Config_1/production\code.production.o
-cinit CODE 0 15 15 19 2 1
+cinit CODE 0 39 39 21 2 1
 idloc IDLOC 5 8000 8000 4 2 1
-text1 CODE 0 277 277 B5 2 1
-text2 CODE 0 3DF 3DF 51 2 1
-text3 CODE 0 389 389 56 2 1
-text4 CODE 0 5B8 5B8 1B 2 1
-text5 CODE 0 4ED 4ED 34 2 1
-text6 CODE 0 430 430 44 2 1
-text7 CODE 0 198 198 DF 2 1
-text8 CODE 0 543 543 1F 2 1
-text9 CODE 0 32C 32C 5D 2 1
-text10 CODE 0 474 474 42 2 1
-text11 CODE 0 69E 69E 6 2 1
-text12 CODE 0 580 580 1C 2 1
-text13 CODE 0 4B6 4B6 37 2 1
-text14 CODE 0 59C 59C 1C 2 1
-text15 CODE 0 521 521 22 2 1
-text16 CODE 0 5ED 5ED 19 2 1
-text17 CODE 0 61E 61E 11 2 1
-text18 CODE 0 680 680 8 2 1
-text19 CODE 0 688 688 8 2 1
-text20 CODE 0 562 562 1E 2 1
-text21 CODE 0 6AE 6AE 5 2 1
-text22 CODE 0 6B3 6B3 5 2 1
-text23 CODE 0 675 675 B 2 1
-text24 CODE 0 690 690 8 2 1
-text25 CODE 0 64F 64F E 2 1
-text26 CODE 0 62F 62F 10 2 1
-text27 CODE 0 606 606 18 2 1
-text28 CODE 0 5D3 5D3 1A 2 1
-text29 CODE 0 669 669 C 2 1
-text30 CODE 0 63F 63F 10 2 1
-maintext CODE 0 2E 2E 16A 2 1
-cstackCOMMON COMMON 1 70 70 E 1 1
-cstackBANK0 BANK0 1 20 20 37 1 1
-stringtext1 STRCODE 0 698 698 6 2 1
-stringtext2 STRCODE 0 6A4 6A4 5 2 1
-stringtext3 STRCODE 0 6A9 6A9 5 2 1
-intentry CODE 0 4 4 10 2 1
-bssBANK0 BANK0 1 57 57 C 1 1
-idataBANK0 CODE 0 6B8 6B8 2 2 1
-dataBANK0 BANK0 1 63 63 2 1 1
-clrtext CODE 0 65D 65D C 2 1
+text1 CODE 0 3B1 3B1 B6 2 1
+text2 CODE 0 56C 56C 51 2 1
+text3 CODE 0 5BD 5BD 44 2 1
+text4 CODE 0 2D2 2D2 DF 2 1
+text5 CODE 0 725 725 1F 2 1
+text6 CODE 0 467 467 5D 2 1
+text7 CODE 0 601 601 42 2 1
+text8 CODE 0 7F 7F 6 2 1
+text9 CODE 0 77F 77F 1C 2 1
+text10 CODE 0 643 643 37 2 1
+text11 CODE 0 762 762 1D 2 1
+text12 CODE 0 703 703 22 2 1
+text13 CODE 0 7D0 7D0 19 2 1
+text14 CODE 0 7E9 7E9 11 2 1
+text15 CODE 0 77 77 8 2 1
+text16 CODE 0 6F 6F 8 2 1
+text17 CODE 0 744 744 1E 2 1
+text18 CODE 0 6A 6A 5 2 1
+text19 CODE 0 65 65 5 2 1
+text20 CODE 0 5A 5A B 2 1
+text21 CODE 0 52 52 8 2 1
+text22 CODE 0 44 44 E 2 1
+text23 CODE 0 34 34 10 2 1
+text24 CODE 0 1C 1C 18 2 1
+text25 CODE 0 7B6 7B6 1A 2 1
+text26 CODE 0 10 10 C 2 1
+text27 CODE 0 1DF 1DF F3 2 1
+text28 CODE 0 6DE 6DE 25 2 1
+text29 CODE 0 6AF 6AF 2F 2 1
+text30 CODE 0 51A 51A 52 2 1
+text31 CODE 0 4C4 4C4 56 2 1
+text32 CODE 0 79B 79B 1B 2 1
+text33 CODE 0 67A 67A 35 2 1
+text34 CODE 0 0 0 10 2 1
+maintext CODE 0 5A 5A 185 2 1
+cstackCOMMON COMMON 1 70 70 C 1 1
+cstackBANK0 BANK0 1 20 20 3A 1 1
+stringtext1 STRCODE 0 7FA 7FA 6 2 1
+stringtext2 STRCODE 0 96 96 5 2 1
+stringtext3 STRCODE 0 91 91 5 2 1
+intentry CODE 0 4 4 33 2 1
+bssBANK0 BANK0 1 5A 5A 14 1 1
+bssBANK1 BANK1 1 A0 A0 6 1 1
+idataBANK0 CODE 0 2 2 2 2 1
+dataBANK0 BANK0 1 6E 6E 2 1 1
+clrtext CODE 0 85 85 C 2 1
+bssCOMMON COMMON 1 7C 7C 1 1 1
 config CONFIG 4 8007 8007 5 2 1
-$C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_12.o
+$C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_12.o
 idloc IDLOC 5 8000 8000 4 2 1
 reset_vec CODE 0 0 0 1 2 1
-end_init CODE 0 14 14 1 2 1
+end_init CODE 0 37 37 2 2 1
 config CONFIG 4 8007 8007 5 2 1
 # %UNUSED Section
 # This section enumerates the unused ranges of each CLASS. Each entry
@@ -67,14 +73,8 @@ config CONFIG 4 8007 8007 5 2 1
 #    <class name> <range> <delta>
 # Addresses given in the range are in hexadecimal and units of delta.
 %UNUSED
-RAM 65-6F 1
-RAM A0-DB 1
-BANK0 65-6F 1
-BANK1 A0-DB 1
-CONST 1-3 2
-CONST 6BA-7FF 2
-ENTRY 1-3 2
-ENTRY 6BA-7FF 2
+RAM A6-DB 1
+BANK1 A6-DB 1
 SFR10 500-56F 1
 SFR11 580-5EF 1
 SFR12 600-66F 1
@@ -129,8 +129,6 @@ SFR60 1E00-1E6F 1
 SFR61 1E80-1EEF 1
 SFR62 1F00-1F6F 1
 SFR63 1F80-1FEF 1
-CODE 1-3 2
-CODE 6BA-7FF 2
 SFR0 0-1F 1
 SFR1 80-9F 1
 SFR2 100-11F 1
@@ -142,10 +140,7 @@ SFR7 380-3EF 1
 SFR8 400-46F 1
 SFR9 480-4EF 1
 BIGRAM 2000-20EF 1
-STRCODE 1-3 2
-STRCODE 6BA-7FF 2
-STRING 1-3 2
-STRING 6BA-7FF 2
+COMMON 7D-7D 1
 # %LINETAB Section
 # This section enumerates the file/line to address mappings.
 # The beginning of the section is indicated by %LINETAB.
@@ -160,493 +155,602 @@ STRING 6BA-7FF 2
 # All other numeric values are in decimal.
 %LINETAB
 $dist/Config_1/production\code.production.o
-15 cinit CODE >3244:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-15 cinit CODE >3247:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-15 cinit CODE >3295:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-16 cinit CODE >3296:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-17 cinit CODE >3297:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-18 cinit CODE >3298:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-19 cinit CODE >3321:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-1A cinit CODE >3322:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-1B cinit CODE >3323:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-1C cinit CODE >3324:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-1D cinit CODE >3325:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-1E cinit CODE >3326:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-1F cinit CODE >3327:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-20 cinit CODE >3328:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-21 cinit CODE >3329:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-22 cinit CODE >3333:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-23 cinit CODE >3334:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-24 cinit CODE >3335:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-25 cinit CODE >3336:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-26 cinit CODE >3337:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-27 cinit CODE >3338:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-28 cinit CODE >3339:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-29 cinit CODE >3340:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-2A cinit CODE >3341:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-2B cinit CODE >3347:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-2B cinit CODE >3349:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-2C cinit CODE >3350:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-2D cinit CODE >3351:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-4 intentry CODE >26:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-6 intentry CODE >28:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-9 intentry CODE >30:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-A intentry CODE >31:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-D intentry CODE >32:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-F intentry CODE >33:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-12 intentry CODE >39:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-63F text30 CODE >5:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-63F text30 CODE >8:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-642 text30 CODE >9:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-643 text30 CODE >10:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-645 text30 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-647 text30 CODE >13:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-64B text30 CODE >14:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-64D text30 CODE >16:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-64E text30 CODE >17:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-669 text29 CODE >64:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-669 text29 CODE >71:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-66B text29 CODE >72:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-66F text29 CODE >73:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-670 text29 CODE >74:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-671 text29 CODE >77:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-673 text29 CODE >79:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-674 text29 CODE >80:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-5D3 text28 CODE >20:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-5D3 text28 CODE >22:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-5D6 text28 CODE >22:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-5D8 text28 CODE >22:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-5DE text28 CODE >23:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-5EC text28 CODE >27:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-606 text27 CODE >4:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-606 text27 CODE >7:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-608 text27 CODE >8:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-60D text27 CODE >9:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-611 text27 CODE >10:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-613 text27 CODE >11:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-615 text27 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-616 text27 CODE >14:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-618 text27 CODE >15:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-619 text27 CODE >17:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-61D text27 CODE >18:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
-62F text26 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-62F text26 CODE >14:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-632 text26 CODE >15:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-634 text26 CODE >16:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-636 text26 CODE >18:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-638 text26 CODE >19:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-639 text26 CODE >20:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-63C text26 CODE >22:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-63D text26 CODE >23:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-63E text26 CODE >24:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
-64F text25 CODE >5:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
-64F text25 CODE >7:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
-651 text25 CODE >8:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
-652 text25 CODE >9:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
-653 text25 CODE >13:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
-655 text25 CODE >14:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
-657 text25 CODE >16:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
-658 text25 CODE >17:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
-659 text25 CODE >18:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
-65A text25 CODE >19:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
-65B text25 CODE >20:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
-65C text25 CODE >21:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
-690 text24 CODE >7:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-690 text24 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-675 text23 CODE >39:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-676 text23 CODE >41:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-677 text23 CODE >42:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-679 text23 CODE >43:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-67A text23 CODE >44:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-67C text23 CODE >44:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-67F text23 CODE >45:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-6B3 text22 CODE >17:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-6B3 text22 CODE >19:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-6B4 text22 CODE >20:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-6B5 text22 CODE >21:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-6AE text21 CODE >31:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-6AE text21 CODE >33:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-6AF text21 CODE >34:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-6B0 text21 CODE >35:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-562 text20 CODE >82:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-563 text20 CODE >86:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-564 text20 CODE >87:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-567 text20 CODE >89:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-569 text20 CODE >91:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-56B text20 CODE >91:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-56D text20 CODE >90:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-576 text20 CODE >91:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-57D text20 CODE >93:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-57E text20 CODE >94:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-57F text20 CODE >95:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-688 text19 CODE >97:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-689 text19 CODE >99:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-68F text19 CODE >100:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
-680 text18 CODE >24:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-681 text18 CODE >26:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-687 text18 CODE >30:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-61E text17 CODE >168:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-61F text17 CODE >170:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-62C text17 CODE >172:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-62E text17 CODE >173:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-5ED text16 CODE >33:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-5EE text16 CODE >35:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-5F2 text16 CODE >35:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-5F4 text16 CODE >36:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-5F6 text16 CODE >38:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-5FA text16 CODE >40:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-5FE text16 CODE >40:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-600 text16 CODE >43:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-604 text16 CODE >45:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-605 text16 CODE >46:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-521 text15 CODE >49:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-522 text15 CODE >51:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-529 text15 CODE >53:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-52D text15 CODE >54:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-532 text15 CODE >54:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-538 text15 CODE >56:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-53B text15 CODE >56:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-53D text15 CODE >57:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-53F text15 CODE >59:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-542 text15 CODE >60:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-59C text14 CODE >62:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-59E text14 CODE >64:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-5A2 text14 CODE >64:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-5A4 text14 CODE >65:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-5A6 text14 CODE >67:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-5AE text14 CODE >69:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-5B6 text14 CODE >70:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-5B6 text14 CODE >72:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-5B7 text14 CODE >73:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4B6 text13 CODE >79:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4B6 text13 CODE >81:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4B9 text13 CODE >82:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4BB text13 CODE >84:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4C7 text13 CODE >86:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4C9 text13 CODE >89:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4CB text13 CODE >90:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4D4 text13 CODE >92:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4D6 text13 CODE >93:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4DA text13 CODE >95:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4DC text13 CODE >96:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4E0 text13 CODE >99:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4E2 text13 CODE >102:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4E4 text13 CODE >105:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4E6 text13 CODE >107:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4E8 text13 CODE >110:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4EA text13 CODE >113:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4EC text13 CODE >114:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-580 text12 CODE >125:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-581 text12 CODE >127:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-583 text12 CODE >127:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-587 text12 CODE >127:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-589 text12 CODE >128:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-58B text12 CODE >130:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-597 text12 CODE >132:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-59B text12 CODE >135:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-69E text11 CODE >137:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-69F text11 CODE >139:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-6A3 text11 CODE >140:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-474 text10 CODE >180:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-474 text10 CODE >182:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-477 text10 CODE >182:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-479 text10 CODE >182:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-47B text10 CODE >183:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-47D text10 CODE >185:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-47E text10 CODE >186:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-47F text10 CODE >188:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-482 text10 CODE >188:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-484 text10 CODE >188:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-486 text10 CODE >189:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-48A text10 CODE >190:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-48E text10 CODE >188:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-48F text10 CODE >193:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-493 text10 CODE >194:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-497 text10 CODE >192:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-49A text10 CODE >192:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-49C text10 CODE >192:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-49E text10 CODE >197:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4A1 text10 CODE >198:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4A4 text10 CODE >199:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4A7 text10 CODE >201:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4AA text10 CODE >201:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4AC text10 CODE >204:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4B0 text10 CODE >204:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4B2 text10 CODE >207:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-4B5 text10 CODE >208:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-32C text9 CODE >236:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-32C text9 CODE >240:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-32F text9 CODE >240:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-331 text9 CODE >240:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-333 text9 CODE >241:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-337 text9 CODE >243:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-33C text9 CODE >243:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-349 text9 CODE >244:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-350 text9 CODE >244:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-360 text9 CODE >247:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-365 text9 CODE >247:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-375 text9 CODE >248:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-380 text9 CODE >248:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-388 text9 CODE >251:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-543 text8 CODE >142:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-543 text8 CODE >144:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-546 text8 CODE >145:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-548 text8 CODE >149:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-54D text8 CODE >149:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-556 text8 CODE >149:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-558 text8 CODE >147:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-560 text8 CODE >153:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-561 text8 CODE >154:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-198 text7 CODE >254:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-198 text7 CODE >260:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-19B text7 CODE >260:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-19D text7 CODE >260:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-19F text7 CODE >261:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-1A3 text7 CODE >263:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-1A6 text7 CODE >263:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-1A8 text7 CODE >263:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-1AA text7 CODE >264:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-1AE text7 CODE >266:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-1B0 text7 CODE >266:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-1B2 text7 CODE >267:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-1B4 text7 CODE >270:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-1B9 text7 CODE >270:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-1C6 text7 CODE >271:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-1CD text7 CODE >271:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-1DD text7 CODE >272:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-1E4 text7 CODE >272:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-1F4 text7 CODE >274:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-1F9 text7 CODE >274:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-209 text7 CODE >275:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-210 text7 CODE >275:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-220 text7 CODE >276:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-227 text7 CODE >276:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-237 text7 CODE >279:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-23D text7 CODE >279:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-24D text7 CODE >280:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-254 text7 CODE >280:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-264 text7 CODE >281:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-26E text7 CODE >281:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-276 text7 CODE >284:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
-430 text6 CODE >32:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-430 text6 CODE >35:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-431 text6 CODE >36:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-432 text6 CODE >37:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-433 text6 CODE >40:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-434 text6 CODE >41:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-435 text6 CODE >42:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-436 text6 CODE >43:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-437 text6 CODE >44:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-438 text6 CODE >45:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-439 text6 CODE >46:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-43A text6 CODE >47:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-43B text6 CODE >48:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-43C text6 CODE >49:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-43D text6 CODE >50:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-43E text6 CODE >51:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-43F text6 CODE >52:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-440 text6 CODE >53:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-441 text6 CODE >54:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-442 text6 CODE >55:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-443 text6 CODE >58:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-445 text6 CODE >59:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-446 text6 CODE >60:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-447 text6 CODE >61:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-448 text6 CODE >62:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-449 text6 CODE >65:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-44A text6 CODE >66:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-44B text6 CODE >67:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-44C text6 CODE >68:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-44D text6 CODE >69:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-44E text6 CODE >70:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-44F text6 CODE >71:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-450 text6 CODE >72:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-451 text6 CODE >73:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-452 text6 CODE >74:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-453 text6 CODE >75:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-454 text6 CODE >78:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-457 text6 CODE >79:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-459 text6 CODE >80:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-45A text6 CODE >83:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-45D text6 CODE >84:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-460 text6 CODE >87:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-463 text6 CODE >91:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-466 text6 CODE >92:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-468 text6 CODE >95:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-46B text6 CODE >96:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-46D text6 CODE >98:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-470 text6 CODE >99:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-472 text6 CODE >100:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-473 text6 CODE >101:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
-4ED text5 CODE >5:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-4ED text5 CODE >13:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-4EF text5 CODE >14:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-4F3 text5 CODE >15:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-4F5 text5 CODE >16:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-4F7 text5 CODE >17:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-4FC text5 CODE >18:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-500 text5 CODE >16:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-501 text5 CODE >21:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-506 text5 CODE >22:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-508 text5 CODE >22:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-50C text5 CODE >22:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-50E text5 CODE >23:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-512 text5 CODE >24:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-513 text5 CODE >26:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-518 text5 CODE >27:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-51C text5 CODE >29:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-520 text5 CODE >30:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
-5B8 text4 CODE >15:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
-5B8 text4 CODE >43:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
-5BA text4 CODE >45:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
-5BC text4 CODE >46:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
-5C0 text4 CODE >47:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
-5C5 text4 CODE >48:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
-5CA text4 CODE >49:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
-5CE text4 CODE >52:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
-5D2 text4 CODE >53:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
-389 text3 CODE >19:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-38B text3 CODE >24:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-3A2 text3 CODE >26:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-3AF text3 CODE >28:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-3B3 text3 CODE >30:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-3B5 text3 CODE >31:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-3B7 text3 CODE >33:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-3BE text3 CODE >36:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-3C4 text3 CODE >37:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-3DA text3 CODE >39:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-3DE text3 CODE >40:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
-3DF text2 CODE >5:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-3DF text2 CODE >13:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-3E0 text2 CODE >14:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-3E2 text2 CODE >15:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-3E5 text2 CODE >15:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-3E7 text2 CODE >16:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-3E9 text2 CODE >18:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-3EB text2 CODE >19:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-3EE text2 CODE >19:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-3F0 text2 CODE >20:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-3F4 text2 CODE >22:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-3F6 text2 CODE >23:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-3FA text2 CODE >24:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-3FC text2 CODE >25:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-3FE text2 CODE >26:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-403 text2 CODE >27:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-407 text2 CODE >25:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-408 text2 CODE >30:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-40D text2 CODE >31:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-40F text2 CODE >31:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-413 text2 CODE >31:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-415 text2 CODE >32:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-419 text2 CODE >33:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-41A text2 CODE >35:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-41F text2 CODE >36:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-423 text2 CODE >38:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-426 text2 CODE >39:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-429 text2 CODE >39:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-42B text2 CODE >40:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-42F text2 CODE >41:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
-277 text1 CODE >5:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-277 text1 CODE >7:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-29B text1 CODE >8:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2A8 text1 CODE >9:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2B5 text1 CODE >10:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2BB text1 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2C0 text1 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2C4 text1 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2CC text1 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2D0 text1 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2D8 text1 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2DC text1 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2E1 text1 CODE >15:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2E8 text1 CODE >17:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2ED text1 CODE >17:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2F1 text1 CODE >17:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2F3 text1 CODE >18:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2F8 text1 CODE >20:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2FB text1 CODE >21:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2FD text1 CODE >25:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-30B text1 CODE >26:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-311 text1 CODE >28:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-316 text1 CODE >28:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-31A text1 CODE >28:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-31C text1 CODE >29:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-321 text1 CODE >31:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-324 text1 CODE >32:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-326 text1 CODE >34:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-32B text1 CODE >36:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
-2E maintext CODE >29:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-2E maintext CODE >33:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-2F maintext CODE >35:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-30 maintext CODE >37:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-31 maintext CODE >39:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-32 maintext CODE >41:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-33 maintext CODE >43:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-34 maintext CODE >45:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-35 maintext CODE >47:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-37 maintext CODE >48:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-40 maintext CODE >53:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-74 maintext CODE >56:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-78 maintext CODE >70:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-AC maintext CODE >78:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-AF maintext CODE >80:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-B1 maintext CODE >85:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-B2 maintext CODE >87:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-C9 maintext CODE >88:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-CF maintext CODE >88:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-D1 maintext CODE >93:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-DE maintext CODE >99:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-E3 maintext CODE >104:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-E5 maintext CODE >109:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-FB maintext CODE >115:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-101 maintext CODE >116:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-112 maintext CODE >121:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-11D maintext CODE >125:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-127 maintext CODE >126:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-134 maintext CODE >134:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-138 maintext CODE >136:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-139 maintext CODE >143:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-14E maintext CODE >147:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-152 maintext CODE >152:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-154 maintext CODE >152:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-155 maintext CODE >154:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-156 maintext CODE >162:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-15A maintext CODE >165:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-15D maintext CODE >165:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-15F maintext CODE >165:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-161 maintext CODE >167:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-163 maintext CODE >169:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-165 maintext CODE >177:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-168 maintext CODE >179:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-16C maintext CODE >182:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-16F maintext CODE >182:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-171 maintext CODE >182:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-173 maintext CODE >184:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-175 maintext CODE >186:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-176 maintext CODE >195:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-17C maintext CODE >202:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-17E maintext CODE >204:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-181 maintext CODE >204:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-183 maintext CODE >212:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-188 maintext CODE >212:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-18C maintext CODE >212:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-18E maintext CODE >214:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-193 maintext CODE >216:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-195 maintext CODE >218:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
-65D clrtext CODE >3304:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-65D clrtext CODE >3305:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-65E clrtext CODE >3306:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-65E clrtext CODE >3307:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-65F clrtext CODE >3308:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-660 clrtext CODE >3309:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-661 clrtext CODE >3310:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-662 clrtext CODE >3311:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-663 clrtext CODE >3312:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-664 clrtext CODE >3313:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-665 clrtext CODE >3314:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-666 clrtext CODE >3315:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-667 clrtext CODE >3317:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
-668 clrtext CODE >3316:C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_1.s
+39 cinit CODE >3265:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+39 cinit CODE >3268:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+39 cinit CODE >3355:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+3A cinit CODE >3356:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+3B cinit CODE >3357:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+3C cinit CODE >3358:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+3D cinit CODE >3381:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+3E cinit CODE >3382:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+3F cinit CODE >3383:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+40 cinit CODE >3384:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+41 cinit CODE >3385:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+42 cinit CODE >3386:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+43 cinit CODE >3387:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+44 cinit CODE >3388:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+45 cinit CODE >3389:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+46 cinit CODE >3393:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+47 cinit CODE >3397:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+48 cinit CODE >3398:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+49 cinit CODE >3399:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+4A cinit CODE >3400:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+4B cinit CODE >3401:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+4C cinit CODE >3402:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+4D cinit CODE >3403:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+4E cinit CODE >3404:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+4F cinit CODE >3405:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+50 cinit CODE >3409:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+51 cinit CODE >3410:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+52 cinit CODE >3411:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+53 cinit CODE >3412:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+54 cinit CODE >3413:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+55 cinit CODE >3414:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+56 cinit CODE >3415:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+57 cinit CODE >3421:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+57 cinit CODE >3423:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+58 cinit CODE >3424:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+59 cinit CODE >3425:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+4 intentry CODE >27:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+6 intentry CODE >32:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+9 intentry CODE >34:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+A intentry CODE >35:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+D intentry CODE >36:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+F intentry CODE >37:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+12 intentry CODE >40:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+16 intentry CODE >41:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+18 intentry CODE >41:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+19 intentry CODE >42:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+1A intentry CODE >44:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+1F intentry CODE >45:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+21 intentry CODE >45:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+23 intentry CODE >47:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+24 intentry CODE >48:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+27 intentry CODE >49:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+29 intentry CODE >50:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+29 intentry CODE >52:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+2C intentry CODE >55:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+2E intentry CODE >55:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+35 intentry CODE >61:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+0 text34 CODE >5:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+0 text34 CODE >8:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+3 text34 CODE >9:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+4 text34 CODE >10:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+6 text34 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+8 text34 CODE >13:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+C text34 CODE >14:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+E text34 CODE >16:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+F text34 CODE >17:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+67A text33 CODE >5:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+67A text33 CODE >13:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+67D text33 CODE >14:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+681 text33 CODE >15:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+683 text33 CODE >16:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+685 text33 CODE >17:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+68A text33 CODE >18:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+68E text33 CODE >16:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+68F text33 CODE >21:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+694 text33 CODE >22:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+696 text33 CODE >22:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+69A text33 CODE >22:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+69C text33 CODE >23:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+6A0 text33 CODE >24:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+6A1 text33 CODE >26:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+6A6 text33 CODE >27:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+6AA text33 CODE >29:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+6AE text33 CODE >30:D:\apps\mplab_platform\XC8\pic\sources\c99\common\lwdiv.c
+79B text32 CODE >15:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
+79B text32 CODE >43:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
+79D text32 CODE >45:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
+79F text32 CODE >46:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
+7A3 text32 CODE >47:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
+7A8 text32 CODE >48:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
+7AD text32 CODE >49:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
+7B1 text32 CODE >52:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
+7B5 text32 CODE >53:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
+4C4 text31 CODE >19:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+4C6 text31 CODE >24:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+4DD text31 CODE >26:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+4EA text31 CODE >28:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+4EE text31 CODE >30:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+4F0 text31 CODE >31:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+4F2 text31 CODE >33:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+4F9 text31 CODE >36:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+4FF text31 CODE >37:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+515 text31 CODE >39:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+519 text31 CODE >40:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\adc.c
+51A text30 CODE >5:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+51A text30 CODE >13:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+522 text30 CODE >14:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+526 text30 CODE >14:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+528 text30 CODE >15:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+52A text30 CODE >16:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+52C text30 CODE >17:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+533 text30 CODE >18:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+537 text30 CODE >16:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+538 text30 CODE >21:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+53F text30 CODE >22:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+541 text30 CODE >22:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+545 text30 CODE >22:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+549 text30 CODE >22:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+54D text30 CODE >22:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+54F text30 CODE >23:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+557 text30 CODE >24:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+558 text30 CODE >26:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+55F text30 CODE >27:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+563 text30 CODE >29:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+56B text30 CODE >30:D:\apps\mplab_platform\XC8\pic\sources\c99\common\__lldiv.c
+6AF text29 CODE >15:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul32.c
+6AF text29 CODE >119:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul32.c
+6B7 text29 CODE >121:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul32.c
+6B9 text29 CODE >122:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul32.c
+6C1 text29 CODE >123:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul32.c
+6C8 text29 CODE >124:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul32.c
+6CF text29 CODE >125:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul32.c
+6D3 text29 CODE >125:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul32.c
+6D5 text29 CODE >128:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul32.c
+6DD text29 CODE >129:D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul32.c
+6DE text28 CODE >45:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+6DE text28 CODE >47:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+702 text28 CODE >48:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1DF text27 CODE >52:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1DF text27 CODE >59:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1E5 text27 CODE >60:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1EE text27 CODE >61:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1F4 text27 CODE >63:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1FD text27 CODE >64:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+216 text27 CODE >65:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+23A text27 CODE >68:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+23E text27 CODE >68:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+240 text27 CODE >68:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+245 text27 CODE >68:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+247 text27 CODE >68:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+24D text27 CODE >69:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+24F text27 CODE >72:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+255 text27 CODE >72:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+257 text27 CODE >72:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+259 text27 CODE >76:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+264 text27 CODE >76:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+268 text27 CODE >76:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+26A text27 CODE >79:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+26C text27 CODE >80:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+26D text27 CODE >81:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+278 text27 CODE >81:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+27C text27 CODE >81:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+27D text27 CODE >74:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+27E text27 CODE >85:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+27E text27 CODE >88:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+288 text27 CODE >88:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+28A text27 CODE >88:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+28C text27 CODE >91:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+295 text27 CODE >91:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+297 text27 CODE >91:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+299 text27 CODE >93:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+29C text27 CODE >93:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+29E text27 CODE >93:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+2A0 text27 CODE >94:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+2A4 text27 CODE >95:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+2A4 text27 CODE >97:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+2A7 text27 CODE >97:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+2A9 text27 CODE >97:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+2AB text27 CODE >98:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+2AF text27 CODE >100:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+2B7 text27 CODE >101:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+2B9 text27 CODE >103:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+2BD text27 CODE >104:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+2D1 text27 CODE >105:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+10 text26 CODE >64:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+10 text26 CODE >71:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+12 text26 CODE >72:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+16 text26 CODE >73:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+17 text26 CODE >74:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+18 text26 CODE >77:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+1A text26 CODE >79:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+1B text26 CODE >80:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+7B6 text25 CODE >20:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+7B6 text25 CODE >22:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+7B9 text25 CODE >22:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+7BB text25 CODE >22:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+7C1 text25 CODE >23:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+7CF text25 CODE >27:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+1C text24 CODE >4:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+1C text24 CODE >7:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+1E text24 CODE >8:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+23 text24 CODE >9:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+27 text24 CODE >10:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+29 text24 CODE >11:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+2B text24 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+2C text24 CODE >14:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+2E text24 CODE >15:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+2F text24 CODE >17:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+33 text24 CODE >18:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pwm.c
+34 text23 CODE >13:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+34 text23 CODE >15:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+37 text23 CODE >16:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+39 text23 CODE >17:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+3B text23 CODE >19:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+3D text23 CODE >20:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+3E text23 CODE >21:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+41 text23 CODE >23:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+42 text23 CODE >24:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+43 text23 CODE >25:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\timer_1ms.c
+44 text22 CODE >5:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
+44 text22 CODE >7:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
+46 text22 CODE >8:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
+47 text22 CODE >9:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
+48 text22 CODE >13:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
+4A text22 CODE >14:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
+4C text22 CODE >16:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
+4D text22 CODE >17:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
+4E text22 CODE >18:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
+4F text22 CODE >19:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
+50 text22 CODE >20:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
+51 text22 CODE >21:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\uart.c
+52 text21 CODE >7:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+52 text21 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+5A text20 CODE >39:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+5B text20 CODE >41:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+5C text20 CODE >42:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+5E text20 CODE >43:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+5F text20 CODE >44:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+61 text20 CODE >44:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+64 text20 CODE >45:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+65 text19 CODE >17:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+65 text19 CODE >19:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+66 text19 CODE >20:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+67 text19 CODE >21:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+6A text18 CODE >31:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+6A text18 CODE >33:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+6B text18 CODE >34:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+6C text18 CODE >35:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+744 text17 CODE >82:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+745 text17 CODE >86:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+746 text17 CODE >87:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+749 text17 CODE >89:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+74B text17 CODE >91:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+74D text17 CODE >91:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+74F text17 CODE >90:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+758 text17 CODE >91:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+75F text17 CODE >93:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+760 text17 CODE >94:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+761 text17 CODE >95:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+6F text16 CODE >97:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+70 text16 CODE >99:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+76 text16 CODE >100:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\i2c1.c
+77 text15 CODE >24:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+78 text15 CODE >26:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+7E text15 CODE >30:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+7E9 text14 CODE >168:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+7EB text14 CODE >170:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+7F7 text14 CODE >172:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+7F9 text14 CODE >173:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+7D0 text13 CODE >33:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+7D1 text13 CODE >35:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+7D5 text13 CODE >35:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+7D7 text13 CODE >36:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+7D9 text13 CODE >38:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+7DD text13 CODE >40:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+7E1 text13 CODE >40:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+7E3 text13 CODE >43:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+7E7 text13 CODE >45:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+7E8 text13 CODE >46:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+703 text12 CODE >49:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+704 text12 CODE >51:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+70B text12 CODE >53:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+70F text12 CODE >54:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+714 text12 CODE >54:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+71A text12 CODE >56:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+71D text12 CODE >56:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+71F text12 CODE >57:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+721 text12 CODE >59:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+724 text12 CODE >60:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+762 text11 CODE >62:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+764 text11 CODE >64:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+768 text11 CODE >64:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+76A text11 CODE >65:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+76C text11 CODE >67:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+774 text11 CODE >69:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+77D text11 CODE >70:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+77D text11 CODE >72:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+77E text11 CODE >73:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+643 text10 CODE >79:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+643 text10 CODE >81:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+646 text10 CODE >82:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+648 text10 CODE >84:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+654 text10 CODE >86:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+656 text10 CODE >89:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+658 text10 CODE >90:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+661 text10 CODE >92:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+663 text10 CODE >93:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+667 text10 CODE >95:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+669 text10 CODE >96:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+66D text10 CODE >99:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+66F text10 CODE >102:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+671 text10 CODE >105:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+673 text10 CODE >107:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+675 text10 CODE >110:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+677 text10 CODE >113:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+679 text10 CODE >114:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+77F text9 CODE >125:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+780 text9 CODE >127:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+782 text9 CODE >127:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+786 text9 CODE >127:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+788 text9 CODE >128:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+78A text9 CODE >130:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+796 text9 CODE >132:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+79A text9 CODE >135:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+7F text8 CODE >137:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+80 text8 CODE >139:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+84 text8 CODE >140:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+601 text7 CODE >180:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+601 text7 CODE >182:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+604 text7 CODE >182:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+606 text7 CODE >182:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+608 text7 CODE >183:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+60A text7 CODE >185:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+60B text7 CODE >186:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+60C text7 CODE >188:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+60F text7 CODE >188:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+611 text7 CODE >188:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+613 text7 CODE >189:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+617 text7 CODE >190:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+61B text7 CODE >188:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+61C text7 CODE >193:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+620 text7 CODE >194:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+624 text7 CODE >192:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+627 text7 CODE >192:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+629 text7 CODE >192:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+62B text7 CODE >197:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+62E text7 CODE >198:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+631 text7 CODE >199:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+634 text7 CODE >201:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+637 text7 CODE >201:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+639 text7 CODE >204:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+63D text7 CODE >204:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+63F text7 CODE >207:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+642 text7 CODE >208:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+467 text6 CODE >236:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+467 text6 CODE >240:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+46A text6 CODE >240:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+46C text6 CODE >240:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+46E text6 CODE >241:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+472 text6 CODE >243:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+477 text6 CODE >243:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+484 text6 CODE >244:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+48B text6 CODE >244:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+49B text6 CODE >247:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+4A0 text6 CODE >247:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+4B0 text6 CODE >248:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+4BB text6 CODE >248:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+4C3 text6 CODE >251:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+725 text5 CODE >142:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+725 text5 CODE >144:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+728 text5 CODE >145:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+72A text5 CODE >149:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+72F text5 CODE >149:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+738 text5 CODE >149:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+73A text5 CODE >147:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+742 text5 CODE >153:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+743 text5 CODE >154:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+2D2 text4 CODE >254:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+2D2 text4 CODE >260:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+2D5 text4 CODE >260:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+2D7 text4 CODE >260:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+2D9 text4 CODE >261:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+2DD text4 CODE >263:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+2E0 text4 CODE >263:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+2E2 text4 CODE >263:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+2E4 text4 CODE >264:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+2E8 text4 CODE >266:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+2EA text4 CODE >266:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+2EC text4 CODE >267:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+2EE text4 CODE >270:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+2F3 text4 CODE >270:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+300 text4 CODE >271:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+307 text4 CODE >271:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+317 text4 CODE >272:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+31E text4 CODE >272:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+32E text4 CODE >274:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+333 text4 CODE >274:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+343 text4 CODE >275:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+34A text4 CODE >275:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+35A text4 CODE >276:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+361 text4 CODE >276:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+371 text4 CODE >279:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+377 text4 CODE >279:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+387 text4 CODE >280:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+38E text4 CODE >280:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+39E text4 CODE >281:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+3A8 text4 CODE >281:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+3B0 text4 CODE >284:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
+5BD text3 CODE >32:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5BD text3 CODE >35:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5BE text3 CODE >36:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5BF text3 CODE >37:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5C0 text3 CODE >40:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5C1 text3 CODE >41:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5C2 text3 CODE >42:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5C3 text3 CODE >43:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5C4 text3 CODE >44:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5C5 text3 CODE >45:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5C6 text3 CODE >46:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5C7 text3 CODE >47:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5C8 text3 CODE >48:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5C9 text3 CODE >49:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5CA text3 CODE >50:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5CB text3 CODE >51:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5CC text3 CODE >52:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5CD text3 CODE >53:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5CE text3 CODE >54:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5CF text3 CODE >55:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5D0 text3 CODE >58:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5D2 text3 CODE >59:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5D3 text3 CODE >60:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5D4 text3 CODE >61:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5D5 text3 CODE >62:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5D6 text3 CODE >65:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5D7 text3 CODE >66:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5D8 text3 CODE >67:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5D9 text3 CODE >68:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5DA text3 CODE >69:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5DB text3 CODE >70:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5DC text3 CODE >71:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5DD text3 CODE >72:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5DE text3 CODE >73:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5DF text3 CODE >74:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5E0 text3 CODE >75:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5E1 text3 CODE >78:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5E4 text3 CODE >79:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5E6 text3 CODE >80:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5E7 text3 CODE >83:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5EA text3 CODE >84:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5ED text3 CODE >87:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5F0 text3 CODE >91:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5F3 text3 CODE >92:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5F5 text3 CODE >95:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5F8 text3 CODE >96:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5FA text3 CODE >98:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5FD text3 CODE >99:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+5FF text3 CODE >100:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+600 text3 CODE >101:F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
+56C text2 CODE >5:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+56C text2 CODE >13:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+56D text2 CODE >14:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+56F text2 CODE >15:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+572 text2 CODE >15:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+574 text2 CODE >16:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+576 text2 CODE >18:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+578 text2 CODE >19:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+57B text2 CODE >19:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+57D text2 CODE >20:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+581 text2 CODE >22:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+583 text2 CODE >23:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+587 text2 CODE >24:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+589 text2 CODE >25:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+58B text2 CODE >26:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+590 text2 CODE >27:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+594 text2 CODE >25:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+595 text2 CODE >30:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+59A text2 CODE >31:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+59C text2 CODE >31:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+5A0 text2 CODE >31:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+5A2 text2 CODE >32:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+5A6 text2 CODE >33:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+5A7 text2 CODE >35:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+5AC text2 CODE >36:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+5B0 text2 CODE >38:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+5B3 text2 CODE >39:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+5B6 text2 CODE >39:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+5B8 text2 CODE >40:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+5BC text2 CODE >41:D:\apps\mplab_platform\XC8\pic\sources\c99\common\awdiv.c
+3B1 text1 CODE >5:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+3B1 text1 CODE >7:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+3D5 text1 CODE >8:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+3E3 text1 CODE >9:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+3F0 text1 CODE >10:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+3F6 text1 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+3FB text1 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+3FF text1 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+407 text1 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+40B text1 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+413 text1 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+417 text1 CODE >12:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+41C text1 CODE >15:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+423 text1 CODE >17:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+428 text1 CODE >17:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+42C text1 CODE >17:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+42E text1 CODE >18:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+433 text1 CODE >20:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+436 text1 CODE >21:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+438 text1 CODE >25:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+446 text1 CODE >26:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+44C text1 CODE >28:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+451 text1 CODE >28:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+455 text1 CODE >28:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+457 text1 CODE >29:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+45C text1 CODE >31:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+45F text1 CODE >32:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+461 text1 CODE >34:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+466 text1 CODE >36:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\pid.c
+5A maintext CODE >110:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+5A maintext CODE >114:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+5B maintext CODE >116:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+5C maintext CODE >118:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+5D maintext CODE >120:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+5E maintext CODE >122:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+5F maintext CODE >124:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+60 maintext CODE >126:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+61 maintext CODE >128:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+63 maintext CODE >129:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+6C maintext CODE >133:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+6E maintext CODE >134:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+6F maintext CODE >138:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+A3 maintext CODE >141:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+A7 maintext CODE >155:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+DB maintext CODE >163:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+DE maintext CODE >165:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+E0 maintext CODE >170:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+E1 maintext CODE >172:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+F8 maintext CODE >173:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+FE maintext CODE >173:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+100 maintext CODE >178:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+10D maintext CODE >184:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+112 maintext CODE >189:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+114 maintext CODE >194:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+12A maintext CODE >200:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+137 maintext CODE >202:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+146 maintext CODE >207:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+151 maintext CODE >210:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+15C maintext CODE >211:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+169 maintext CODE >219:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+16D maintext CODE >221:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+16E maintext CODE >224:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+173 maintext CODE >225:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+175 maintext CODE >225:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+177 maintext CODE >227:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+178 maintext CODE >228:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+179 maintext CODE >235:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+18E maintext CODE >239:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+192 maintext CODE >244:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+194 maintext CODE >244:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+195 maintext CODE >246:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+196 maintext CODE >254:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+19B maintext CODE >257:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+19E maintext CODE >257:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1A0 maintext CODE >257:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1A2 maintext CODE >259:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1A4 maintext CODE >261:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1A7 maintext CODE >269:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1AB maintext CODE >271:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1B0 maintext CODE >274:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1B3 maintext CODE >274:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1B5 maintext CODE >274:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1B7 maintext CODE >276:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1B9 maintext CODE >278:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1BB maintext CODE >287:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1C2 maintext CODE >294:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1C4 maintext CODE >296:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1C7 maintext CODE >296:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1C9 maintext CODE >304:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1CE maintext CODE >304:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1D2 maintext CODE >304:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1D4 maintext CODE >306:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1D9 maintext CODE >308:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+1DB maintext CODE >310:F:\drive\OneDrive\project\solder_staion\full_solder_station\code\main.c
+85 clrtext CODE >3364:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+85 clrtext CODE >3365:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+86 clrtext CODE >3366:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+86 clrtext CODE >3367:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+87 clrtext CODE >3368:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+88 clrtext CODE >3369:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+89 clrtext CODE >3370:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+8A clrtext CODE >3371:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+8B clrtext CODE >3372:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+8C clrtext CODE >3373:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+8D clrtext CODE >3374:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+8E clrtext CODE >3375:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+8F clrtext CODE >3377:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
+90 clrtext CODE >3376:C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_1.s
 # %SYMTAB Section
 # An enumeration of all symbols in the program.
 # The beginning of the section is indicated by %SYMTAB.
@@ -660,122 +764,135 @@ FB maintext CODE >115:F:\drive\OneDrive\project\solder_staion\full_solder_statio
 # is the name of the object file in which the symbol was defined.
 %SYMTAB
 ___latbits 0 0 ABS 0 - dist/Config_1/production\code.production.o
-___awdiv@counter 75 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-__LdataBANK0 0 0 ABS 0 dataBANK0 -
-_display_set_cursor B00 0 CODE 0 text12 dist/Config_1/production\code.production.o
-__Hspace_0 6BA 0 ABS 0 - -
-__Hspace_1 7E 0 ABS 0 - -
+___awdiv@counter 76 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+__LdataBANK0 122 0 ABS 0 dataBANK0 -
+_display_set_cursor EFE 0 CODE 0 text9 dist/Config_1/production\code.production.o
+__Hspace_0 800 0 ABS 0 - -
+__Hspace_1 A6 0 ABS 0 - -
 __Hspace_2 0 0 ABS 0 - -
 __Hspace_3 0 0 ABS 0 - -
 __Hspace_4 10013 0 ABS 0 - -
-__HidataBANK0 0 0 ABS 0 idataBANK0 -
+__HidataBANK0 136 0 ABS 0 idataBANK0 -
 _SSP1STATbits 18F 0 ABS 0 - dist/Config_1/production\code.production.o
-_tick_1s 5D 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
+_tick_1s A4 0 BANK1 1 bssBANK1 dist/Config_1/production\code.production.o
+_adc_to_temperature_c DBC 0 CODE 0 text28 dist/Config_1/production\code.production.o
 _PWM3CON 316 0 ABS 0 - dist/Config_1/production\code.production.o
-_display_update$747 33 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_display_update$750 34 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_display_update$751 35 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_display_update$752 36 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_display_update$754 37 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_display_update$755 38 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_display_update$756 39 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_display_update$758 3A 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_display_update$759 3B 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_display_update$768 36 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_display_update$771 37 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_display_update$772 38 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_display_update$773 39 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_display_update$775 3A 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_display_update$776 3B 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_display_update$777 3C 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_display_update$779 3D 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_display_update$780 3E 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 __Heeprom_data 0 0 EEDATA 3 eeprom_data -
-main@iron_display_temp 4C 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+main@iron_display_temp 4F 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 __L__absolute__ 0 0 ABS 0 __absolute__ -
-main@p 54 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-lcd_expander_write@data 79 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+main@p 55 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+lcd_expander_write@data 7A 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
 __Hstrings 0 0 ABS 0 strings -
 _T2PR 28D 0 ABS 0 - dist/Config_1/production\code.production.o
-___sp 0 0 STACK 2 stack C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_12.o
-_main 5C 0 CODE 0 maintext dist/Config_1/production\code.production.o
-_pins 860 0 CODE 0 text6 dist/Config_1/production\code.production.o
+___sp 0 0 STACK 2 stack C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_12.o
+_main B4 0 CODE 0 maintext dist/Config_1/production\code.production.o
+_pins B7A 0 CODE 0 text3 dist/Config_1/production\code.production.o
 btemp 7E 0 ABS 0 - dist/Config_1/production\code.production.o
-start 28 0 CODE 0 init C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_12.o
-_I2C1_PutByte CEA 0 CODE 0 text23 dist/Config_1/production\code.production.o
-tempSit@duty 36 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-__end_of_display_write_char D48 0 CODE 0 text11 dist/Config_1/production\code.production.o
-main@fan_adc 45 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-I2C1_Write@ok 76 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-?___wmul 70 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-__LidataBANK0 0 0 ABS 0 idataBANK0 -
+start 6E 0 CODE 0 init C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_12.o
+_I2C1_PutByte B4 0 CODE 0 text20 dist/Config_1/production\code.production.o
+tempSit@duty 39 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+__HbssCOMMON 122 0 ABS 0 bssCOMMON -
+__end_of_display_write_char 10A 0 CODE 0 text8 dist/Config_1/production\code.production.o
+I2C1_Write@ok 77 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+?___lmul 71 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+?___wmul 71 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+__LidataBANK0 136 0 ABS 0 idataBANK0 -
 __Hpowerup 0 0 CODE 0 powerup -
-display_set_cursor@col 29 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-display_set_cursor@row 25 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-intlevel0 0 0 ENTRY 0 functab C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_12.o
-intlevel1 0 0 ENTRY 0 functab C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_12.o
-intlevel2 0 0 ENTRY 0 functab C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_12.o
-intlevel3 0 0 ENTRY 0 functab C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_12.o
-intlevel4 0 0 ENTRY 0 functab C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_12.o
-intlevel5 0 0 ENTRY 0 functab C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_12.o
-__end_of_display_iron_temp 712 0 CODE 0 text9 dist/Config_1/production\code.production.o
+display_set_cursor@col 2C 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+display_set_cursor@row 28 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+intlevel0 0 0 ENTRY 0 functab C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_12.o
+intlevel1 0 0 ENTRY 0 functab C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_12.o
+intlevel2 0 0 ENTRY 0 functab C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_12.o
+intlevel3 0 0 ENTRY 0 functab C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_12.o
+intlevel4 0 0 ENTRY 0 functab C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_12.o
+intlevel5 0 0 ENTRY 0 functab C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_12.o
+_HotAir_Control_100ms$304 35 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_HotAir_Control_100ms$305 36 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+__LbssCOMMON 122 0 ABS 0 bssCOMMON -
+__end_of_display_iron_temp 988 0 CODE 0 text6 dist/Config_1/production\code.production.o
 wtemp0 7E 0 ABS 0 - dist/Config_1/production\code.production.o
 __Hfunctab 0 0 ENTRY 0 functab -
 _RC1STAbits 11D 0 ABS 0 - dist/Config_1/production\code.production.o
-_display_write_char D3C 0 CODE 0 text11 dist/Config_1/production\code.production.o
-___awdiv@sign 76 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+_display_write_char FE 0 CODE 0 text8 dist/Config_1/production\code.production.o
+___awdiv@sign 77 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
 __Hclrtext 0 0 ABS 0 clrtext -
-I2C1_PutByte@b 70 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-_PWM_SetDuty BA6 0 CODE 0 text28 dist/Config_1/production\code.production.o
-___wmul@multiplicand 72 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-lcd_send@is_data 7B 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+_hot_air_sensor_valid 65 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
+I2C1_PutByte@b 71 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+?_adc_to_temperature_c 31 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_PWM_SetDuty F6C 0 CODE 0 text25 dist/Config_1/production\code.production.o
+___wmul@multiplicand 73 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+lcd_send@is_data 20 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 _ADRESH 9C 0 ABS 0 - dist/Config_1/production\code.production.o
 _ADRESL 9B 0 ABS 0 - dist/Config_1/production\code.production.o
-_display_iron_temp$737 32 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_display_iron_temp$739 2F 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_display_iron_temp$740 30 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_display_iron_temp$741 31 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-___awdiv@dividend 72 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+_display_iron_temp$758 35 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_display_iron_temp$760 32 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_display_iron_temp$761 33 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_display_iron_temp$762 34 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+___awdiv@dividend 73 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
 _FVRCONbits 90C 0 ABS 0 - dist/Config_1/production\code.production.o
-__end_of___wmul BA6 0 CODE 0 text4 dist/Config_1/production\code.production.o
-display_write_number3@tens 2B 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-__end_of_I2C1_PutByte D00 0 CODE 0 text23 dist/Config_1/production\code.production.o
-main@dtt 52 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-main@sum 49 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+__end_of___lmul DBC 0 CODE 0 text29 dist/Config_1/production\code.production.o
+__end_of___wmul F6C 0 CODE 0 text32 dist/Config_1/production\code.production.o
+_HotAir_Control_100ms 3BE 0 CODE 0 text27 dist/Config_1/production\code.production.o
+display_write_number3@tens 2E 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+__end_of_I2C1_PutByte CA 0 CODE 0 text20 dist/Config_1/production\code.production.o
+main@dtt 56 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+main@sum 4B 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 __Lmaintext 0 0 ABS 0 maintext -
-_ADC_Init C7E 0 CODE 0 text30 dist/Config_1/production\code.production.o
-_ADC_Read 712 0 CODE 0 text3 dist/Config_1/production\code.production.o
-_lcd_write_nibble BDA 0 CODE 0 text16 dist/Config_1/production\code.production.o
-___awdiv@divisor 70 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-__end_of___awdiv 860 0 CODE 0 text2 dist/Config_1/production\code.production.o
-__end_of___lwdiv A42 0 CODE 0 text5 dist/Config_1/production\code.production.o
-tempSit@duty_check 34 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-display_update@ok 3C 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-display_iron_temp@show_setpoint 2E 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-__end_of_ADC_Init C9E 0 CODE 0 text30 dist/Config_1/production\code.production.o
-__end_of_ADC_Read 7BE 0 CODE 0 text3 dist/Config_1/production\code.production.o
-___stackhi 0 0 ABS 0 - C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_12.o
-___stacklo 0 0 ABS 0 - C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_12.o
-lcd_command@cmd 24 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_display_set_cursor$709 26 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-___lwdiv@quotient 7B 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-display_write_string@str 24 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-ADC_Read@channel 27 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-start_initialization 2A 0 CODE 0 cinit dist/Config_1/production\code.production.o
-_display_iron_temp 658 0 CODE 0 text9 dist/Config_1/production\code.production.o
-_lcd_command B38 0 CODE 0 text14 dist/Config_1/production\code.production.o
-display_update@air_temp 2E 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-I2C1_Write@data 71 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+_ADC_Init 0 0 CODE 0 text34 dist/Config_1/production\code.production.o
+_ADC_Read 988 0 CODE 0 text31 dist/Config_1/production\code.production.o
+_lcd_write_nibble FA0 0 CODE 0 text13 dist/Config_1/production\code.production.o
+___awdiv@divisor 71 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+__end_of___awdiv B7A 0 CODE 0 text2 dist/Config_1/production\code.production.o
+__end_of___lldiv AD8 0 CODE 0 text30 dist/Config_1/production\code.production.o
+__end_of___lwdiv D5E 0 CODE 0 text33 dist/Config_1/production\code.production.o
+tempSit@duty_check 37 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+display_update@ok 3F 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+display_iron_temp@show_setpoint 31 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+__end_of_ADC_Init 20 0 CODE 0 text34 dist/Config_1/production\code.production.o
+__end_of_ADC_Read A34 0 CODE 0 text31 dist/Config_1/production\code.production.o
+___stackhi 0 0 ABS 0 - C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_12.o
+___stacklo 0 0 ABS 0 - C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_12.o
+lcd_command@cmd 27 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_fan_kick_100ms 69 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
+_display_set_cursor$730 2A 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+___lwdiv@quotient 20 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+display_write_string@str 27 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+___lldiv@counter 30 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+ADC_Read@channel 2A 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+start_initialization 72 0 CODE 0 cinit dist/Config_1/production\code.production.o
+_display_iron_temp 8CE 0 CODE 0 text6 dist/Config_1/production\code.production.o
+_lcd_command EC4 0 CODE 0 text11 dist/Config_1/production\code.production.o
+display_update@air_temp 31 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+I2C1_Write@data 72 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
 _TRISAbits 12 0 ABS 0 - dist/Config_1/production\code.production.o
 _TRISBbits 13 0 ABS 0 - dist/Config_1/production\code.production.o
 _TRISCbits 14 0 ABS 0 - dist/Config_1/production\code.production.o
 _PWM3DC 314 0 ABS 0 - dist/Config_1/production\code.production.o
-display_write_number3@hundreds 2A 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-display_backlight@on 7A 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+___lldiv@dividend 28 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+display_write_number3@hundreds 2D 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+display_backlight@on 20 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 _RB4PPS 1F1C 0 ABS 0 - dist/Config_1/production\code.production.o
 _RB5PPS 1F1D 0 ABS 0 - dist/Config_1/production\code.production.o
 _RC0PPS 1F20 0 ABS 0 - dist/Config_1/production\code.production.o
 _RC2PPS 1F22 0 ABS 0 - dist/Config_1/production\code.production.o
-lcd_write_nibble@data 7A 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-clear_ram0 CBA 0 CODE 0 clrtext dist/Config_1/production\code.production.o
+lcd_write_nibble@data 7B 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+clear_ram0 10A 0 CODE 0 clrtext dist/Config_1/production\code.production.o
 __pcstackBANK0 20 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 _T0CON0 59E 0 ABS 0 - dist/Config_1/production\code.production.o
 _T0CON1 59F 0 ABS 0 - dist/Config_1/production\code.production.o
-display_update@fan_speed 30 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-display_iron_temp@ok 33 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_display_update 330 0 CODE 0 text7 dist/Config_1/production\code.production.o
-___int_sp 0 0 STACK 2 stack C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_12.o
+display_update@fan_speed 33 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+display_iron_temp@ok 36 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_display_update 5A4 0 CODE 0 text4 dist/Config_1/production\code.production.o
+___int_sp 0 0 STACK 2 stack C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_12.o
 __Hbank0 0 0 ABS 0 bank0 -
 __Hbank1 0 0 ABS 0 bank1 -
 __Hbank2 0 0 ABS 0 bank2 -
@@ -786,7 +903,7 @@ __Hbank6 0 0 BANK6 1 bank6 -
 __Hbank7 0 0 BANK7 1 bank7 -
 __Hbank8 0 0 BANK8 1 bank8 -
 __Hbank9 0 0 BANK9 1 bank9 -
-__Hcinit 5C 0 CODE 0 cinit -
+__Hcinit B4 0 CODE 0 cinit -
 __Hidloc 10008 0 IDLOC 5 idloc -
 __Hsfr10 0 0 ABS 0 sfr10 -
 __Hsfr11 0 0 ABS 0 sfr11 -
@@ -843,9 +960,9 @@ __Hsfr61 0 0 ABS 0 sfr61 -
 __Hsfr62 0 0 ABS 0 sfr62 -
 __Hsfr63 0 0 ABS 0 sfr63 -
 __Hstack 0 0 STACK 2 stack -
-_main$1697 4E 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_main$1698 50 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-___lwdiv@counter 7D 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+_main$1735 51 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_main$1736 53 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+___lwdiv@counter 22 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 __Hbank10 0 0 BANK10 1 bank10 -
 __Hbank11 0 0 BANK11 1 bank11 -
 __Hbank12 0 0 BANK12 1 bank12 -
@@ -900,15 +1017,15 @@ __Hbank60 0 0 BANK60 1 bank60 -
 __Hbank61 0 0 BANK61 1 bank61 -
 __Hbank62 0 0 BANK62 1 bank62 -
 __Hbank63 0 0 BANK63 1 bank63 -
-tempSit@iterm 2E 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+tempSit@iterm 31 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 __Hbigram 0 0 ABS 0 bigram -
 __Hmaintext 0 0 ABS 0 maintext -
-__end_of_lcd_write_nibble C0C 0 CODE 0 text16 dist/Config_1/production\code.production.o
-__end_of_display_write_string AC4 0 CODE 0 text8 dist/Config_1/production\code.production.o
-display_write_number3@value 24 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+__end_of_lcd_write_nibble FD2 0 CODE 0 text13 dist/Config_1/production\code.production.o
+__end_of_display_write_string E88 0 CODE 0 text5 dist/Config_1/production\code.production.o
+display_write_number3@value 27 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 __Hcommon 0 0 ABS 0 common -
 __Hconfig 10018 0 CONFIG 4 config -
-ADC_Read@adc 25 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+ADC_Read@adc 28 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 __Lbank0 0 0 ABS 0 bank0 -
 __Lbank1 0 0 ABS 0 bank1 -
 __Lbank2 0 0 ABS 0 bank2 -
@@ -919,9 +1036,9 @@ __Lbank6 0 0 BANK6 1 bank6 -
 __Lbank7 0 0 BANK7 1 bank7 -
 __Lbank8 0 0 BANK8 1 bank8 -
 __Lbank9 0 0 BANK9 1 bank9 -
-__Lcinit 2A 0 CODE 0 cinit -
+__Lcinit 72 0 CODE 0 cinit -
 __Lidloc 0 0 IDLOC 5 idloc -
-_display_init 96C 0 CODE 0 text13 dist/Config_1/production\code.production.o
+_display_init C86 0 CODE 0 text10 dist/Config_1/production\code.production.o
 __Lsfr10 0 0 ABS 0 sfr10 -
 __Lsfr11 0 0 ABS 0 sfr11 -
 __Lsfr12 0 0 ABS 0 sfr12 -
@@ -977,12 +1094,12 @@ __Lsfr61 0 0 ABS 0 sfr61 -
 __Lsfr62 0 0 ABS 0 sfr62 -
 __Lsfr63 0 0 ABS 0 sfr63 -
 __Lstack 0 0 STACK 2 stack -
-main@temp_avg_c 43 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+main@temp_avg_c 46 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 _INTCONbits B 0 ABS 0 - dist/Config_1/production\code.production.o
 __Habs1 0 0 ABS 0 abs1 -
 __Hcode 0 0 ABS 0 code -
 __Hheap 0 0 HEAP 7 heap -
-__Hinit 28 0 CODE 0 init -
+__Hinit 6E 0 CODE 0 init -
 __Hsfr0 0 0 ABS 0 sfr0 -
 __Hsfr1 0 0 ABS 0 sfr1 -
 __Hsfr2 0 0 ABS 0 sfr2 -
@@ -997,7 +1114,7 @@ __Htext 0 0 ABS 0 text -
 __Labs1 0 0 ABS 0 abs1 -
 __Lcode 0 0 ABS 0 code -
 __Lheap 0 0 HEAP 7 heap -
-__Linit 28 0 CODE 0 init -
+__Linit 6E 0 CODE 0 init -
 __Lsfr0 0 0 ABS 0 sfr0 -
 __Lsfr1 0 0 ABS 0 sfr1 -
 __Lsfr2 0 0 ABS 0 sfr2 -
@@ -1009,70 +1126,83 @@ __Lsfr7 0 0 ABS 0 sfr7 -
 __Lsfr8 0 0 ABS 0 sfr8 -
 __Lsfr9 0 0 ABS 0 sfr9 -
 __Ltext 0 0 ABS 0 text -
-__pstringtext1 D30 0 STRCODE 0 stringtext1 dist/Config_1/production\code.production.o
-__pstringtext2 D48 0 STRCODE 0 stringtext2 dist/Config_1/production\code.production.o
-__pstringtext3 D52 0 STRCODE 0 stringtext3 dist/Config_1/production\code.production.o
+__pstringtext1 FF4 0 STRCODE 0 stringtext1 dist/Config_1/production\code.production.o
+__pstringtext2 12C 0 STRCODE 0 stringtext2 dist/Config_1/production\code.production.o
+__pstringtext3 122 0 STRCODE 0 stringtext3 dist/Config_1/production\code.production.o
 __pstringtext4 0 0 STRCODE 0 stringtext4 dist/Config_1/production\code.production.o
+_hot_air_heater_on 66 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
 _SSP1CON1 190 0 ABS 0 - dist/Config_1/production\code.production.o
 _SSP1CON2 191 0 ABS 0 - dist/Config_1/production\code.production.o
-___wmul B70 0 CODE 0 text4 dist/Config_1/production\code.production.o
-main@fan_percent 4B 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-__LcstackBANK0 0 0 ABS 0 cstackBANK0 -
+___lmul D5E 0 CODE 0 text29 dist/Config_1/production\code.production.o
+___wmul F36 0 CODE 0 text32 dist/Config_1/production\code.production.o
+main@fan_percent 48 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_fan_pwm_duty_steps 6A 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
+__LcstackBANK0 10A 0 ABS 0 cstackBANK0 -
 int$flags 7E 0 ABS 0 - dist/Config_1/production\code.production.o
-__HcstackCOMMON 0 0 ABS 0 cstackCOMMON -
+__HcstackCOMMON 10A 0 ABS 0 cstackCOMMON -
 _ISR 8 0 CODE 0 intentry dist/Config_1/production\code.production.o
-__S0 6BA 0 ABS 0 - -
-__S1 7E 0 ABS 0 - -
-__end_of_lcd_expander_write D10 0 CODE 0 text18 dist/Config_1/production\code.production.o
-?_ADC_Read 20 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-__end_of_display_update 4EE 0 CODE 0 text7 dist/Config_1/production\code.production.o
-__end_of_ISR 28 0 CODE 0 intentry dist/Config_1/production\code.production.o
-_lcd_send A42 0 CODE 0 text15 dist/Config_1/production\code.production.o
-_ADC_Read_i 5F 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
+__S0 800 0 ABS 0 - -
+__S1 A6 0 ABS 0 - -
+__end_of_lcd_expander_write FE 0 CODE 0 text15 dist/Config_1/production\code.production.o
+?_ADC_Read 23 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+__end_of_display_update 762 0 CODE 0 text4 dist/Config_1/production\code.production.o
+__end_of_ISR 6E 0 CODE 0 intentry dist/Config_1/production\code.production.o
+_lcd_send E06 0 CODE 0 text12 dist/Config_1/production\code.production.o
+_ADC_Read_i 6B 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
 _PWM3CONbits 316 0 ABS 0 - dist/Config_1/production\code.production.o
 __Lintentry 8 0 CODE 0 intentry -
-reset_vec 0 0 CODE 0 reset_vec C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_12.o
-__pdataBANK0 63 0 BANK0 1 dataBANK0 dist/Config_1/production\code.production.o
-__LbssBANK0 0 0 ABS 0 bssBANK0 -
-__end_of_lcd_send A86 0 CODE 0 text15 dist/Config_1/production\code.production.o
-__end_of_PWM_SetDuty BDA 0 CODE 0 text28 dist/Config_1/production\code.production.o
-_lcd_expander_write D00 0 CODE 0 text18 dist/Config_1/production\code.production.o
-_I2C1_WaitIdle D20 0 CODE 0 text24 dist/Config_1/production\code.production.o
-__end_of_display_write_number3 96C 0 CODE 0 text10 dist/Config_1/production\code.production.o
-__Lstringtext1 0 0 ABS 0 stringtext1 -
-__Lstringtext2 0 0 ABS 0 stringtext2 -
-__Lstringtext3 0 0 ABS 0 stringtext3 -
-__Lstringtext4 0 0 ABS 0 stringtext4 -
-__end_of_Timer0_1ms_Init C7E 0 CODE 0 text26 dist/Config_1/production\code.production.o
+___lldiv@divisor 24 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+reset_vec 0 0 CODE 0 reset_vec C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_12.o
+ISR@fan_phase 7C 0 COMMON 1 bssCOMMON dist/Config_1/production\code.production.o
+__pdataBANK0 6E 0 BANK0 1 dataBANK0 dist/Config_1/production\code.production.o
+__LbssBANK0 122 0 ABS 0 bssBANK0 -
+__LbssBANK1 122 0 ABS 0 bssBANK1 -
+__end_of_lcd_send E4A 0 CODE 0 text12 dist/Config_1/production\code.production.o
+__end_of_PWM_SetDuty FA0 0 CODE 0 text25 dist/Config_1/production\code.production.o
+_lcd_expander_write EE 0 CODE 0 text15 dist/Config_1/production\code.production.o
+_I2C1_WaitIdle A4 0 CODE 0 text21 dist/Config_1/production\code.production.o
+__end_of_display_write_number3 C86 0 CODE 0 text7 dist/Config_1/production\code.production.o
+__Lstringtext1 136 0 ABS 0 stringtext1 -
+__Lstringtext2 12C 0 ABS 0 stringtext2 -
+__Lstringtext3 122 0 ABS 0 stringtext3 -
+__Lstringtext4 122 0 ABS 0 stringtext4 -
+__end_of_Timer0_1ms_Init 88 0 CODE 0 text23 dist/Config_1/production\code.production.o
+ISR@fan_ms_divider 64 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
 _PIE0bits 716 0 ABS 0 - dist/Config_1/production\code.production.o
-I2C1_WriteByte@data 77 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-_tempSit$1699 30 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-PWM_SetDuty@permille 70 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-__end_of_display_init 9DA 0 CODE 0 text13 dist/Config_1/production\code.production.o
-I2C1_Write@i 75 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-__ptext10 8E8 0 CODE 0 text10 dist/Config_1/production\code.production.o
-__ptext11 D3C 0 CODE 0 text11 dist/Config_1/production\code.production.o
-__ptext12 B00 0 CODE 0 text12 dist/Config_1/production\code.production.o
-__ptext13 96C 0 CODE 0 text13 dist/Config_1/production\code.production.o
-__ptext14 B38 0 CODE 0 text14 dist/Config_1/production\code.production.o
-__ptext15 A42 0 CODE 0 text15 dist/Config_1/production\code.production.o
-__ptext16 BDA 0 CODE 0 text16 dist/Config_1/production\code.production.o
-__ptext17 C3C 0 CODE 0 text17 dist/Config_1/production\code.production.o
-__ptext18 D00 0 CODE 0 text18 dist/Config_1/production\code.production.o
-__ptext19 D10 0 CODE 0 text19 dist/Config_1/production\code.production.o
-__ptext20 AC4 0 CODE 0 text20 dist/Config_1/production\code.production.o
-__ptext21 D5C 0 CODE 0 text21 dist/Config_1/production\code.production.o
-__ptext22 D66 0 CODE 0 text22 dist/Config_1/production\code.production.o
-__ptext23 CEA 0 CODE 0 text23 dist/Config_1/production\code.production.o
-__ptext24 D20 0 CODE 0 text24 dist/Config_1/production\code.production.o
-__ptext25 C9E 0 CODE 0 text25 dist/Config_1/production\code.production.o
-__ptext26 C5E 0 CODE 0 text26 dist/Config_1/production\code.production.o
-__ptext27 C0C 0 CODE 0 text27 dist/Config_1/production\code.production.o
-__ptext28 BA6 0 CODE 0 text28 dist/Config_1/production\code.production.o
-__ptext29 CD2 0 CODE 0 text29 dist/Config_1/production\code.production.o
-__ptext30 C7E 0 CODE 0 text30 dist/Config_1/production\code.production.o
-___awdiv 7BE 0 CODE 0 text2 dist/Config_1/production\code.production.o
-___lwdiv 9DA 0 CODE 0 text5 dist/Config_1/production\code.production.o
+I2C1_WriteByte@data 78 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+_tempSit$1737 33 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+PWM_SetDuty@permille 71 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+__end_of_adc_to_temperature_c E06 0 CODE 0 text28 dist/Config_1/production\code.production.o
+__end_of_display_init CF4 0 CODE 0 text10 dist/Config_1/production\code.production.o
+I2C1_Write@i 76 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+__ptext10 C86 0 CODE 0 text10 dist/Config_1/production\code.production.o
+__ptext11 EC4 0 CODE 0 text11 dist/Config_1/production\code.production.o
+__ptext12 E06 0 CODE 0 text12 dist/Config_1/production\code.production.o
+__ptext13 FA0 0 CODE 0 text13 dist/Config_1/production\code.production.o
+__ptext14 FD2 0 CODE 0 text14 dist/Config_1/production\code.production.o
+__ptext15 EE 0 CODE 0 text15 dist/Config_1/production\code.production.o
+__ptext16 DE 0 CODE 0 text16 dist/Config_1/production\code.production.o
+__ptext17 E88 0 CODE 0 text17 dist/Config_1/production\code.production.o
+__ptext18 D4 0 CODE 0 text18 dist/Config_1/production\code.production.o
+__ptext19 CA 0 CODE 0 text19 dist/Config_1/production\code.production.o
+__ptext20 B4 0 CODE 0 text20 dist/Config_1/production\code.production.o
+__ptext21 A4 0 CODE 0 text21 dist/Config_1/production\code.production.o
+__ptext22 88 0 CODE 0 text22 dist/Config_1/production\code.production.o
+__ptext23 68 0 CODE 0 text23 dist/Config_1/production\code.production.o
+__ptext24 38 0 CODE 0 text24 dist/Config_1/production\code.production.o
+__ptext25 F6C 0 CODE 0 text25 dist/Config_1/production\code.production.o
+__ptext26 20 0 CODE 0 text26 dist/Config_1/production\code.production.o
+__ptext27 3BE 0 CODE 0 text27 dist/Config_1/production\code.production.o
+__ptext28 DBC 0 CODE 0 text28 dist/Config_1/production\code.production.o
+__ptext29 D5E 0 CODE 0 text29 dist/Config_1/production\code.production.o
+__ptext30 A34 0 CODE 0 text30 dist/Config_1/production\code.production.o
+__ptext31 988 0 CODE 0 text31 dist/Config_1/production\code.production.o
+__ptext32 F36 0 CODE 0 text32 dist/Config_1/production\code.production.o
+__ptext33 CF4 0 CODE 0 text33 dist/Config_1/production\code.production.o
+__ptext34 0 0 CODE 0 text34 dist/Config_1/production\code.production.o
+___awdiv AD8 0 CODE 0 text2 dist/Config_1/production\code.production.o
+___lldiv A34 0 CODE 0 text30 dist/Config_1/production\code.production.o
+___lwdiv CF4 0 CODE 0 text33 dist/Config_1/production\code.production.o
 __Lbank10 0 0 BANK10 1 bank10 -
 __Lbank11 0 0 BANK11 1 bank11 -
 __Lbank12 0 0 BANK12 1 bank12 -
@@ -1127,144 +1257,164 @@ __Lbank60 0 0 BANK60 1 bank60 -
 __Lbank61 0 0 BANK61 1 bank61 -
 __Lbank62 0 0 BANK62 1 bank62 -
 __Lbank63 0 0 BANK63 1 bank63 -
-__pmaintext 5C 0 CODE 0 maintext dist/Config_1/production\code.production.o
-_temp_avg 59 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
+__pmaintext B4 0 CODE 0 maintext dist/Config_1/production\code.production.o
+_temp_avg 62 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
 __Lbigram 0 0 ABS 0 bigram -
-__end_of_tempSit 658 0 CODE 0 text1 dist/Config_1/production\code.production.o
-_pid_en 61 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
-__end_of_display_backlight C5E 0 CODE 0 text17 dist/Config_1/production\code.production.o
+HotAir_Control_100ms@requested_fan 3C 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+___lmul@multiplier 71 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+__end_of_tempSit 8CE 0 CODE 0 text1 dist/Config_1/production\code.production.o
+_pid_en 6D 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
+__end_of_display_backlight FF4 0 CODE 0 text14 dist/Config_1/production\code.production.o
 __Lcommon 0 0 ABS 0 common -
 __Lconfig 0 0 CONFIG 4 config -
-__end_of_I2C1_Init CEA 0 CODE 0 text29 dist/Config_1/production\code.production.o
-__end_of_I2C1_Stop D66 0 CODE 0 text21 dist/Config_1/production\code.production.o
-display_set_cursor@addr 28 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_display_write_number3 8E8 0 CODE 0 text10 dist/Config_1/production\code.production.o
-___wmul@multiplier 70 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+__end_of_I2C1_Init 38 0 CODE 0 text26 dist/Config_1/production\code.production.o
+__end_of_I2C1_Stop DE 0 CODE 0 text18 dist/Config_1/production\code.production.o
+display_set_cursor@addr 29 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_display_write_number3 C02 0 CODE 0 text7 dist/Config_1/production\code.production.o
+___wmul@multiplier 71 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
 _LATAbits 18 0 ABS 0 - dist/Config_1/production\code.production.o
 _LATBbits 19 0 ABS 0 - dist/Config_1/production\code.production.o
-___lwdiv@divisor 76 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+___lwdiv@divisor 77 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
 _SSP1CLKPPS 1EC5 0 ABS 0 - dist/Config_1/production\code.production.o
+HotAir_Control_100ms@sensor_ok 3B 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 _SSP1DATPPS 1EC6 0 ABS 0 - dist/Config_1/production\code.production.o
 _ADCON0bits 9D 0 ABS 0 - dist/Config_1/production\code.production.o
-_I2C1_Init CD2 0 CODE 0 text29 dist/Config_1/production\code.production.o
+_I2C1_Init 20 0 CODE 0 text26 dist/Config_1/production\code.production.o
 _ADCON1bits 9E 0 ABS 0 - dist/Config_1/production\code.production.o
-_I2C1_Stop D5C 0 CODE 0 text21 dist/Config_1/production\code.production.o
+_I2C1_Stop D4 0 CODE 0 text18 dist/Config_1/production\code.production.o
+_hot_air_set_adc A0 0 BANK1 1 bssBANK1 dist/Config_1/production\code.production.o
 __pbssBIGRAM 208C 0 ABS 0 - dist/Config_1/production\code.production.o
-_Timer0_1ms_Init C5E 0 CODE 0 text26 dist/Config_1/production\code.production.o
+_Timer0_1ms_Init 68 0 CODE 0 text23 dist/Config_1/production\code.production.o
 __Lspace_0 0 0 ABS 0 - -
 __Lspace_1 0 0 ABS 0 - -
 __Lspace_2 0 0 ABS 0 - -
 __Lspace_3 0 0 ABS 0 - -
 __Lspace_4 0 0 ABS 0 - -
-__HcstackBANK0 0 0 ABS 0 cstackBANK0 -
-I2C1_WriteByte@addr7 78 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+__pbssCOMMON 7C 0 COMMON 1 bssCOMMON dist/Config_1/production\code.production.o
+__HcstackBANK0 10A 0 ABS 0 cstackBANK0 -
+I2C1_WriteByte@addr7 79 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
 _PIR0bits 70C 0 ABS 0 - dist/Config_1/production\code.production.o
-__Lend_init 28 0 CODE 0 end_init -
-__LcstackCOMMON 0 0 ABS 0 cstackCOMMON -
-__end_of_lcd_command B70 0 CODE 0 text14 dist/Config_1/production\code.production.o
-end_of_initialization 56 0 CODE 0 cinit dist/Config_1/production\code.production.o
-_tick_1ms 62 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
-_tick_pid 5B 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
+__Lend_init 6E 0 CODE 0 end_init -
+__LcstackCOMMON 10A 0 ABS 0 cstackCOMMON -
+__end_of_lcd_command EFE 0 CODE 0 text11 dist/Config_1/production\code.production.o
+end_of_initialization AE 0 CODE 0 cinit dist/Config_1/production\code.production.o
+_tick_1ms 0 0 ABS 0 - dist/Config_1/production\code.production.o
+_tick_pid A2 0 BANK1 1 bssBANK1 dist/Config_1/production\code.production.o
 _T2CLKCONbits 290 0 ABS 0 - dist/Config_1/production\code.production.o
-__Hintentry 28 0 CODE 0 intentry -
-I2C1_Write@len 72 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+__Hintentry 6E 0 CODE 0 intentry -
+I2C1_Write@len 73 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
 _TX1STAbits 11E 0 ABS 0 - dist/Config_1/production\code.production.o
+_hot_air_temp_adc 60 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
 _PPSLOCKbits 1E8F 0 ABS 0 - dist/Config_1/production\code.production.o
 __Lstrings 0 0 ABS 0 strings -
-___awdiv@quotient 77 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-?___awdiv 70 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-___lwdiv@dividend 78 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-?___lwdiv 76 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+___awdiv@quotient 78 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+?___awdiv 71 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+___lwdiv@dividend 79 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+?___lldiv 24 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+?___lwdiv 77 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+_fan_duty_permille 5C 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
 __Hreset_vec 2 0 CODE 0 reset_vec -
 _BAUD1CONbits 11F 0 ABS 0 - dist/Config_1/production\code.production.o
-tempSit@p 32 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-__HbssBANK0 0 0 ABS 0 bssBANK0 -
-__end_of_UART_Init CBA 0 CODE 0 text25 dist/Config_1/production\code.production.o
-_I2C1_Start D66 0 CODE 0 text22 dist/Config_1/production\code.production.o
-_I2C1_Write AC4 0 CODE 0 text20 dist/Config_1/production\code.production.o
-__ptext1 4EE 0 CODE 0 text1 dist/Config_1/production\code.production.o
-__ptext2 7BE 0 CODE 0 text2 dist/Config_1/production\code.production.o
-__ptext3 712 0 CODE 0 text3 dist/Config_1/production\code.production.o
-__ptext4 B70 0 CODE 0 text4 dist/Config_1/production\code.production.o
-__ptext5 9DA 0 CODE 0 text5 dist/Config_1/production\code.production.o
-__ptext6 860 0 CODE 0 text6 dist/Config_1/production\code.production.o
-__ptext7 330 0 CODE 0 text7 dist/Config_1/production\code.production.o
-__ptext8 A86 0 CODE 0 text8 dist/Config_1/production\code.production.o
-__ptext9 658 0 CODE 0 text9 dist/Config_1/production\code.production.o
-display_write_number3@h 27 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-display_write_number3@t 28 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-display_write_number3@u 29 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-tempSit@iterm_now 2C 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+tempSit@p 35 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+__HbssBANK0 122 0 ABS 0 bssBANK0 -
+__HbssBANK1 122 0 ABS 0 bssBANK1 -
+__end_of_UART_Init A4 0 CODE 0 text22 dist/Config_1/production\code.production.o
+_I2C1_Start CA 0 CODE 0 text19 dist/Config_1/production\code.production.o
+_I2C1_Write E88 0 CODE 0 text17 dist/Config_1/production\code.production.o
+__ptext1 762 0 CODE 0 text1 dist/Config_1/production\code.production.o
+__ptext2 AD8 0 CODE 0 text2 dist/Config_1/production\code.production.o
+__ptext3 B7A 0 CODE 0 text3 dist/Config_1/production\code.production.o
+__ptext4 5A4 0 CODE 0 text4 dist/Config_1/production\code.production.o
+__ptext5 E4A 0 CODE 0 text5 dist/Config_1/production\code.production.o
+__ptext6 8CE 0 CODE 0 text6 dist/Config_1/production\code.production.o
+__ptext7 C02 0 CODE 0 text7 dist/Config_1/production\code.production.o
+__ptext8 FE 0 CODE 0 text8 dist/Config_1/production\code.production.o
+__ptext9 EFE 0 CODE 0 text9 dist/Config_1/production\code.production.o
+HotAir_Control_100ms@set_c 37 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+display_write_number3@h 2A 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+display_write_number3@t 2B 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+display_write_number3@u 2C 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+tempSit@iterm_now 2F 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+main@air_display_temp 4D 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 __Lpowerup 0 0 CODE 0 powerup -
-_display_backlight$720 7B 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+_display_backlight$741 21 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+__end_of_HotAir_Control_100ms 5A4 0 CODE 0 text27 dist/Config_1/production\code.production.o
 __Leeprom_data 0 0 EEDATA 3 eeprom_data -
 __H__absolute__ 0 0 ABS 0 __absolute__ -
-_s_backlight 64 0 BANK0 1 dataBANK0 dist/Config_1/production\code.production.o
-_display_backlight C3C 0 CODE 0 text17 dist/Config_1/production\code.production.o
+_s_backlight 6F 0 BANK0 1 dataBANK0 dist/Config_1/production\code.production.o
+_display_backlight FD2 0 CODE 0 text14 dist/Config_1/production\code.production.o
 __Lreset_vec 0 0 CODE 0 reset_vec -
-main@srt_temp 55 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-__Hstringtext1 0 0 ABS 0 stringtext1 -
-__Hstringtext2 0 0 ABS 0 stringtext2 -
-__Hstringtext3 0 0 ABS 0 stringtext3 -
-__Hstringtext4 0 0 ABS 0 stringtext4 -
-_UART_Init C9E 0 CODE 0 text25 dist/Config_1/production\code.production.o
-_s_display_ctrl 63 0 BANK0 1 dataBANK0 dist/Config_1/production\code.production.o
-___heap_hi 0 0 ABS 0 - C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_12.o
-___heap_lo 0 0 ABS 0 - C:\Users\siddyq\AppData\Local\Temp\xcAsdqc.\driver_tmp_12.o
-__end_of__initialization 56 0 CODE 0 cinit dist/Config_1/production\code.production.o
+main@srt_temp 58 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+__Hstringtext1 136 0 ABS 0 stringtext1 -
+__Hstringtext2 12C 0 ABS 0 stringtext2 -
+__Hstringtext3 122 0 ABS 0 stringtext3 -
+__Hstringtext4 122 0 ABS 0 stringtext4 -
+_UART_Init 88 0 CODE 0 text22 dist/Config_1/production\code.production.o
+_s_display_ctrl 6E 0 BANK0 1 dataBANK0 dist/Config_1/production\code.production.o
+___heap_hi 0 0 ABS 0 - C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_12.o
+___heap_lo 0 0 ABS 0 - C:\Users\siddyq\AppData\Local\Temp\xcAsg20.\driver_tmp_12.o
+__end_of__initialization AE 0 CODE 0 cinit dist/Config_1/production\code.production.o
 __Lfunctab 0 0 ENTRY 0 functab -
-tempSit@err 38 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_display_write_string A86 0 CODE 0 text8 dist/Config_1/production\code.production.o
-__pidataBANK0 D70 0 CODE 0 idataBANK0 dist/Config_1/production\code.production.o
+tempSit@err 3B 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_display_write_string E4A 0 CODE 0 text5 dist/Config_1/production\code.production.o
+__pidataBANK0 4 0 CODE 0 idataBANK0 dist/Config_1/production\code.production.o
 _SP1BRGH 11C 0 ABS 0 - dist/Config_1/production\code.production.o
 _SP1BRGL 11B 0 ABS 0 - dist/Config_1/production\code.production.o
-__end_of_I2C1_WaitIdle D30 0 CODE 0 text24 dist/Config_1/production\code.production.o
+__end_of_I2C1_WaitIdle B4 0 CODE 0 text21 dist/Config_1/production\code.production.o
 __Lclrtext 0 0 ABS 0 clrtext -
 _SSP1CON1bits 190 0 ABS 0 - dist/Config_1/production\code.production.o
 _SSP1CON2bits 191 0 ABS 0 - dist/Config_1/production\code.production.o
-display_update@iron_temp 2C 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-tempSit@tempNa 28 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-_I2C1_WriteByte D10 0 CODE 0 text19 dist/Config_1/production\code.production.o
+___lmul@product 20 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+display_update@iron_temp 2F 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+tempSit@tempNa 2B 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+HotAir_Control_100ms@temp_c 39 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_fan_request_adc 5E 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
+___lmul@multiplicand 75 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+_I2C1_WriteByte DE 0 CODE 0 text16 dist/Config_1/production\code.production.o
+___lldiv@quotient 2C 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 __pcstackCOMMON 70 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-_PWM_Init C0C 0 CODE 0 text27 dist/Config_1/production\code.production.o
+_PWM_Init 38 0 CODE 0 text24 dist/Config_1/production\code.production.o
 _SSP1ADD 18D 0 ABS 0 - dist/Config_1/production\code.production.o
 _SSP1BUF 18C 0 ABS 0 - dist/Config_1/production\code.production.o
-__Hend_init 2A 0 CODE 0 end_init -
-display_write_char@c 7D 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-__end_of_I2C1_Start D70 0 CODE 0 text22 dist/Config_1/production\code.production.o
-__end_of_I2C1_Write B00 0 CODE 0 text20 dist/Config_1/production\code.production.o
-__end_of_main 330 0 CODE 0 maintext dist/Config_1/production\code.production.o
-__end_of_pins 8E8 0 CODE 0 text6 dist/Config_1/production\code.production.o
-lcd_send@low 21 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-I2C1_Write@addr7 74 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+__Hend_init 72 0 CODE 0 end_init -
+display_write_char@c 26 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+__end_of_I2C1_Start D4 0 CODE 0 text19 dist/Config_1/production\code.production.o
+__end_of_I2C1_Write EC4 0 CODE 0 text17 dist/Config_1/production\code.production.o
+__end_of_main 3BE 0 CODE 0 maintext dist/Config_1/production\code.production.o
+__end_of_pins C02 0 CODE 0 text3 dist/Config_1/production\code.production.o
+lcd_send@low 23 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+I2C1_Write@addr7 75 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+adc_to_temperature_c@adc 31 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 _RXPPS 1ECB 0 ABS 0 - dist/Config_1/production\code.production.o
-_SW_Dp 60 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
+_SW_Dp 6C 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
 _TMR0H 59D 0 ABS 0 - dist/Config_1/production\code.production.o
 _TMR0L 59C 0 ABS 0 - dist/Config_1/production\code.production.o
-__end_of_PWM_Init C3C 0 CODE 0 text27 dist/Config_1/production\code.production.o
+__end_of_PWM_Init 68 0 CODE 0 text24 dist/Config_1/production\code.production.o
 __Hram 0 0 ABS 0 ram -
 __Lram 0 0 ABS 0 ram -
-__end_of_display_set_cursor B38 0 CODE 0 text12 dist/Config_1/production\code.production.o
+__end_of_display_set_cursor F36 0 CODE 0 text9 dist/Config_1/production\code.production.o
 _avr_t 208C 0 ABS 1 - dist/Config_1/production\code.production.o
-_i_PID 57 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
-display_iron_temp@iron_temp 2C 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+_i_PID 5A 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
+display_iron_temp@iron_temp 2F 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 __pintentry 8 0 CODE 0 intentry dist/Config_1/production\code.production.o
-__HdataBANK0 0 0 ABS 0 dataBANK0 -
-__initialization 2A 0 CODE 0 cinit dist/Config_1/production\code.production.o
-__pbssBANK0 57 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
+_hot_air_timer_ms 68 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
+__HdataBANK0 122 0 ABS 0 dataBANK0 -
+__initialization 72 0 CODE 0 cinit dist/Config_1/production\code.production.o
+__pbssBANK0 5A 0 BANK0 1 bssBANK0 dist/Config_1/production\code.production.o
+__pbssBANK1 A0 0 BANK1 1 bssBANK1 dist/Config_1/production\code.production.o
 _T2CONbits 28E 0 ABS 0 - dist/Config_1/production\code.production.o
 _PPSLOCK 1E8F 0 ABS 0 - dist/Config_1/production\code.production.o
-___wmul@product 74 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
-_ADC_Read$538 23 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-main@oldsrt_temp 47 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-lcd_send@data 22 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-lcd_send@high 20 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
-lcd_send@mode 23 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+___wmul@product 75 0 COMMON 1 cstackCOMMON dist/Config_1/production\code.production.o
+_ADC_Read$559 26 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+main@oldsrt_temp 49 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+lcd_send@data 24 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+lcd_send@high 22 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
+lcd_send@mode 25 0 BANK0 1 cstackBANK0 dist/Config_1/production\code.production.o
 _ANSELAbits 1F38 0 ABS 0 - dist/Config_1/production\code.production.o
 _ANSELBbits 1F43 0 ABS 0 - dist/Config_1/production\code.production.o
 _ANSELCbits 1F4E 0 ABS 0 - dist/Config_1/production\code.production.o
-_tempSit 4EE 0 CODE 0 text1 dist/Config_1/production\code.production.o
-__end_of_I2C1_WriteByte D20 0 CODE 0 text19 dist/Config_1/production\code.production.o
+_tempSit 762 0 CODE 0 text1 dist/Config_1/production\code.production.o
+__end_of_I2C1_WriteByte EE 0 CODE 0 text16 dist/Config_1/production\code.production.o
 # %SPLITSTAB Section
 # This section enumerates all the psect splits performed by the assembler.
 # The beginning of the section is indicated by %SPLITSTAB.
@@ -1293,14 +1443,13 @@ _avr_t 1 208C 0
 # and size are in units of delta. The file address is in units of bytes.
 # All other numeric quantities are in decimal.
 %SEGMENTS
-text11 0 69E D3C 6 2
-text21 0 6AE D5C C 2
-cstackCOMMON 1 70 70 E 1
-cstackBANK0 1 20 20 45 1
-stringtext1 0 698 D30 6 2
-stringtext2 0 6A4 D48 A 2
-intentry 0 4 8 694 2
+cstackCOMMON 1 70 70 D 1
+cstackBANK0 1 20 20 50 1
+stringtext1 0 7FA FF4 6 2
+intentry 0 4 8 7F6 2
 reset_vec 0 0 0 1 2
+bssBANK1 1 A0 A0 6 1
+idataBANK0 0 2 4 2 2
 # %NOTES Section
 # This section contains data of all the note-psects.  The beginning of the section
 # is indicated by %NOTES. The first line indicates the name and decimal

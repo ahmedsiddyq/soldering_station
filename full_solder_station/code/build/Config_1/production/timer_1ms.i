@@ -6046,8 +6046,9 @@ void Timer0_1ms_Init(void);
 
 
 
-volatile uint8_t tick_1ms = 0;
 
+extern volatile uint8_t fan_pwm_duty_steps;
+extern volatile uint8_t fan_kick_100ms;
 
 void Timer0_1ms_Init(void)
 {
@@ -6065,12 +6066,33 @@ void Timer0_1ms_Init(void)
 
 void __attribute__((picinterrupt(("")))) ISR(void)
 {
+    static uint8_t fan_phase = 0;
+    static uint8_t fan_ms_divider = 0;
+
     if (PIR0bits.TMR0IF)
     {
         PIR0bits.TMR0IF = 0;
         TMR0H = 0xFC;
         TMR0L = 0x18;
         tick_1ms = 1;
+
+
+        fan_phase++;
+        if (fan_phase >= 10u)
+            fan_phase = 0u;
+
+        fan_ms_divider++;
+        if (fan_ms_divider >= 100u)
+        {
+            fan_ms_divider = 0u;
+            if (fan_kick_100ms != 0u)
+                fan_kick_100ms--;
+        }
+
+        if (fan_kick_100ms != 0u)
+            LATBbits.LATB6 = 1;
+        else
+            LATBbits.LATB6 = (fan_phase < fan_pwm_duty_steps) ? 1 : 0;
 
     }
 

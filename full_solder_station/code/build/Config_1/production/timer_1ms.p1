@@ -46,6 +46,26 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _INTCONbits `VS30 ~T0 @X0 0 e@11 ]
 [t ~ __interrupt . k ]
 [t T1 __interrupt ]
+"7 ./timer_1ms.h
+[; ;./timer_1ms.h: 7: extern volatile uint8_t tick_1ms;
+[v _tick_1ms `Vuc ~T0 @X0 0 e ]
+"11 timer_1ms.c
+[; ;timer_1ms.c: 11: extern volatile uint8_t fan_kick_100ms;
+[v _fan_kick_100ms `Vuc ~T0 @X0 0 e ]
+"805 D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 805:     struct {
+[s S47 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S47 . . LATB4 LATB5 LATB6 LATB7 ]
+"804
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 804: typedef union {
+[u S46 `S47 1 ]
+[n S46 . . ]
+"813
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 813: extern volatile LATBbits_t LATBbits __attribute__((address(0x019)));
+[v _LATBbits `VS46 ~T0 @X0 0 e@25 ]
+"10 timer_1ms.c
+[; ;timer_1ms.c: 10: extern volatile uint8_t fan_pwm_duty_steps;
+[v _fan_pwm_duty_steps `Vuc ~T0 @X0 0 e ]
 "111 D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 111: __asm("INDF0 equ 00h");
 [; <" INDF0 equ 00h ;# ">
@@ -592,80 +612,133 @@ Version 4.0 HI-TECH Software Intermediate Code
 "9570
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 9570: __asm("TOSH equ 01FEFh");
 [; <" TOSH equ 01FEFh ;# ">
-"9 timer_1ms.c
-[; ;timer_1ms.c: 9: volatile uint8_t tick_1ms = 0;
-[v _tick_1ms `Vuc ~T0 @X0 1 e ]
-[i _tick_1ms
--> -> 0 `i `uc
-]
-"12
-[; ;timer_1ms.c: 12: void Timer0_1ms_Init(void)
+"13 timer_1ms.c
+[; ;timer_1ms.c: 13: void Timer0_1ms_Init(void)
 [v _Timer0_1ms_Init `(v ~T0 @X0 1 ef ]
-"13
-[; ;timer_1ms.c: 13: {
+"14
+[; ;timer_1ms.c: 14: {
 {
 [e :U _Timer0_1ms_Init ]
 [f ]
-"14
-[; ;timer_1ms.c: 14:     T0CON1 = 0x43;
-[e = _T0CON1 -> -> 67 `i `uc ]
 "15
-[; ;timer_1ms.c: 15:     TMR0H = 0xFC;
-[e = _TMR0H -> -> 252 `i `uc ]
+[; ;timer_1ms.c: 15:     T0CON1 = 0x43;
+[e = _T0CON1 -> -> 67 `i `uc ]
 "16
-[; ;timer_1ms.c: 16:     TMR0L = 0x18;
+[; ;timer_1ms.c: 16:     TMR0H = 0xFC;
+[e = _TMR0H -> -> 252 `i `uc ]
+"17
+[; ;timer_1ms.c: 17:     TMR0L = 0x18;
 [e = _TMR0L -> -> 24 `i `uc ]
-"18
-[; ;timer_1ms.c: 18:     PIR0bits.TMR0IF = 0;
-[e = . . _PIR0bits 0 3 -> -> 0 `i `uc ]
 "19
-[; ;timer_1ms.c: 19:     PIE0bits.TMR0IE = 1;
-[e = . . _PIE0bits 0 3 -> -> 1 `i `uc ]
+[; ;timer_1ms.c: 19:     PIR0bits.TMR0IF = 0;
+[e = . . _PIR0bits 0 3 -> -> 0 `i `uc ]
 "20
-[; ;timer_1ms.c: 20:     T0CON0 = 0x90;
+[; ;timer_1ms.c: 20:     PIE0bits.TMR0IE = 1;
+[e = . . _PIE0bits 0 3 -> -> 1 `i `uc ]
+"21
+[; ;timer_1ms.c: 21:     T0CON0 = 0x90;
 [e = _T0CON0 -> -> 144 `i `uc ]
-"22
-[; ;timer_1ms.c: 22:     INTCONbits.PEIE = 1;
-[e = . . _INTCONbits 0 2 -> -> 1 `i `uc ]
 "23
-[; ;timer_1ms.c: 23:     INTCONbits.GIE = 1;
-[e = . . _INTCONbits 0 3 -> -> 1 `i `uc ]
+[; ;timer_1ms.c: 23:     INTCONbits.PEIE = 1;
+[e = . . _INTCONbits 0 2 -> -> 1 `i `uc ]
 "24
-[; ;timer_1ms.c: 24: }
+[; ;timer_1ms.c: 24:     INTCONbits.GIE = 1;
+[e = . . _INTCONbits 0 3 -> -> 1 `i `uc ]
+"25
+[; ;timer_1ms.c: 25: }
 [e :UE 507 ]
 }
 [v $root$_ISR `(v ~T0 @X0 0 e ]
-"26
-[; ;timer_1ms.c: 26: void __attribute__((picinterrupt(("")))) ISR(void)
-[v _ISR `(v ~T1 @X0 1 ef ]
 "27
-[; ;timer_1ms.c: 27: {
+[; ;timer_1ms.c: 27: void __attribute__((picinterrupt(("")))) ISR(void)
+[v _ISR `(v ~T1 @X0 1 ef ]
+"28
+[; ;timer_1ms.c: 28: {
 {
 [e :U _ISR ]
 [f ]
-"28
-[; ;timer_1ms.c: 28:     if (PIR0bits.TMR0IF)
-[e $ ! != -> . . _PIR0bits 0 3 `i -> 0 `i 509  ]
 "29
-[; ;timer_1ms.c: 29:     {
-{
+[; ;timer_1ms.c: 29:     static uint8_t fan_phase = 0;
+[v F3543 `uc ~T0 @X0 1 s fan_phase ]
+[i F3543
+-> -> 0 `i `uc
+]
 "30
-[; ;timer_1ms.c: 30:         PIR0bits.TMR0IF = 0;
-[e = . . _PIR0bits 0 3 -> -> 0 `i `uc ]
-"31
-[; ;timer_1ms.c: 31:         TMR0H = 0xFC;
-[e = _TMR0H -> -> 252 `i `uc ]
+[; ;timer_1ms.c: 30:     static uint8_t fan_ms_divider = 0;
+[v F3544 `uc ~T0 @X0 1 s fan_ms_divider ]
+[i F3544
+-> -> 0 `i `uc
+]
 "32
-[; ;timer_1ms.c: 32:         TMR0L = 0x18;
-[e = _TMR0L -> -> 24 `i `uc ]
+[; ;timer_1ms.c: 32:     if (PIR0bits.TMR0IF)
+[e $ ! != -> . . _PIR0bits 0 3 `i -> 0 `i 509  ]
 "33
-[; ;timer_1ms.c: 33:         tick_1ms = 1;
-[e = _tick_1ms -> -> 1 `i `uc ]
+[; ;timer_1ms.c: 33:     {
+{
+"34
+[; ;timer_1ms.c: 34:         PIR0bits.TMR0IF = 0;
+[e = . . _PIR0bits 0 3 -> -> 0 `i `uc ]
 "35
-[; ;timer_1ms.c: 35:     }
+[; ;timer_1ms.c: 35:         TMR0H = 0xFC;
+[e = _TMR0H -> -> 252 `i `uc ]
+"36
+[; ;timer_1ms.c: 36:         TMR0L = 0x18;
+[e = _TMR0L -> -> 24 `i `uc ]
+"37
+[; ;timer_1ms.c: 37:         tick_1ms = 1;
+[e = _tick_1ms -> -> 1 `i `uc ]
+"40
+[; ;timer_1ms.c: 40:         fan_phase++;
+[e ++ F3543 -> -> 1 `i `uc ]
+"41
+[; ;timer_1ms.c: 41:         if (fan_phase >= 10u)
+[e $ ! >= -> F3543 `ui -> 10 `ui 510  ]
+"42
+[; ;timer_1ms.c: 42:             fan_phase = 0u;
+[e = F3543 -> -> 0 `ui `uc ]
+[e :U 510 ]
+"44
+[; ;timer_1ms.c: 44:         fan_ms_divider++;
+[e ++ F3544 -> -> 1 `i `uc ]
+"45
+[; ;timer_1ms.c: 45:         if (fan_ms_divider >= 100u)
+[e $ ! >= -> F3544 `ui -> 100 `ui 511  ]
+"46
+[; ;timer_1ms.c: 46:         {
+{
+"47
+[; ;timer_1ms.c: 47:             fan_ms_divider = 0u;
+[e = F3544 -> -> 0 `ui `uc ]
+"48
+[; ;timer_1ms.c: 48:             if (fan_kick_100ms != 0u)
+[e $ ! != -> _fan_kick_100ms `ui -> 0 `ui 512  ]
+"49
+[; ;timer_1ms.c: 49:                 fan_kick_100ms--;
+[e -- _fan_kick_100ms -> -> 1 `i `Vuc ]
+[e :U 512 ]
+"50
+[; ;timer_1ms.c: 50:         }
+}
+[e :U 511 ]
+"52
+[; ;timer_1ms.c: 52:         if (fan_kick_100ms != 0u)
+[e $ ! != -> _fan_kick_100ms `ui -> 0 `ui 513  ]
+"53
+[; ;timer_1ms.c: 53:             LATBbits.LATB6 = 1;
+[e = . . _LATBbits 0 3 -> -> 1 `i `uc ]
+[e $U 514  ]
+"54
+[; ;timer_1ms.c: 54:         else
+[e :U 513 ]
+"55
+[; ;timer_1ms.c: 55:             LATBbits.LATB6 = (fan_phase < fan_pwm_duty_steps) ? 1 : 0;
+[e = . . _LATBbits 0 3 -> ? < -> F3543 `i -> _fan_pwm_duty_steps `i : -> 1 `i -> 0 `i `uc ]
+[e :U 514 ]
+"57
+[; ;timer_1ms.c: 57:     }
 }
 [e :U 509 ]
-"39
-[; ;timer_1ms.c: 39: }
+"61
+[; ;timer_1ms.c: 61: }
 [e :UE 508 ]
 }
