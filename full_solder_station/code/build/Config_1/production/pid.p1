@@ -551,96 +551,100 @@ Version 4.0 HI-TECH Software Intermediate Code
 "9570
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 9570: __asm("TOSH equ 01FEFh");
 [; <" TOSH equ 01FEFh ;# ">
-"8 ./pid.h
-[; ;./pid.h: 8: int32_t i_PID = 0;
-[v _i_PID `l ~T0 @X0 1 e ]
+"3 pid.c
+[; ;pid.c: 3: int16_t i_PID = 0;
+[v _i_PID `s ~T0 @X0 1 e ]
 [i _i_PID
--> -> 0 `i `l
+-> -> 0 `i `s
 ]
-"2 pid.c
-[; ;pid.c: 2: void tempSit(uint16_t tempNa){
+"5
+[; ;pid.c: 5: void tempSit(uint16_t tempNa)
 [v _tempSit `(v ~T0 @X0 1 ef1`us ]
+"6
+[; ;pid.c: 6: {
 {
 [e :U _tempSit ]
+"5
+[; ;pid.c: 5: void tempSit(uint16_t tempNa)
 [v _tempNa `us ~T0 @X0 1 r1 ]
-[f ]
-"3
-[; ;pid.c: 3: int32_t temp_now = (int32_t)tempNa;
-[v _temp_now `l ~T0 @X0 1 a ]
-[e = _temp_now -> _tempNa `l ]
-"4
-[; ;pid.c: 4: int32_t set_now = (int32_t)(((ADC_Read(4u) * 35U) / 45U) + 200U);
-[v _set_now `l ~T0 @X0 1 a ]
-[e = _set_now -> + / * -> ( _ADC_Read (1 -> -> 4 `ui `uc `ui -> 35 `ui -> 45 `ui -> 200 `ui `l ]
 "6
-[; ;pid.c: 6: int32_t err = set_now - temp_now;
-[v _err `l ~T0 @X0 1 a ]
-[e = _err - _set_now _temp_now ]
+[; ;pid.c: 6: {
+[f ]
+"7
+[; ;pid.c: 7:     int16_t err = (int16_t)(((ADC_Read(4u) * 7u) / 9u) + 200u) - (int16_t)tempNa;
+[v _err `s ~T0 @X0 1 a ]
+[e = _err -> - -> -> + / * -> ( _ADC_Read (1 -> -> 4 `ui `uc `ui -> 7 `ui -> 9 `ui -> 200 `ui `s `i -> -> _tempNa `s `i `s ]
 "8
-[; ;pid.c: 8: int32_t p = err * 5;
-[v _p `l ~T0 @X0 1 a ]
-[e = _p * _err -> -> 5 `i `l ]
+[; ;pid.c: 8:     int16_t p = (int16_t)(err * 5);
+[v _p `s ~T0 @X0 1 a ]
+[e = _p -> * -> _err `i -> 5 `i `s ]
+"9
+[; ;pid.c: 9:     int16_t iterm_now = (int16_t)((i_PID * 1) / 20);
+[v _iterm_now `s ~T0 @X0 1 a ]
+[e = _iterm_now -> / * -> _i_PID `i -> 1 `i -> 20 `i `s ]
 "10
-[; ;pid.c: 10: int32_t iterm_now = (i_PID * 1) / 20;
-[v _iterm_now `l ~T0 @X0 1 a ]
-[e = _iterm_now / * _i_PID -> -> 1 `i `l -> -> 20 `i `l ]
-"11
-[; ;pid.c: 11: int32_t duty_check = iterm_now + p;
-[v _duty_check `l ~T0 @X0 1 a ]
-[e = _duty_check + _iterm_now _p ]
-"13
-[; ;pid.c: 13: if (!((duty_check >= 1000 && err > 0) ||
-[e $ ! ! || && >= _duty_check -> -> 1000 `i `l > _err -> -> 0 `i `l && <= _duty_check -> -> 0 `i `l < _err -> -> 0 `i `l 508  ]
-"15
-[; ;pid.c: 15: {
+[; ;pid.c: 10:     int16_t duty_check = (int16_t)(iterm_now + p);
+[v _duty_check `s ~T0 @X0 1 a ]
+[e = _duty_check -> + -> _iterm_now `i -> _p `i `s ]
+"12
+[; ;pid.c: 12:     if (!((duty_check >= 1000 && err > 0) ||
+[e $ ! ! || && >= -> _duty_check `i -> 1000 `i > -> _err `i -> 0 `i && <= -> _duty_check `i -> 0 `i < -> _err `i -> 0 `i 508  ]
+"14
+[; ;pid.c: 14:     {
 {
-"16
-[; ;pid.c: 16:     i_PID += err;
-[e =+ _i_PID _err ]
+"15
+[; ;pid.c: 15:         i_PID = (int16_t)(i_PID + err);
+[e = _i_PID -> + -> _i_PID `i -> _err `i `s ]
+"17
+[; ;pid.c: 17:         if (i_PID > (1000 * 20 / 1))
+[e $ ! > -> _i_PID `i / * -> 1000 `i -> 20 `i -> 1 `i 509  ]
 "18
-[; ;pid.c: 18:     if (i_PID > (1000L * 20 / 1))
-[e $ ! > _i_PID / * -> 1000 `l -> -> 20 `i `l -> -> 1 `i `l 509  ]
-"19
-[; ;pid.c: 19:         i_PID = 1000L * 20 / 1;
-[e = _i_PID / * -> 1000 `l -> -> 20 `i `l -> -> 1 `i `l ]
+[; ;pid.c: 18:             i_PID = (1000 * 20 / 1);
+[e = _i_PID -> / * -> 1000 `i -> 20 `i -> 1 `i `s ]
 [e :U 509 ]
+"20
+[; ;pid.c: 20:         if (i_PID < 0)
+[e $ ! < -> _i_PID `i -> 0 `i 510  ]
 "21
-[; ;pid.c: 21:     if (i_PID < 0)
-[e $ ! < _i_PID -> -> 0 `i `l 510  ]
-"22
-[; ;pid.c: 22:         i_PID = 0;
-[e = _i_PID -> -> 0 `i `l ]
+[; ;pid.c: 21:             i_PID = 0;
+[e = _i_PID -> -> 0 `i `s ]
 [e :U 510 ]
-"23
-[; ;pid.c: 23: }
+"22
+[; ;pid.c: 22:     }
 }
 [e :U 508 ]
+"24
+[; ;pid.c: 24:     {
+{
 "25
-[; ;pid.c: 25: int32_t iterm = (i_PID * 1) / 20;
-[v _iterm `l ~T0 @X0 1 a ]
-[e = _iterm / * _i_PID -> -> 1 `i `l -> -> 20 `i `l ]
+[; ;pid.c: 25:         int16_t iterm = (int16_t)((i_PID * 1) / 20);
+[v _iterm `s ~T0 @X0 1 a ]
+[e = _iterm -> / * -> _i_PID `i -> 1 `i -> 20 `i `s ]
 "26
-[; ;pid.c: 26: int32_t duty = iterm + p;
-[v _duty `l ~T0 @X0 1 a ]
-[e = _duty + _iterm _p ]
+[; ;pid.c: 26:         int16_t duty = (int16_t)(iterm + p);
+[v _duty `s ~T0 @X0 1 a ]
+[e = _duty -> + -> _iterm `i -> _p `i `s ]
 "28
-[; ;pid.c: 28: if (duty > 1000)
-[e $ ! > _duty -> -> 1000 `i `l 511  ]
+[; ;pid.c: 28:         if (duty > 1000)
+[e $ ! > -> _duty `i -> 1000 `i 511  ]
 "29
-[; ;pid.c: 29:     duty = 1000;
-[e = _duty -> -> 1000 `i `l ]
+[; ;pid.c: 29:             duty = 1000;
+[e = _duty -> -> 1000 `i `s ]
 [e :U 511 ]
 "31
-[; ;pid.c: 31: if (duty < 0)
-[e $ ! < _duty -> -> 0 `i `l 512  ]
+[; ;pid.c: 31:         if (duty < 0)
+[e $ ! < -> _duty `i -> 0 `i 512  ]
 "32
-[; ;pid.c: 32:     duty = 0;
-[e = _duty -> -> 0 `i `l ]
+[; ;pid.c: 32:             duty = 0;
+[e = _duty -> -> 0 `i `s ]
 [e :U 512 ]
 "34
-[; ;pid.c: 34: PWM_SetDuty((uint16_t)duty);
+[; ;pid.c: 34:         PWM_SetDuty((uint16_t)duty);
 [e ( _PWM_SetDuty (1 -> _duty `us ]
 "35
-[; ;pid.c: 35: }
+[; ;pid.c: 35:     }
+}
+"36
+[; ;pid.c: 36: }
 [e :UE 507 ]
 }

@@ -6200,7 +6200,7 @@ void PWM_SetDuty(uint16_t permille);
 
 
 
-int32_t i_PID = 0;
+extern int16_t i_PID;
 
 
 
@@ -6299,11 +6299,11 @@ void main(void)
 
 
     uint16_t srt_temp =
-        (uint16_t)(((((ADC_Read(4u) * 35U) / 45U) + 200U) * 351UL) / 553UL);
+        (uint16_t)(((uint16_t)(((ADC_Read(4u) * 7u) / 9u) + 200u) * 33u) / 52u);
 
     uint16_t oldsrt_temp = srt_temp;
 
-    int32_t dtt = 0;
+    int16_t dtt = 0;
 
 
 
@@ -6316,7 +6316,7 @@ void main(void)
 
 
         srt_temp =
-            (uint16_t)(((((ADC_Read(4u) * 35U) / 45U) + 200U) * 351UL) / 553UL);
+            (uint16_t)(((((ADC_Read(4u) * 7u) / 9u) + 200u) * 351UL) / 553UL);
 
 
 
@@ -6325,7 +6325,7 @@ void main(void)
 
         if (pid_en)
         {
-            uint32_t sum = 0;
+            uint16_t sum = 0;
 
 
 
@@ -6355,14 +6355,14 @@ void main(void)
 
 
             uint16_t temp_avg_c =
-                (uint16_t)((temp_avg * 351UL) / 553UL);
+                (uint16_t)((temp_avg * 33u) / 52u);
 
 
 
 
             uint16_t fan_adc = ADC_Read(21u);
             uint8_t fan_percent =
-                (uint8_t)((fan_adc * 100UL) / 1023UL);
+                (uint8_t)((fan_adc * 25u + 128u) / 256u);
 
 
 
@@ -6441,8 +6441,8 @@ void main(void)
 
 
             dtt =
-                (int32_t)srt_temp -
-                (int32_t)oldsrt_temp;
+                (int16_t)srt_temp -
+                (int16_t)oldsrt_temp;
 
 
 

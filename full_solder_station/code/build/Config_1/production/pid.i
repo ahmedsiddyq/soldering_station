@@ -6050,7 +6050,7 @@ void PWM_Init(void);
 void PWM_SetDuty(uint16_t permille);
 # 7 "./pid.h" 2
 
-int32_t i_PID = 0;
+extern int16_t i_PID;
 
 
 
@@ -6058,37 +6058,38 @@ int32_t i_PID = 0;
 void tempSit(uint16_t tempNa);
 # 1 "pid.c" 2
 
-void tempSit(uint16_t tempNa){
-int32_t temp_now = (int32_t)tempNa;
-int32_t set_now = (int32_t)(((ADC_Read(4u) * 35U) / 45U) + 200U);
 
-int32_t err = set_now - temp_now;
+int16_t i_PID = 0;
 
-int32_t p = err * 5;
-
-int32_t iterm_now = (i_PID * 1) / 20;
-int32_t duty_check = iterm_now + p;
-
-if (!((duty_check >= 1000 && err > 0) ||
-      (duty_check <= 0 && err < 0)))
+void tempSit(uint16_t tempNa)
 {
-    i_PID += err;
+    int16_t err = (int16_t)(((ADC_Read(4u) * 7u) / 9u) + 200u) - (int16_t)tempNa;
+    int16_t p = (int16_t)(err * 5);
+    int16_t iterm_now = (int16_t)((i_PID * 1) / 20);
+    int16_t duty_check = (int16_t)(iterm_now + p);
 
-    if (i_PID > (1000L * 20 / 1))
-        i_PID = 1000L * 20 / 1;
+    if (!((duty_check >= 1000 && err > 0) ||
+          (duty_check <= 0 && err < 0)))
+    {
+        i_PID = (int16_t)(i_PID + err);
 
-    if (i_PID < 0)
-        i_PID = 0;
-}
+        if (i_PID > (1000 * 20 / 1))
+            i_PID = (1000 * 20 / 1);
 
-int32_t iterm = (i_PID * 1) / 20;
-int32_t duty = iterm + p;
+        if (i_PID < 0)
+            i_PID = 0;
+    }
 
-if (duty > 1000)
-    duty = 1000;
+    {
+        int16_t iterm = (int16_t)((i_PID * 1) / 20);
+        int16_t duty = (int16_t)(iterm + p);
 
-if (duty < 0)
-    duty = 0;
+        if (duty > 1000)
+            duty = 1000;
 
-PWM_SetDuty((uint16_t)duty);
+        if (duty < 0)
+            duty = 0;
+
+        PWM_SetDuty((uint16_t)duty);
+    }
 }

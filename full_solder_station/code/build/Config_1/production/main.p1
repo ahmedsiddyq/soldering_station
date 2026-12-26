@@ -886,12 +886,6 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;./pin_deffiine.h: 97: }
 [e :UE 507 ]
 }
-"8 ./pid.h
-[; ;./pid.h: 8: int32_t i_PID = 0;
-[v _i_PID `l ~T0 @X0 1 e ]
-[i _i_PID
--> -> 0 `i `l
-]
 "13 main.c
 [; ;main.c: 13: uint16_t avr_t[50] = {0};
 [v _avr_t `us ~T0 @X0 -> 50 `i e ]
@@ -981,15 +975,15 @@ Version 4.0 HI-TECH Software Intermediate Code
 "53
 [; ;main.c: 53:     uint16_t srt_temp =
 [v _srt_temp `us ~T0 @X0 1 a ]
-[e = _srt_temp -> / * -> + / * -> ( _ADC_Read (1 -> -> 4 `ui `uc `ui -> 35 `ui -> 45 `ui -> 200 `ui `ul -> 351 `ul -> 553 `ul `us ]
+[e = _srt_temp -> / * -> -> + / * -> ( _ADC_Read (1 -> -> 4 `ui `uc `ui -> 7 `ui -> 9 `ui -> 200 `ui `us `ui -> 33 `ui -> 52 `ui `us ]
 "56
 [; ;main.c: 56:     uint16_t oldsrt_temp = srt_temp;
 [v _oldsrt_temp `us ~T0 @X0 1 a ]
 [e = _oldsrt_temp _srt_temp ]
 "58
-[; ;main.c: 58:     int32_t dtt = 0;
-[v _dtt `l ~T0 @X0 1 a ]
-[e = _dtt -> -> 0 `i `l ]
+[; ;main.c: 58:     int16_t dtt = 0;
+[v _dtt `s ~T0 @X0 1 a ]
+[e = _dtt -> -> 0 `i `s ]
 "63
 [; ;main.c: 63:     while (1)
 [e :U 510 ]
@@ -998,7 +992,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "70
 [; ;main.c: 70:         srt_temp =
-[e = _srt_temp -> / * -> + / * -> ( _ADC_Read (1 -> -> 4 `ui `uc `ui -> 35 `ui -> 45 `ui -> 200 `ui `ul -> 351 `ul -> 553 `ul `us ]
+[e = _srt_temp -> / * -> + / * -> ( _ADC_Read (1 -> -> 4 `ui `uc `ui -> 7 `ui -> 9 `ui -> 200 `ui `ul -> 351 `ul -> 553 `ul `us ]
 "78
 [; ;main.c: 78:         if (pid_en)
 [e $ ! != -> _pid_en `i -> 0 `i 512  ]
@@ -1006,9 +1000,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;main.c: 79:         {
 {
 "80
-[; ;main.c: 80:             uint32_t sum = 0;
-[v _sum `ul ~T0 @X0 1 a ]
-[e = _sum -> -> -> 0 `i `l `ul ]
+[; ;main.c: 80:             uint16_t sum = 0;
+[v _sum `us ~T0 @X0 1 a ]
+[e = _sum -> -> 0 `i `us ]
 "85
 [; ;main.c: 85:             for (uint8_t p = 0; p < 50; p++)
 {
@@ -1022,7 +1016,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "87
 [; ;main.c: 87:                 sum += avr_t[p];
-[e =+ _sum -> *U + &U _avr_t * -> _p `ux -> -> # *U &U _avr_t `ui `ux `ul ]
+[e =+ _sum -> *U + &U _avr_t * -> _p `ux -> -> # *U &U _avr_t `ui `ux `us ]
 "88
 [; ;main.c: 88:             }
 }
@@ -1032,7 +1026,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 }
 "93
 [; ;main.c: 93:             temp_avg =
-[e = _temp_avg -> / _sum -> -> -> 50 `i `l `ul `us ]
+[e = _temp_avg -> / -> _sum `ui -> -> 50 `i `ui `us ]
 "99
 [; ;main.c: 99:             tempSit(temp_avg);
 [e ( _tempSit (1 _temp_avg ]
@@ -1042,7 +1036,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 "109
 [; ;main.c: 109:             uint16_t temp_avg_c =
 [v _temp_avg_c `us ~T0 @X0 1 a ]
-[e = _temp_avg_c -> / * -> _temp_avg `ul -> 351 `ul -> 553 `ul `us ]
+[e = _temp_avg_c -> / * -> _temp_avg `ui -> 33 `ui -> 52 `ui `us ]
 "115
 [; ;main.c: 115:             uint16_t fan_adc = ADC_Read(21u);
 [v _fan_adc `us ~T0 @X0 1 a ]
@@ -1050,7 +1044,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 "116
 [; ;main.c: 116:             uint8_t fan_percent =
 [v _fan_percent `uc ~T0 @X0 1 a ]
-[e = _fan_percent -> / * -> _fan_adc `ul -> 100 `ul -> 1023 `ul `uc ]
+[e = _fan_percent -> / + * -> _fan_adc `ui -> 25 `ui -> 128 `ui -> 256 `ui `uc ]
 "121
 [; ;main.c: 121:             uint16_t iron_display_temp = SW_Dp ? srt_temp : temp_avg_c;
 [v _iron_display_temp `us ~T0 @X0 1 a ]
@@ -1143,23 +1137,23 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :U 519 ]
 "195
 [; ;main.c: 195:             dtt =
-[e = _dtt - -> _srt_temp `l -> _oldsrt_temp `l ]
+[e = _dtt -> - -> -> _srt_temp `s `i -> -> _oldsrt_temp `s `i `s ]
 "202
 [; ;main.c: 202:             if (dtt < 0)
-[e $ ! < _dtt -> -> 0 `i `l 521  ]
+[e $ ! < -> _dtt `i -> 0 `i 521  ]
 "203
 [; ;main.c: 203:             {
 {
 "204
 [; ;main.c: 204:                 dtt = -dtt;
-[e = _dtt -U _dtt ]
+[e = _dtt -> -U -> _dtt `i `s ]
 "205
 [; ;main.c: 205:             }
 }
 [e :U 521 ]
 "212
 [; ;main.c: 212:             if (dtt > 10)
-[e $ ! > _dtt -> -> 10 `i `l 522  ]
+[e $ ! > -> _dtt `i -> 10 `i 522  ]
 "213
 [; ;main.c: 213:             {
 {
