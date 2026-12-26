@@ -119,9 +119,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 "11 ./display.h
 [; ;./display.h: 11: void display_init(void);
 [v _display_init `(v ~T0 @X0 0 ef ]
-"47 main.c
-[; ;main.c: 47:     display_set_brightness(1);
-[v _display_set_brightness `(i ~T0 @X0 0 e? ]
+"19
+[; ;./display.h: 19: _Bool display_backlight(_Bool on);
+[v _display_backlight `(a ~T0 @X0 0 ef1`a ]
 "17 ./adc.h
 [; ;./adc.h: 17: uint16_t ADC_Read(uint8_t channel);
 [v _ADC_Read `(us ~T0 @X0 0 ef1`uc ]
@@ -918,8 +918,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;main.c: 45:     display_init();
 [e ( _display_init ..  ]
 "47
-[; ;main.c: 47:     display_set_brightness(1);
-[e ( _display_set_brightness -> 1 `i ]
+[; ;main.c: 47:     display_backlight(1);
+[e ( _display_backlight (1 -> -> 1 `i `a ]
 "52
 [; ;main.c: 52:     uint16_t srt_temp =
 [v _srt_temp `us ~T0 @X0 1 a ]
