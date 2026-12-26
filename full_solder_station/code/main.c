@@ -19,6 +19,10 @@
 
 /* ================= GLOBAL VARIABLES ================= */
 
+// 1 ms scheduler flag shared with the Timer0 ISR.
+volatile uint8_t tick_1ms = 0u;
+
+
 static uint16_t avr_t[AVG_SAMPLES];
 static uint16_t iron_temp_sum;
 
