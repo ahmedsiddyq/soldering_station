@@ -1,20 +1,7 @@
  #include "i2c1.h"
 
-// ---- Pin routing (see header comment: default SCL1=RC0, SDA1=RC1) ----
-#define I2C1_SCL_TRIS   TRISCbits.TRISC0
-#define I2C1_SDA_TRIS   TRISCbits.TRISC1
-#define I2C1_SCL_ANSEL  ANSELCbits.ANSC0
-#define I2C1_SDA_ANSEL  ANSELCbits.ANSC1
-
-// PPS input port/pin code = (PORT_INDEX << 3) | PIN_NUMBER, PORT A=0,B=1,C=2...
-#define PPS_IN_RC0      0x10u   // (2<<3)|0
-#define PPS_IN_RC1      0x11u   // (2<<3)|1//data
-
-// PPS output source codes -- from datasheet Table 18-2
-// "PPS Output Selection Table" (DS40002195): 0x07 = SCL1/SCK1, 0x08 = SDA1/SDO1
-#define PPS_OUT_SCL1SCK1 0x07u
-#define PPS_OUT_SDA1SDO1 0x08u
-
+// Pin direction and PPS routing are configured in pins() in pin_deffiine.h:
+// SCL1 -> RB4, SDA1 -> RC2 on the PIC16F15243-I/SS.
 
 
 static void I2C1_WaitIdle(void)
@@ -78,12 +65,8 @@ void I2C1_Init(void)
 {
      // --- Digital I/O + PPS routing ---
 
-     // --- Dedicated I2C pad control (RxyI2C), valid because RC0/RC1
-    // are this device's DEFAULT MSSP1 pins (datasheet Table 18-1).
-    // If you move SDA/SCL to non-default pins with PPS, delete this
-    // block and configure WPUx / ODCONx / SLRCONx / INLVLx by hand
-    // instead (see datasheet section "Dedicated I2C Pad Control
-    // Registers").
+     // Pin setup is handled in pins(): SCL1 is routed to RB4 and SDA1 to RC2.
+    // Use external pull-up resistors on both I2C lines.
 
     // NOTE: internal pull-ups are weak (~ tens of kOhm) and mainly a
     // fallback. The FD650B needs proper external pull-ups (2.2k-4.7k
