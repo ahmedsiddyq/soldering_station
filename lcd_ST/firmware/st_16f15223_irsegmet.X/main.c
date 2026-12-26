@@ -44,7 +44,6 @@ void main(void)
 
     display_init();
 
-    display_set_brightness(1);
 
 
     /* ---------- Variables ---------- */
@@ -113,15 +112,11 @@ void main(void)
 
             if (!SW_Dp)
             {
-                /* Display measured temperature */
-
-                display_write_number(temp_avg_c);
+                display_iron_temp(temp_avg_c, false);
             }
             else
             {
-                /* Display set temperature */
-
-                display_write_number(srt_temp+8000);
+                display_iron_temp(srt_temp, true);
             }
         }
 
