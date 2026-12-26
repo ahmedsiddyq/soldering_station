@@ -21,4 +21,8 @@ void PWM_SetDuty(uint16_t permille)
 {
     if (permille > 1000) permille = 1000;
     PWM3DC = permille << 6;       // 10-bit duty, left-justified in the 16-bit PWM3DC reg
+
+    // The schematic has a separate active-high heater enable on RA5.
+    // Keep it disabled whenever the PWM command is zero.
+    LATAbits.LATA5 = (permille > 0u) ? 1u : 0u;
 }
