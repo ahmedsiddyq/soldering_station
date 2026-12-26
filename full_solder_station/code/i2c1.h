@@ -20,15 +20,8 @@
 
 void  I2C1_Init(void);
 
-// Write 'len' bytes from 'data' to 7-bit address 'addr7'.
-// Returns true if the slave ACKed the address and every data byte.
-bool  I2C1_Write(uint8_t addr7, const uint8_t *data, uint8_t len);
-
-// Convenience: write a single command/data byte.
+// Write one byte to a 7-bit I2C slave address.
 bool  I2C1_WriteByte(uint8_t addr7, uint8_t data);
 
-// Read 'len' bytes from 7-bit address 'addr7' into 'data'.
-// Master NAKs (stops acknowledging) the final byte, per I2C spec.
-bool  I2C1_Read(uint8_t addr7, uint8_t *data, uint8_t len);
 
 #endif // I2C1_H
