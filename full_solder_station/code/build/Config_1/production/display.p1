@@ -1,10 +1,10 @@
 Version 4.0 HI-TECH Software Intermediate Code
-"28 ./i2c1.h
-[; ;./i2c1.h: 28: _Bool I2C1_WriteByte(uint8_t addr7, uint8_t data);
+"24 ./i2c1.h
+[; ;./i2c1.h: 24: _Bool I2C1_WriteByte(uint8_t addr7, uint8_t data);
 [v _I2C1_WriteByte `(a ~T0 @X0 0 ef2`uc`uc ]
-[v F226 `(v ~T0 @X0 1 tf1`ul ]
+[v F218 `(v ~T0 @X0 1 tf1`ul ]
 "12 D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include/builtins.h
-[v __delay `JF226 ~T0 @X0 0 e ]
+[v __delay `JF218 ~T0 @X0 0 e ]
 [p i __delay ]
 "111 D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 111: __asm("INDF0 equ 00h");
@@ -651,9 +651,9 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _high `uc ~T0 @X0 1 a ]
 [e = _high -> | & -> _data `ui -> 240 `ui -> _mode `ui `uc ]
 "54
-[; ;display.c: 54:     uint8_t low = ((data << 4) & 0xF0u) | mode;
+[; ;display.c: 54:     uint8_t low = (uint8_t)((uint8_t)(data << 4) | mode);
 [v _low `uc ~T0 @X0 1 a ]
-[e = _low -> | & -> << -> _data `i -> 4 `i `ui -> 240 `ui -> _mode `ui `uc ]
+[e = _low -> | -> -> << -> _data `i -> 4 `i `uc `i -> _mode `i `uc ]
 "56
 [; ;display.c: 56:     if (!lcd_write_nibble(high))
 [e $ ! ! != -> ( _lcd_write_nibble (1 _high `i -> 0 `i 512  ]
@@ -773,481 +773,320 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :UE 516 ]
 }
 "120
-[; ;display.c: 120: _Bool display_clear(void)
-[v _display_clear `(a ~T0 @X0 1 ef ]
+[; ;display.c: 120: _Bool display_set_cursor(uint8_t col, uint8_t row)
+[v _display_set_cursor `(a ~T0 @X0 1 ef2`uc`uc ]
 "121
 [; ;display.c: 121: {
 {
-[e :U _display_clear ]
-[f ]
-"122
-[; ;display.c: 122:     return lcd_command(0x01u);
-[e ) ( _lcd_command (1 -> -> 1 `ui `uc ]
-[e $UE 517  ]
-"123
-[; ;display.c: 123: }
-[e :UE 517 ]
-}
-"125
-[; ;display.c: 125: _Bool display_set_cursor(uint8_t col, uint8_t row)
-[v _display_set_cursor `(a ~T0 @X0 1 ef2`uc`uc ]
-"126
-[; ;display.c: 126: {
-{
 [e :U _display_set_cursor ]
-"125
-[; ;display.c: 125: _Bool display_set_cursor(uint8_t col, uint8_t row)
+"120
+[; ;display.c: 120: _Bool display_set_cursor(uint8_t col, uint8_t row)
 [v _col `uc ~T0 @X0 1 r1 ]
 [v _row `uc ~T0 @X0 1 r2 ]
-"126
-[; ;display.c: 126: {
+"121
+[; ;display.c: 121: {
 [f ]
-"127
-[; ;display.c: 127:     if (col >= 16u || row >= 2u)
-[e $ ! || >= -> _col `ui -> 16 `ui >= -> _row `ui -> 2 `ui 519  ]
-"128
-[; ;display.c: 128:         return 0;
+"122
+[; ;display.c: 122:     if (col >= 16u || row >= 2u)
+[e $ ! || >= -> _col `ui -> 16 `ui >= -> _row `ui -> 2 `ui 518  ]
+"123
+[; ;display.c: 123:         return 0;
 [e ) -> -> 0 `i `a ]
-[e $UE 518  ]
-[e :U 519 ]
-"130
-[; ;display.c: 130:     uint8_t addr = (row == 0u) ? 0x00u : 0x40u;
+[e $UE 517  ]
+[e :U 518 ]
+"125
+[; ;display.c: 125:     uint8_t addr = (row == 0u) ? 0x00u : 0x40u;
 [v _addr `uc ~T0 @X0 1 a ]
 [e = _addr -> ? == -> _row `ui -> 0 `ui : -> 0 `ui -> 64 `ui `uc ]
-"132
-[; ;display.c: 132:     return lcd_command(
+"127
+[; ;display.c: 127:     return lcd_command(
 [e ) ( _lcd_command (1 -> | -> 128 `ui -> + -> _addr `i -> _col `i `ui `uc ]
-[e $UE 518  ]
+[e $UE 517  ]
+"130
+[; ;display.c: 130: }
+[e :UE 517 ]
+}
+"132
+[; ;display.c: 132: _Bool display_write_char(char c)
+[v _display_write_char `(a ~T0 @X0 1 ef1`uc ]
+"133
+[; ;display.c: 133: {
+{
+[e :U _display_write_char ]
+"132
+[; ;display.c: 132: _Bool display_write_char(char c)
+[v _c `uc ~T0 @X0 1 r1 ]
+"133
+[; ;display.c: 133: {
+[f ]
+"134
+[; ;display.c: 134:     return lcd_send((uint8_t)c, 1);
+[e ) ( _lcd_send (2 , -> _c `uc -> -> 1 `i `a ]
+[e $UE 519  ]
 "135
 [; ;display.c: 135: }
-[e :UE 518 ]
+[e :UE 519 ]
 }
 "137
-[; ;display.c: 137: _Bool display_write_char(char c)
-[v _display_write_char `(a ~T0 @X0 1 ef1`uc ]
+[; ;display.c: 137: _Bool display_write_string(const char *str)
+[v _display_write_string `(a ~T0 @X0 1 ef1`*Cuc ]
 "138
 [; ;display.c: 138: {
 {
-[e :U _display_write_char ]
+[e :U _display_write_string ]
 "137
-[; ;display.c: 137: _Bool display_write_char(char c)
-[v _c `uc ~T0 @X0 1 r1 ]
+[; ;display.c: 137: _Bool display_write_string(const char *str)
+[v _str `*Cuc ~T0 @X0 1 r1 ]
 "138
 [; ;display.c: 138: {
 [f ]
 "139
-[; ;display.c: 139:     return lcd_send((uint8_t)c, 1);
-[e ) ( _lcd_send (2 , -> _c `uc -> -> 1 `i `a ]
-[e $UE 520  ]
+[; ;display.c: 139:     if (!str)
+[e $ ! ! != _str -> -> 0 `i `*Cuc 521  ]
 "140
-[; ;display.c: 140: }
-[e :UE 520 ]
-}
-"142
-[; ;display.c: 142: _Bool display_write_string(const char *str)
-[v _display_write_string `(a ~T0 @X0 1 ef1`*Cuc ]
-"143
-[; ;display.c: 143: {
-{
-[e :U _display_write_string ]
-"142
-[; ;display.c: 142: _Bool display_write_string(const char *str)
-[v _str `*Cuc ~T0 @X0 1 r1 ]
-"143
-[; ;display.c: 143: {
-[f ]
-"144
-[; ;display.c: 144:     if (!str)
-[e $ ! ! != _str -> -> 0 `i `*Cuc 522  ]
-"145
-[; ;display.c: 145:         return 0;
+[; ;display.c: 140:         return 0;
 [e ) -> -> 0 `i `a ]
-[e $UE 521  ]
+[e $UE 520  ]
+[e :U 521 ]
+"142
+[; ;display.c: 142:     while (*str)
+[e $U 522  ]
+[e :U 523 ]
+"143
+[; ;display.c: 143:     {
+{
+"144
+[; ;display.c: 144:         if (!display_write_char(*str++))
+[e $ ! ! != -> ( _display_write_char (1 *U ++ _str * -> -> 1 `i `x -> -> # *U _str `i `x `i -> 0 `i 525  ]
+"145
+[; ;display.c: 145:             return 0;
+[e ) -> -> 0 `i `a ]
+[e $UE 520  ]
+[e :U 525 ]
+"146
+[; ;display.c: 146:     }
+}
 [e :U 522 ]
-"147
-[; ;display.c: 147:     while (*str)
-[e $U 523  ]
+"142
+[; ;display.c: 142:     while (*str)
+[e $ != -> *U _str `i -> 0 `i 523  ]
 [e :U 524 ]
 "148
-[; ;display.c: 148:     {
-{
-"149
-[; ;display.c: 149:         if (!display_write_char(*str++))
-[e $ ! ! != -> ( _display_write_char (1 *U ++ _str * -> -> 1 `i `x -> -> # *U _str `i `x `i -> 0 `i 526  ]
-"150
-[; ;display.c: 150:             return 0;
-[e ) -> -> 0 `i `a ]
-[e $UE 521  ]
-[e :U 526 ]
-"151
-[; ;display.c: 151:     }
-}
-[e :U 523 ]
-"147
-[; ;display.c: 147:     while (*str)
-[e $ != -> *U _str `i -> 0 `i 524  ]
-[e :U 525 ]
-"153
-[; ;display.c: 153:     return 1;
+[; ;display.c: 148:     return 1;
 [e ) -> -> 1 `i `a ]
-[e $UE 521  ]
-"154
-[; ;display.c: 154: }
-[e :UE 521 ]
+[e $UE 520  ]
+"149
+[; ;display.c: 149: }
+[e :UE 520 ]
 }
-"156
-[; ;display.c: 156: _Bool display_display_on(_Bool on)
-[v _display_display_on `(a ~T0 @X0 1 ef1`a ]
-"157
-[; ;display.c: 157: {
-{
-[e :U _display_display_on ]
-"156
-[; ;display.c: 156: _Bool display_display_on(_Bool on)
-[v _on `a ~T0 @X0 1 r1 ]
-"157
-[; ;display.c: 157: {
-[f ]
-"158
-[; ;display.c: 158:     if (on)
-[e $ ! != -> _on `i -> 0 `i 528  ]
-"159
-[; ;display.c: 159:         s_display_ctrl |= 0x04u;
-[e =| _s_display_ctrl -> -> 4 `ui `uc ]
-[e $U 529  ]
-"160
-[; ;display.c: 160:     else
-[e :U 528 ]
-"161
-[; ;display.c: 161:         s_display_ctrl &= (uint8_t)~0x04u;
-[e =& _s_display_ctrl -> -> ~ -> 4 `ui `uc `uc ]
-[e :U 529 ]
-"163
-[; ;display.c: 163:     return lcd_command(
-[e ) ( _lcd_command (1 -> | -> 8 `ui -> _s_display_ctrl `ui `uc ]
-[e $UE 527  ]
-"166
-[; ;display.c: 166: }
-[e :UE 527 ]
-}
-"168
-[; ;display.c: 168: _Bool display_backlight(_Bool on)
+"151
+[; ;display.c: 151: _Bool display_backlight(_Bool on)
 [v _display_backlight `(a ~T0 @X0 1 ef1`a ]
-"169
-[; ;display.c: 169: {
+"152
+[; ;display.c: 152: {
 {
 [e :U _display_backlight ]
-"168
-[; ;display.c: 168: _Bool display_backlight(_Bool on)
+"151
+[; ;display.c: 151: _Bool display_backlight(_Bool on)
 [v _on `a ~T0 @X0 1 r1 ]
-"169
-[; ;display.c: 169: {
+"152
+[; ;display.c: 152: {
 [f ]
-"170
-[; ;display.c: 170:     s_backlight = on ? 0x08u : 0u;
+"153
+[; ;display.c: 153:     s_backlight = on ? 0x08u : 0u;
 [e = _s_backlight -> ? != -> _on `i -> 0 `i : -> 8 `ui -> 0 `ui `uc ]
-"172
-[; ;display.c: 172:     return lcd_expander_write(0x00u);
+"155
+[; ;display.c: 155:     return lcd_expander_write(0x00u);
 [e ) ( _lcd_expander_write (1 -> -> 0 `ui `uc ]
-[e $UE 530  ]
-"173
-[; ;display.c: 173: }
-[e :UE 530 ]
+[e $UE 526  ]
+"156
+[; ;display.c: 156: }
+[e :UE 526 ]
 }
-"180
-[; ;display.c: 180: _Bool display_write_number3(uint16_t value)
+"163
+[; ;display.c: 163: _Bool display_write_number3(uint16_t value)
 [v _display_write_number3 `(a ~T0 @X0 1 ef1`us ]
-"181
-[; ;display.c: 181: {
+"164
+[; ;display.c: 164: {
 {
 [e :U _display_write_number3 ]
-"180
-[; ;display.c: 180: _Bool display_write_number3(uint16_t value)
+"163
+[; ;display.c: 163: _Bool display_write_number3(uint16_t value)
 [v _value `us ~T0 @X0 1 r1 ]
-"181
-[; ;display.c: 181: {
+"164
+[; ;display.c: 164: {
 [f ]
-"182
-[; ;display.c: 182:     if (value > 999u)
-[e $ ! > -> _value `ui -> 999 `ui 532  ]
-"183
-[; ;display.c: 183:         return 0;
+"165
+[; ;display.c: 165:     if (value > 999u)
+[e $ ! > -> _value `ui -> 999 `ui 528  ]
+"166
+[; ;display.c: 166:         return 0;
 [e ) -> -> 0 `i `a ]
-[e $UE 531  ]
-[e :U 532 ]
-"185
-[; ;display.c: 185:     uint8_t hundreds = 0;
+[e $UE 527  ]
+[e :U 528 ]
+"168
+[; ;display.c: 168:     uint8_t hundreds = 0;
 [v _hundreds `uc ~T0 @X0 1 a ]
 [e = _hundreds -> -> 0 `i `uc ]
-"186
-[; ;display.c: 186:     uint8_t tens = 0;
+"169
+[; ;display.c: 169:     uint8_t tens = 0;
 [v _tens `uc ~T0 @X0 1 a ]
 [e = _tens -> -> 0 `i `uc ]
-"188
-[; ;display.c: 188:     while (value >= 100u) {
-[e $U 533  ]
-[e :U 534 ]
+"171
+[; ;display.c: 171:     while (value >= 100u) {
+[e $U 529  ]
+[e :U 530 ]
 {
-"189
-[; ;display.c: 189:         value -= 100u;
+"172
+[; ;display.c: 172:         value -= 100u;
 [e =- _value -> -> 100 `ui `us ]
-"190
-[; ;display.c: 190:         hundreds++;
+"173
+[; ;display.c: 173:         hundreds++;
 [e ++ _hundreds -> -> 1 `i `uc ]
-"191
-[; ;display.c: 191:     }
+"174
+[; ;display.c: 174:     }
 }
+[e :U 529 ]
+"171
+[; ;display.c: 171:     while (value >= 100u) {
+[e $ >= -> _value `ui -> 100 `ui 530  ]
+[e :U 531 ]
+"175
+[; ;display.c: 175:     while (value >= 10u) {
+[e $U 532  ]
 [e :U 533 ]
-"188
-[; ;display.c: 188:     while (value >= 100u) {
-[e $ >= -> _value `ui -> 100 `ui 534  ]
-[e :U 535 ]
-"192
-[; ;display.c: 192:     while (value >= 10u) {
-[e $U 536  ]
-[e :U 537 ]
 {
-"193
-[; ;display.c: 193:         value -= 10u;
+"176
+[; ;display.c: 176:         value -= 10u;
 [e =- _value -> -> 10 `ui `us ]
-"194
-[; ;display.c: 194:         tens++;
+"177
+[; ;display.c: 177:         tens++;
 [e ++ _tens -> -> 1 `i `uc ]
-"195
-[; ;display.c: 195:     }
+"178
+[; ;display.c: 178:     }
 }
-[e :U 536 ]
-"192
-[; ;display.c: 192:     while (value >= 10u) {
-[e $ >= -> _value `ui -> 10 `ui 537  ]
-[e :U 538 ]
-"197
-[; ;display.c: 197:     char h = (char)('0' + hundreds);
+[e :U 532 ]
+"175
+[; ;display.c: 175:     while (value >= 10u) {
+[e $ >= -> _value `ui -> 10 `ui 533  ]
+[e :U 534 ]
+"180
+[; ;display.c: 180:     char h = (char)('0' + hundreds);
 [v _h `uc ~T0 @X0 1 a ]
 [e = _h -> + -> 48 `ui -> _hundreds `ui `uc ]
-"198
-[; ;display.c: 198:     char t = (char)('0' + tens);
+"181
+[; ;display.c: 181:     char t = (char)('0' + tens);
 [v _t `uc ~T0 @X0 1 a ]
 [e = _t -> + -> 48 `ui -> _tens `ui `uc ]
-"199
-[; ;display.c: 199:     char u = (char)('0' + value);
+"182
+[; ;display.c: 182:     char u = (char)('0' + value);
 [v _u `uc ~T0 @X0 1 a ]
 [e = _u -> + -> 48 `ui -> _value `ui `uc ]
-"201
-[; ;display.c: 201:     if (!display_write_char(h))
-[e $ ! ! != -> ( _display_write_char (1 _h `i -> 0 `i 539  ]
-"202
-[; ;display.c: 202:         return 0;
+"184
+[; ;display.c: 184:     if (!display_write_char(h))
+[e $ ! ! != -> ( _display_write_char (1 _h `i -> 0 `i 535  ]
+"185
+[; ;display.c: 185:         return 0;
 [e ) -> -> 0 `i `a ]
-[e $UE 531  ]
-[e :U 539 ]
-"204
-[; ;display.c: 204:     if (!display_write_char(t))
-[e $ ! ! != -> ( _display_write_char (1 _t `i -> 0 `i 540  ]
-"205
-[; ;display.c: 205:         return 0;
+[e $UE 527  ]
+[e :U 535 ]
+"187
+[; ;display.c: 187:     if (!display_write_char(t))
+[e $ ! ! != -> ( _display_write_char (1 _t `i -> 0 `i 536  ]
+"188
+[; ;display.c: 188:         return 0;
 [e ) -> -> 0 `i `a ]
-[e $UE 531  ]
-[e :U 540 ]
-"207
-[; ;display.c: 207:     return display_write_char(u);
+[e $UE 527  ]
+[e :U 536 ]
+"190
+[; ;display.c: 190:     return display_write_char(u);
 [e ) ( _display_write_char (1 _u ]
-[e $UE 531  ]
-"208
-[; ;display.c: 208: }
-[e :UE 531 ]
+[e $UE 527  ]
+"191
+[; ;display.c: 191: }
+[e :UE 527 ]
 }
-"211
-[; ;display.c: 211: _Bool display_write_number(uint16_t value)
-[v _display_write_number `(a ~T0 @X0 1 ef1`us ]
-"212
-[; ;display.c: 212: {
-{
-[e :U _display_write_number ]
-"211
-[; ;display.c: 211: _Bool display_write_number(uint16_t value)
-[v _value `us ~T0 @X0 1 r1 ]
-"212
-[; ;display.c: 212: {
-[f ]
-"213
-[; ;display.c: 213:     char buf[5];
-[v _buf `uc ~T0 @X0 -> 5 `i a ]
-"214
-[; ;display.c: 214:     uint8_t i = sizeof(buf);
-[v _i `uc ~T0 @X0 1 a ]
-[e = _i -> -> # _buf `ui `uc ]
-"216
-[; ;display.c: 216:     do
-[e :U 544 ]
-"217
-[; ;display.c: 217:     {
-{
-"218
-[; ;display.c: 218:         buf[--i] = '0' + (value % 10u);
-[e = *U + &U _buf * -> =- _i -> -> 1 `i `uc `ux -> -> # *U &U _buf `ui `ux -> + -> 48 `ui % -> _value `ui -> 10 `ui `uc ]
-"219
-[; ;display.c: 219:         value /= 10u;
-[e =/ _value -> 10 `ui ]
-"221
-[; ;display.c: 221:     } while (value && i);
-}
-[e $ && != -> _value `ui -> -> 0 `i `ui != -> _i `i -> 0 `i 544  ]
-[e :U 543 ]
-"223
-[; ;display.c: 223:     while (i < sizeof(buf))
-[e $U 545  ]
-[e :U 546 ]
-"224
-[; ;display.c: 224:     {
-{
-"225
-[; ;display.c: 225:         if (!display_write_char(buf[i++]))
-[e $ ! ! != -> ( _display_write_char (1 *U + &U _buf * -> ++ _i -> -> 1 `i `uc `ux -> -> # *U &U _buf `ui `ux `i -> 0 `i 548  ]
-"226
-[; ;display.c: 226:             return 0;
-[e ) -> -> 0 `i `a ]
-[e $UE 541  ]
-[e :U 548 ]
-"227
-[; ;display.c: 227:     }
-}
-[e :U 545 ]
-"223
-[; ;display.c: 223:     while (i < sizeof(buf))
-[e $ < -> _i `ui -> # _buf `ui 546  ]
-[e :U 547 ]
-"229
-[; ;display.c: 229:     return 1;
-[e ) -> -> 1 `i `a ]
-[e $UE 541  ]
-"230
-[; ;display.c: 230: }
-[e :UE 541 ]
-}
-"236
-[; ;display.c: 236: _Bool display_iron_temp(uint16_t iron_temp, _Bool show_setpoint)
-[v _display_iron_temp `(a ~T0 @X0 1 ef2`us`a ]
-"237
-[; ;display.c: 237: {
-{
-[e :U _display_iron_temp ]
-"236
-[; ;display.c: 236: _Bool display_iron_temp(uint16_t iron_temp, _Bool show_setpoint)
-[v _iron_temp `us ~T0 @X0 1 r1 ]
-[v _show_setpoint `a ~T0 @X0 1 r2 ]
-"237
-[; ;display.c: 237: {
-[f ]
-"238
-[; ;display.c: 238:     _Bool ok = 1;
-[v _ok `a ~T0 @X0 1 a ]
-[e = _ok -> -> 1 `i `a ]
-"240
-[; ;display.c: 240:     if (iron_temp > 999u)
-[e $ ! > -> _iron_temp `ui -> 999 `ui 550  ]
-"241
-[; ;display.c: 241:         iron_temp = 999u;
-[e = _iron_temp -> -> 999 `ui `us ]
-[e :U 550 ]
-"243
-[; ;display.c: 243:     ok = display_set_cursor(5, 0) && ok;
-[e = _ok -> -> && != -> ( _display_set_cursor (2 , -> -> 5 `i `uc -> -> 0 `i `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"244
-[; ;display.c: 244:     ok = display_write_number3(iron_temp) && ok;
-[e = _ok -> -> && != -> ( _display_write_number3 (1 _iron_temp `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"247
-[; ;display.c: 247:     ok = display_set_cursor(8, 0) && ok;
-[e = _ok -> -> && != -> ( _display_set_cursor (2 , -> -> 8 `i `uc -> -> 0 `i `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"248
-[; ;display.c: 248:     ok = display_write_char(show_setpoint ? '*' : ' ') && ok;
-[e = _ok -> -> && != -> ( _display_write_char (1 -> ? != -> _show_setpoint `i -> 0 `i : -> 42 `ui -> 32 `ui `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"250
-[; ;display.c: 250:     return ok;
-[e ) _ok ]
-[e $UE 549  ]
-"251
-[; ;display.c: 251: }
-[e :UE 549 ]
-}
-"254
-[; ;display.c: 254: _Bool display_update(uint16_t iron_temp,
+"197
+[; ;display.c: 197: _Bool display_update(uint16_t iron_temp,
 [v _display_update `(a ~T0 @X0 1 ef3`us`us`uc ]
-"257
-[; ;display.c: 257: {
+"200
+[; ;display.c: 200: {
 {
 [e :U _display_update ]
-"254
-[; ;display.c: 254: _Bool display_update(uint16_t iron_temp,
+"197
+[; ;display.c: 197: _Bool display_update(uint16_t iron_temp,
 [v _iron_temp `us ~T0 @X0 1 r1 ]
-"255
-[; ;display.c: 255:                     uint16_t air_temp,
+"198
+[; ;display.c: 198:                     uint16_t air_temp,
 [v _air_temp `us ~T0 @X0 1 r2 ]
-"256
-[; ;display.c: 256:                     uint8_t fan_speed)
+"199
+[; ;display.c: 199:                     uint8_t fan_speed)
 [v _fan_speed `uc ~T0 @X0 1 r3 ]
-"257
-[; ;display.c: 257: {
+"200
+[; ;display.c: 200: {
 [f ]
-"258
-[; ;display.c: 258:     _Bool ok = 1;
+"201
+[; ;display.c: 201:     _Bool ok = 1;
 [v _ok `a ~T0 @X0 1 a ]
 [e = _ok -> -> 1 `i `a ]
-"260
-[; ;display.c: 260:     if (iron_temp > 999u)
-[e $ ! > -> _iron_temp `ui -> 999 `ui 552  ]
-"261
-[; ;display.c: 261:         iron_temp = 999u;
+"203
+[; ;display.c: 203:     if (iron_temp > 999u)
+[e $ ! > -> _iron_temp `ui -> 999 `ui 538  ]
+"204
+[; ;display.c: 204:         iron_temp = 999u;
 [e = _iron_temp -> -> 999 `ui `us ]
-[e :U 552 ]
-"263
-[; ;display.c: 263:     if (air_temp > 999u)
-[e $ ! > -> _air_temp `ui -> 999 `ui 553  ]
-"264
-[; ;display.c: 264:         air_temp = 999u;
+[e :U 538 ]
+"206
+[; ;display.c: 206:     if (air_temp > 999u)
+[e $ ! > -> _air_temp `ui -> 999 `ui 539  ]
+"207
+[; ;display.c: 207:         air_temp = 999u;
 [e = _air_temp -> -> 999 `ui `us ]
-[e :U 553 ]
-"266
-[; ;display.c: 266:     if (fan_speed > 100u)
-[e $ ! > -> _fan_speed `ui -> 100 `ui 554  ]
-"267
-[; ;display.c: 267:         fan_speed = 100u;
+[e :U 539 ]
+"209
+[; ;display.c: 209:     if (fan_speed > 100u)
+[e $ ! > -> _fan_speed `ui -> 100 `ui 540  ]
+"210
+[; ;display.c: 210:         fan_speed = 100u;
 [e = _fan_speed -> -> 100 `ui `uc ]
-[e :U 554 ]
-"270
-[; ;display.c: 270:     ok = display_set_cursor(0, 0) && ok;
+[e :U 540 ]
+"213
+[; ;display.c: 213:     ok = display_set_cursor(0, 0) && ok;
 [e = _ok -> -> && != -> ( _display_set_cursor (2 , -> -> 0 `i `uc -> -> 0 `i `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"271
-[; ;display.c: 271:     ok = display_write_string("IRON:") && ok;
+"214
+[; ;display.c: 214:     ok = display_write_string("IRON:") && ok;
 [e = _ok -> -> && != -> ( _display_write_string (1 :s 2C `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"272
-[; ;display.c: 272:     ok = display_write_number3(iron_temp) && ok;
+"215
+[; ;display.c: 215:     ok = display_write_number3(iron_temp) && ok;
 [e = _ok -> -> && != -> ( _display_write_number3 (1 _iron_temp `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"274
-[; ;display.c: 274:     ok = display_set_cursor(9, 0) && ok;
+"217
+[; ;display.c: 217:     ok = display_set_cursor(9, 0) && ok;
 [e = _ok -> -> && != -> ( _display_set_cursor (2 , -> -> 9 `i `uc -> -> 0 `i `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"275
-[; ;display.c: 275:     ok = display_write_string("AIR:") && ok;
+"218
+[; ;display.c: 218:     ok = display_write_string("AIR:") && ok;
 [e = _ok -> -> && != -> ( _display_write_string (1 :s 4C `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"276
-[; ;display.c: 276:     ok = display_write_number3(air_temp) && ok;
+"219
+[; ;display.c: 219:     ok = display_write_number3(air_temp) && ok;
 [e = _ok -> -> && != -> ( _display_write_number3 (1 _air_temp `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"279
-[; ;display.c: 279:     ok = display_set_cursor(9, 1) && ok;
-[e = _ok -> -> && != -> ( _display_set_cursor (2 , -> -> 9 `i `uc -> -> 1 `i `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"280
-[; ;display.c: 280:     ok = display_write_string("FAN:") && ok;
+"222
+[; ;display.c: 222:     ok = display_set_cursor(8, 1) && ok;
+[e = _ok -> -> && != -> ( _display_set_cursor (2 , -> -> 8 `i `uc -> -> 1 `i `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
+"223
+[; ;display.c: 223:     ok = display_write_string("FAN:") && ok;
 [e = _ok -> -> && != -> ( _display_write_string (1 :s 6C `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"281
-[; ;display.c: 281:     ok = display_write_number3(fan_speed) && ok;
+"224
+[; ;display.c: 224:     ok = display_write_number3(fan_speed) && ok;
 [e = _ok -> -> && != -> ( _display_write_number3 (1 -> _fan_speed `us `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"283
-[; ;display.c: 283:     return ok;
+"225
+[; ;display.c: 225:     ok = display_write_char('%') && ok;
+[e = _ok -> -> && != -> ( _display_write_char (1 -> -> 37 `ui `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
+"227
+[; ;display.c: 227:     return ok;
 [e ) _ok ]
-[e $UE 551  ]
-"284
-[; ;display.c: 284: }
-[e :UE 551 ]
+[e $UE 537  ]
+"228
+[; ;display.c: 228: }
+[e :UE 537 ]
 }
 [a 3C 65 73 82 58 0 ]
 [a 4C 65 73 82 58 0 ]

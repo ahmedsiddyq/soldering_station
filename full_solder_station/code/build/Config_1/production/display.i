@@ -126,18 +126,13 @@ typedef uint32_t uint_fast32_t;
 
 void display_init(void);
 
-_Bool display_clear(void);
 _Bool display_set_cursor(uint8_t col, uint8_t row);
 _Bool display_write_char(char c);
 _Bool display_write_string(const char *str);
 
-_Bool display_display_on(_Bool on);
 _Bool display_backlight(_Bool on);
 
-_Bool display_write_number(uint16_t value);
 _Bool display_write_number3(uint16_t value);
-
-_Bool display_iron_temp(uint16_t iron_temp, _Bool show_setpoint);
 
 _Bool display_update(uint16_t iron_temp,
                     uint16_t air_temp,
@@ -6088,15 +6083,7 @@ extern __bank0 __bit __timeout;
 void I2C1_Init(void);
 
 
-
-_Bool I2C1_Write(uint8_t addr7, const uint8_t *data, uint8_t len);
-
-
 _Bool I2C1_WriteByte(uint8_t addr7, uint8_t data);
-
-
-
-_Bool I2C1_Read(uint8_t addr7, uint8_t *data, uint8_t len);
 # 3 "display.c" 2
 # 21 "display.c"
 static uint8_t s_backlight = 0x08u;
@@ -6132,7 +6119,7 @@ static _Bool lcd_send(uint8_t data, _Bool is_data)
     uint8_t mode = is_data ? 0x01u : 0u;
 
     uint8_t high = (data & 0xF0u) | mode;
-    uint8_t low = ((data << 4) & 0xF0u) | mode;
+    uint8_t low = (uint8_t)((uint8_t)(data << 4) | mode);
 
     if (!lcd_write_nibble(high))
         return 0;
@@ -6198,11 +6185,6 @@ void display_init(void)
 
 
 
-_Bool display_clear(void)
-{
-    return lcd_command(0x01u);
-}
-
 _Bool display_set_cursor(uint8_t col, uint8_t row)
 {
     if (col >= 16u || row >= 2u)
@@ -6232,18 +6214,6 @@ _Bool display_write_string(const char *str)
     }
 
     return 1;
-}
-
-_Bool display_display_on(_Bool on)
-{
-    if (on)
-        s_display_ctrl |= 0x04u;
-    else
-        s_display_ctrl &= (uint8_t)~0x04u;
-
-    return lcd_command(
-        0x08u | s_display_ctrl
-    );
 }
 
 _Bool display_backlight(_Bool on)
@@ -6289,47 +6259,7 @@ _Bool display_write_number3(uint16_t value)
 }
 
 
-_Bool display_write_number(uint16_t value)
-{
-    char buf[5];
-    uint8_t i = sizeof(buf);
 
-    do
-    {
-        buf[--i] = '0' + (value % 10u);
-        value /= 10u;
-
-    } while (value && i);
-
-    while (i < sizeof(buf))
-    {
-        if (!display_write_char(buf[i++]))
-            return 0;
-    }
-
-    return 1;
-}
-
-
-
-
-
-_Bool display_iron_temp(uint16_t iron_temp, _Bool show_setpoint)
-{
-    _Bool ok = 1;
-
-    if (iron_temp > 999u)
-        iron_temp = 999u;
-
-    ok = display_set_cursor(5, 0) && ok;
-    ok = display_write_number3(iron_temp) && ok;
-
-
-    ok = display_set_cursor(8, 0) && ok;
-    ok = display_write_char(show_setpoint ? '*' : ' ') && ok;
-
-    return ok;
-}
 
 
 _Bool display_update(uint16_t iron_temp,
@@ -6357,9 +6287,10 @@ _Bool display_update(uint16_t iron_temp,
     ok = display_write_number3(air_temp) && ok;
 
 
-    ok = display_set_cursor(9, 1) && ok;
+    ok = display_set_cursor(8, 1) && ok;
     ok = display_write_string("FAN:") && ok;
     ok = display_write_number3(fan_speed) && ok;
+    ok = display_write_char('%') && ok;
 
     return ok;
 }

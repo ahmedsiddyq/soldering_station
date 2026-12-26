@@ -6168,7 +6168,8 @@ void pins(void)
 
 
 
-extern volatile uint8_t tick_1ms;
+
+extern volatile uint16_t system_ms;
 
 void Timer0_1ms_Init(void);
 # 42 "./header.h" 2
@@ -6177,14 +6178,7 @@ void Timer0_1ms_Init(void);
 
 
 
-
 void UART_Init(void);
-void UART_Write(char data);
-void UART_WriteString(const char *str);
-uint8_t UART_DataReady(void);
-char UART_Read(void);
-void UART_Write16(uint16_t value);
-void UART_Write16String(uint16_t value, const char *str);
 # 43 "./header.h" 2
 # 1 "./adc.h" 1
 # 23 "./adc.h"
@@ -6231,18 +6225,13 @@ void tempSit(uint16_t tempNa, uint16_t setpoint);
 
 void display_init(void);
 
-_Bool display_clear(void);
 _Bool display_set_cursor(uint8_t col, uint8_t row);
 _Bool display_write_char(char c);
 _Bool display_write_string(const char *str);
 
-_Bool display_display_on(_Bool on);
 _Bool display_backlight(_Bool on);
 
-_Bool display_write_number(uint16_t value);
 _Bool display_write_number3(uint16_t value);
-
-_Bool display_iron_temp(uint16_t iron_temp, _Bool show_setpoint);
 
 _Bool display_update(uint16_t iron_temp,
                     uint16_t air_temp,
@@ -6253,46 +6242,48 @@ _Bool display_update(uint16_t iron_temp,
 void I2C1_Init(void);
 
 
-
-_Bool I2C1_Write(uint8_t addr7, const uint8_t *data, uint8_t len);
-
-
 _Bool I2C1_WriteByte(uint8_t addr7, uint8_t data);
-
-
-
-_Bool I2C1_Read(uint8_t addr7, uint8_t *data, uint8_t len);
 # 48 "./header.h" 2
 # 3 "main.c" 2
-# 22 "main.c"
+# 23 "main.c"
+volatile uint16_t system_ms = 0u;
+
 static uint16_t avr_t[50u];
 static uint16_t iron_temp_sum;
+static uint8_t ADC_Read_i = 0u;
+static uint8_t iron_sensor_valid = 0u;
+static uint8_t iron_filter_initialized = 0u;
 
-uint16_t tick_1s = 0;
-uint16_t tick_pid = 0;
-
-uint8_t pid_en = 0;
-uint8_t SW_Dp = 0;
-
-uint16_t temp_avg = 0;
-uint8_t ADC_Read_i = 0;
+uint8_t SW_Dp = 0u;
 
 
-volatile uint8_t fan_pwm_duty_steps = 0;
-volatile uint8_t fan_kick_100ms = 0;
+volatile uint8_t fan_pwm_duty_steps = 0u;
+volatile uint8_t fan_kick_100ms = 0u;
 
 
-static uint16_t hot_air_temp_adc = 0;
-static uint16_t fan_duty_permille = 0;
-static uint8_t hot_air_timer_ms = 0;
-static uint8_t hot_air_heater_on = 0;
-static uint8_t hot_air_sensor_valid = 0;
+static uint16_t hot_air_temp_adc = 0u;
+static uint16_t fan_duty_permille = 0u;
+static uint8_t hot_air_heater_on = 0u;
+static uint8_t hot_air_sensor_valid = 0u;
+
+static uint16_t millis_now(void)
+{
+    uint8_t gie_state = INTCONbits.GIE;
+    uint16_t value;
+
+    INTCONbits.GIE = 0u;
+    value = system_ms;
+    INTCONbits.GIE = gie_state;
+
+    return value;
+}
 
 static uint16_t adc_to_temperature_c(uint16_t adc)
 {
 
-    return (uint16_t)((adc * 33u) / 52u);
+    return (uint16_t)(((uint32_t)adc * 33u) / 52u);
 }
+
 
 
 static void HotAir_Control_100ms(void)
@@ -6309,14 +6300,19 @@ static void HotAir_Control_100ms(void)
     fan_adc = ADC_Read(21u);
 
     temp_c = adc_to_temperature_c(hot_air_temp_adc);
-    set_c = (uint16_t)(((set_adc * 7u) / 9u) + 200u);
+
+
+
+    set_adc = (uint16_t)(((set_adc * 7u) / 9u) + 200u);
+    set_c = adc_to_temperature_c(set_adc);
+
     requested_fan = (uint16_t)(((uint32_t)fan_adc * 1000u) / 1023u);
 
 
     sensor_ok = (hot_air_temp_adc > 4u) && (hot_air_temp_adc < 1019u);
     hot_air_sensor_valid = sensor_ok;
 
-    if (!sensor_ok || fan_adc < 50u)
+    if (!sensor_ok || (fan_adc < 50u))
     {
         hot_air_heater_on = 0u;
     }
@@ -6332,10 +6328,14 @@ static void HotAir_Control_100ms(void)
     }
 
 
+
     LATAbits.LATA5 = (sensor_ok && hot_air_heater_on) ? 1u : 0u;
 
-
-    if (hot_air_heater_on || (sensor_ok && temp_c > 60u))
+    if (!sensor_ok)
+    {
+        requested_fan = 1000u;
+    }
+    else if (hot_air_heater_on || (temp_c > 60u))
     {
         if (requested_fan < 300u)
             requested_fan = 300u;
@@ -6343,7 +6343,6 @@ static void HotAir_Control_100ms(void)
 
     if (requested_fan > 1000u)
         requested_fan = 1000u;
-
 
     if (requested_fan == 0u)
     {
@@ -6358,7 +6357,7 @@ static void HotAir_Control_100ms(void)
 
 
     fan_pwm_duty_steps =
-        (uint8_t)((requested_fan * 10u) / 1000u);
+        (uint8_t)(((uint32_t)requested_fan * 10u) / 1000u);
 }
 
 
@@ -6368,8 +6367,11 @@ void main(void)
     uint16_t iron_setpoint;
     uint16_t srt_temp;
     uint16_t oldsrt_temp;
-    int16_t dtt = 0;
-    uint8_t setpoint_timer_ms = 0u;
+    uint16_t last_iron_sample_ms;
+    uint16_t last_setpoint_ms;
+    uint16_t last_hot_air_ms;
+    uint16_t last_pid_ms;
+    uint16_t setpoint_display_start_ms;
 
     pins();
     UART_Init();
@@ -6384,108 +6386,134 @@ void main(void)
 
 
     LATAbits.LATA5 = 0u;
+    LATBbits.LATB5 = 0u;
     LATBbits.LATB6 = 0u;
-
+    PWM_SetDuty(0u);
 
     iron_setpoint = (((ADC_Read(1u) * 7u) / 9u) + 200u);
-    srt_temp = (uint16_t)((iron_setpoint * 33u) / 52u);
+    srt_temp = (uint16_t)(((uint32_t)iron_setpoint * 33u) / 52u);
     oldsrt_temp = srt_temp;
+
+
+    HotAir_Control_100ms();
+
+    last_iron_sample_ms = millis_now();
+    last_setpoint_ms = last_iron_sample_ms;
+    last_hot_air_ms = last_iron_sample_ms;
+    last_pid_ms = last_iron_sample_ms;
+    setpoint_display_start_ms = last_iron_sample_ms;
 
     while (1)
     {
+        uint16_t now_ms = millis_now();
 
 
-        if (pid_en)
+
+
+        if ((uint16_t)(now_ms - last_iron_sample_ms) >= 1u)
         {
-            temp_avg = (uint16_t)(iron_temp_sum / 50u);
+            uint16_t new_sample;
 
+            last_iron_sample_ms = now_ms;
+            new_sample = ADC_Read(15u);
+            iron_sensor_valid =
+                (new_sample > 4u) && (new_sample < 1019u);
 
-            tempSit(temp_avg, iron_setpoint);
-            pid_en = 0u;
-
+            if (!iron_sensor_valid)
             {
-                uint16_t temp_avg_c =
-                    (uint16_t)((temp_avg * 33u) / 52u);
-                uint8_t fan_percent =
-                    (uint8_t)((fan_duty_permille + 5u) / 10u);
-                uint16_t air_display_temp =
-                    hot_air_sensor_valid
-                    ? adc_to_temperature_c(hot_air_temp_adc)
-                    : 0u;
-                uint16_t iron_display_temp =
-                    SW_Dp ? srt_temp : temp_avg_c;
 
-                display_update(iron_display_temp,
-                               air_display_temp,
-                               fan_percent);
-                display_iron_temp(iron_display_temp, (SW_Dp != 0u));
+
+
+
+                iron_filter_initialized = 0u;
+                iron_temp_sum = 0u;
+                ADC_Read_i = 0u;
+            }
+            else if (!iron_filter_initialized)
+            {
+                uint8_t i;
+                iron_temp_sum = (uint16_t)(new_sample * 50u);
+                for (i = 0u; i < 50u; i++)
+                    avr_t[i] = new_sample;
+                ADC_Read_i = 0u;
+                iron_filter_initialized = 1u;
+            }
+            else
+            {
+                iron_temp_sum -= avr_t[ADC_Read_i];
+                avr_t[ADC_Read_i] = new_sample;
+                iron_temp_sum += new_sample;
+
+                ADC_Read_i++;
+                if (ADC_Read_i >= 50u)
+                    ADC_Read_i = 0u;
             }
         }
 
 
-
-        if (tick_1ms)
+        if ((uint16_t)(now_ms - last_setpoint_ms) >= 10u)
         {
-            tick_1ms = 0u;
+            last_setpoint_ms = now_ms;
+            iron_setpoint = (((ADC_Read(1u) * 7u) / 9u) + 200u);
+            srt_temp = (uint16_t)(((uint32_t)iron_setpoint * 33u) / 52u);
+        }
 
 
-            hot_air_timer_ms++;
-            if (hot_air_timer_ms >= 100u)
+        if ((uint16_t)(now_ms - last_hot_air_ms) >= 100u)
+        {
+            last_hot_air_ms = now_ms;
+            HotAir_Control_100ms();
+        }
+
+
+
+        if ((uint16_t)(now_ms - last_pid_ms) >= 200u)
+        {
+            uint16_t temp_avg;
+            uint16_t temp_avg_c;
+            uint8_t fan_percent;
+            uint16_t air_display_temp;
+            uint16_t iron_display_temp;
+
+            last_pid_ms = now_ms;
+            temp_avg = (uint16_t)(iron_temp_sum / 50u);
+
+            if (iron_sensor_valid &&
+                (temp_avg > 4u) && (temp_avg < 1019u))
             {
-                hot_air_timer_ms = 0u;
-                HotAir_Control_100ms();
+                tempSit(temp_avg, iron_setpoint);
+            }
+            else
+            {
+                PWM_SetDuty(0u);
+                i_PID = 0;
             }
 
+            temp_avg_c = adc_to_temperature_c(temp_avg);
+            fan_percent = (uint8_t)((fan_duty_permille + 5u) / 10u);
+            air_display_temp = hot_air_sensor_valid
+                             ? adc_to_temperature_c(hot_air_temp_adc)
+                             : 0u;
+            iron_display_temp = SW_Dp ? srt_temp : temp_avg_c;
 
-            setpoint_timer_ms++;
-            if (setpoint_timer_ms >= 10u)
-            {
-                setpoint_timer_ms = 0u;
-                iron_setpoint = (((ADC_Read(1u) * 7u) / 9u) + 200u);
-                srt_temp = (uint16_t)((iron_setpoint * 33u) / 52u);
-            }
+            display_update(iron_display_temp,
+                           air_display_temp,
+                           fan_percent);
+        }
 
 
+        if ((srt_temp > (uint16_t)(oldsrt_temp + 10u)) ||
+            (oldsrt_temp > (uint16_t)(srt_temp + 10u)))
+        {
+            oldsrt_temp = srt_temp;
+            SW_Dp = 1u;
+            setpoint_display_start_ms = now_ms;
+        }
 
-            {
-                uint16_t new_sample = ADC_Read(15u);
-
-                iron_temp_sum -= avr_t[ADC_Read_i];
-                avr_t[ADC_Read_i] = new_sample;
-                iron_temp_sum += new_sample;
-            }
-
-            ADC_Read_i++;
-            if (ADC_Read_i >= 50u)
-                ADC_Read_i = 0u;
-
-            tick_pid++;
-            if (tick_pid >= 200u)
-            {
-                tick_pid = 0u;
-                pid_en = 1u;
-            }
-
-            if (SW_Dp)
-            {
-                tick_1s++;
-                if (tick_1s >= 3000u)
-                {
-                    tick_1s = 0u;
-                    SW_Dp = 0u;
-                }
-            }
-
-            dtt = (int16_t)srt_temp - (int16_t)oldsrt_temp;
-            if (dtt < 0)
-                dtt = (int16_t)-dtt;
-
-            if (dtt > 10)
-            {
-                oldsrt_temp = srt_temp;
-                SW_Dp = 1u;
-                tick_1s = 0u;
-            }
+        if (SW_Dp &&
+            ((uint16_t)(now_ms - setpoint_display_start_ms) >= 3000u))
+        {
+            SW_Dp = 0u;
         }
     }
 }

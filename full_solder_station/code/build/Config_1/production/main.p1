@@ -122,18 +122,29 @@ Version 4.0 HI-TECH Software Intermediate Code
 "7746
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 7746: extern volatile unsigned char RC2PPS __attribute__((address(0x1F22)));
 [v _RC2PPS `Vuc ~T0 @X0 0 e@7970 ]
+"420
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 420:     struct {
+[s S31 :1 `uc 1 :5 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S31 . INTEDG . PEIE GIE ]
+"419
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 419: typedef union {
+[u S30 `S31 1 ]
+[n S30 . . ]
+"427
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 427: extern volatile INTCONbits_t INTCONbits __attribute__((address(0x00B)));
+[v _INTCONbits `VS30 ~T0 @X0 0 e@11 ]
 "24 ./adc.h
 [; ;./adc.h: 24: uint16_t ADC_Read(uint8_t channel);
 [v _ADC_Read `(us ~T0 @X0 0 ef1`uc ]
 [p mainexit ]
-"6 ./uart.h
-[; ;./uart.h: 6: void UART_Init(void);
+"5 ./uart.h
+[; ;./uart.h: 5: void UART_Init(void);
 [v _UART_Init `(v ~T0 @X0 0 ef ]
 "23 ./adc.h
 [; ;./adc.h: 23: void ADC_Init(void);
 [v _ADC_Init `(v ~T0 @X0 0 ef ]
-"9 ./timer_1ms.h
-[; ;./timer_1ms.h: 9: void Timer0_1ms_Init(void);
+"10 ./timer_1ms.h
+[; ;./timer_1ms.h: 10: void Timer0_1ms_Init(void);
 [v _Timer0_1ms_Init `(v ~T0 @X0 0 ef ]
 "7 ./pwm.h
 [; ;./pwm.h: 7: void PWM_Init(void);
@@ -144,21 +155,21 @@ Version 4.0 HI-TECH Software Intermediate Code
 "11 ./display.h
 [; ;./display.h: 11: void display_init(void);
 [v _display_init `(v ~T0 @X0 0 ef ]
-"19
-[; ;./display.h: 19: _Bool display_backlight(_Bool on);
+"17
+[; ;./display.h: 17: _Bool display_backlight(_Bool on);
 [v _display_backlight `(a ~T0 @X0 0 ef1`a ]
-"26
-[; ;./display.h: 26: _Bool display_update(uint16_t iron_temp,
+"21
+[; ;./display.h: 21: _Bool display_update(uint16_t iron_temp,
 [v _display_update `(a ~T0 @X0 0 ef3`us`us`uc ]
+"8 ./pwm.h
+[; ;./pwm.h: 8: void PWM_SetDuty(uint16_t permille);
+[v _PWM_SetDuty `(v ~T0 @X0 0 ef1`us ]
 "14 ./pid.h
 [; ;./pid.h: 14: void tempSit(uint16_t tempNa, uint16_t setpoint);
 [v _tempSit `(v ~T0 @X0 0 ef2`us`us ]
-"24 ./display.h
-[; ;./display.h: 24: _Bool display_iron_temp(uint16_t iron_temp, _Bool show_setpoint);
-[v _display_iron_temp `(a ~T0 @X0 0 ef2`us`a ]
-"7 ./timer_1ms.h
-[; ;./timer_1ms.h: 7: extern volatile uint8_t tick_1ms;
-[v _tick_1ms `Vuc ~T0 @X0 0 e ]
+"8
+[; ;./pid.h: 8: extern int16_t i_PID;
+[v _i_PID `s ~T0 @X0 0 e ]
 "7 ./header.h
 [p x FEXTOSC  =  OFF     ]
 "8
@@ -901,559 +912,679 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;./pin_deffiine.h: 101: }
 [e :UE 507 ]
 }
-"22 main.c
-[; ;main.c: 22: static uint16_t avr_t[50u];
-[v _avr_t `us ~T0 @X0 -> 50 `i s ]
-"23
-[; ;main.c: 23: static uint16_t iron_temp_sum;
-[v _iron_temp_sum `us ~T0 @X0 1 s ]
-"25
-[; ;main.c: 25: uint16_t tick_1s = 0;
-[v _tick_1s `us ~T0 @X0 1 e ]
-[i _tick_1s
--> -> 0 `i `us
+"23 main.c
+[; ;main.c: 23: volatile uint16_t system_ms = 0u;
+[v _system_ms `Vus ~T0 @X0 1 e ]
+[i _system_ms
+-> -> 0 `ui `us
 ]
+"25
+[; ;main.c: 25: static uint16_t avr_t[50u];
+[v _avr_t `us ~T0 @X0 -> 50 `i s ]
 "26
-[; ;main.c: 26: uint16_t tick_pid = 0;
-[v _tick_pid `us ~T0 @X0 1 e ]
-[i _tick_pid
--> -> 0 `i `us
+[; ;main.c: 26: static uint16_t iron_temp_sum;
+[v _iron_temp_sum `us ~T0 @X0 1 s ]
+"27
+[; ;main.c: 27: static uint8_t ADC_Read_i = 0u;
+[v _ADC_Read_i `uc ~T0 @X0 1 s ]
+[i _ADC_Read_i
+-> -> 0 `ui `uc
 ]
 "28
-[; ;main.c: 28: uint8_t pid_en = 0;
-[v _pid_en `uc ~T0 @X0 1 e ]
-[i _pid_en
--> -> 0 `i `uc
+[; ;main.c: 28: static uint8_t iron_sensor_valid = 0u;
+[v _iron_sensor_valid `uc ~T0 @X0 1 s ]
+[i _iron_sensor_valid
+-> -> 0 `ui `uc
 ]
 "29
-[; ;main.c: 29: uint8_t SW_Dp = 0;
-[v _SW_Dp `uc ~T0 @X0 1 e ]
-[i _SW_Dp
--> -> 0 `i `uc
+[; ;main.c: 29: static uint8_t iron_filter_initialized = 0u;
+[v _iron_filter_initialized `uc ~T0 @X0 1 s ]
+[i _iron_filter_initialized
+-> -> 0 `ui `uc
 ]
 "31
-[; ;main.c: 31: uint16_t temp_avg = 0;
-[v _temp_avg `us ~T0 @X0 1 e ]
-[i _temp_avg
--> -> 0 `i `us
+[; ;main.c: 31: uint8_t SW_Dp = 0u;
+[v _SW_Dp `uc ~T0 @X0 1 e ]
+[i _SW_Dp
+-> -> 0 `ui `uc
 ]
-"32
-[; ;main.c: 32: uint8_t ADC_Read_i = 0;
-[v _ADC_Read_i `uc ~T0 @X0 1 e ]
-[i _ADC_Read_i
--> -> 0 `i `uc
-]
-"35
-[; ;main.c: 35: volatile uint8_t fan_pwm_duty_steps = 0;
+"34
+[; ;main.c: 34: volatile uint8_t fan_pwm_duty_steps = 0u;
 [v _fan_pwm_duty_steps `Vuc ~T0 @X0 1 e ]
 [i _fan_pwm_duty_steps
--> -> 0 `i `uc
+-> -> 0 `ui `uc
 ]
-"36
-[; ;main.c: 36: volatile uint8_t fan_kick_100ms = 0;
+"35
+[; ;main.c: 35: volatile uint8_t fan_kick_100ms = 0u;
 [v _fan_kick_100ms `Vuc ~T0 @X0 1 e ]
 [i _fan_kick_100ms
--> -> 0 `i `uc
+-> -> 0 `ui `uc
 ]
-"39
-[; ;main.c: 39: static uint16_t hot_air_temp_adc = 0;
+"38
+[; ;main.c: 38: static uint16_t hot_air_temp_adc = 0u;
 [v _hot_air_temp_adc `us ~T0 @X0 1 s ]
 [i _hot_air_temp_adc
--> -> 0 `i `us
+-> -> 0 `ui `us
 ]
-"40
-[; ;main.c: 40: static uint16_t fan_duty_permille = 0;
+"39
+[; ;main.c: 39: static uint16_t fan_duty_permille = 0u;
 [v _fan_duty_permille `us ~T0 @X0 1 s ]
 [i _fan_duty_permille
--> -> 0 `i `us
+-> -> 0 `ui `us
 ]
-"41
-[; ;main.c: 41: static uint8_t hot_air_timer_ms = 0;
-[v _hot_air_timer_ms `uc ~T0 @X0 1 s ]
-[i _hot_air_timer_ms
--> -> 0 `i `uc
-]
-"42
-[; ;main.c: 42: static uint8_t hot_air_heater_on = 0;
+"40
+[; ;main.c: 40: static uint8_t hot_air_heater_on = 0u;
 [v _hot_air_heater_on `uc ~T0 @X0 1 s ]
 [i _hot_air_heater_on
--> -> 0 `i `uc
+-> -> 0 `ui `uc
 ]
-"43
-[; ;main.c: 43: static uint8_t hot_air_sensor_valid = 0;
+"41
+[; ;main.c: 41: static uint8_t hot_air_sensor_valid = 0u;
 [v _hot_air_sensor_valid `uc ~T0 @X0 1 s ]
 [i _hot_air_sensor_valid
--> -> 0 `i `uc
+-> -> 0 `ui `uc
 ]
-"45
-[; ;main.c: 45: static uint16_t adc_to_temperature_c(uint16_t adc)
-[v _adc_to_temperature_c `(us ~T0 @X0 1 sf1`us ]
-"46
-[; ;main.c: 46: {
+"43
+[; ;main.c: 43: static uint16_t millis_now(void)
+[v _millis_now `(us ~T0 @X0 1 sf ]
+"44
+[; ;main.c: 44: {
 {
-[e :U _adc_to_temperature_c ]
-"45
-[; ;main.c: 45: static uint16_t adc_to_temperature_c(uint16_t adc)
-[v _adc `us ~T0 @X0 1 r1 ]
-"46
-[; ;main.c: 46: {
+[e :U _millis_now ]
 [f ]
+"45
+[; ;main.c: 45:     uint8_t gie_state = INTCONbits.GIE;
+[v _gie_state `uc ~T0 @X0 1 a ]
+[e = _gie_state . . _INTCONbits 0 3 ]
+"46
+[; ;main.c: 46:     uint16_t value;
+[v _value `us ~T0 @X0 1 a ]
 "48
-[; ;main.c: 48:     return (uint16_t)((adc * 33u) / 52u);
-[e ) -> / * -> _adc `ui -> 33 `ui -> 52 `ui `us ]
-[e $UE 508  ]
+[; ;main.c: 48:     INTCONbits.GIE = 0u;
+[e = . . _INTCONbits 0 3 -> -> 0 `ui `uc ]
 "49
-[; ;main.c: 49: }
+[; ;main.c: 49:     value = system_ms;
+[e = _value _system_ms ]
+"50
+[; ;main.c: 50:     INTCONbits.GIE = gie_state;
+[e = . . _INTCONbits 0 3 _gie_state ]
+"52
+[; ;main.c: 52:     return value;
+[e ) _value ]
+[e $UE 508  ]
+"53
+[; ;main.c: 53: }
 [e :UE 508 ]
 }
-"52
-[; ;main.c: 52: static void HotAir_Control_100ms(void)
+"55
+[; ;main.c: 55: static uint16_t adc_to_temperature_c(uint16_t adc)
+[v _adc_to_temperature_c `(us ~T0 @X0 1 sf1`us ]
+"56
+[; ;main.c: 56: {
+{
+[e :U _adc_to_temperature_c ]
+"55
+[; ;main.c: 55: static uint16_t adc_to_temperature_c(uint16_t adc)
+[v _adc `us ~T0 @X0 1 r1 ]
+"56
+[; ;main.c: 56: {
+[f ]
+"58
+[; ;main.c: 58:     return (uint16_t)(((uint32_t)adc * 33u) / 52u);
+[e ) -> / * -> _adc `ul -> -> 33 `ui `ul -> -> 52 `ui `ul `us ]
+[e $UE 509  ]
+"59
+[; ;main.c: 59: }
+[e :UE 509 ]
+}
+"63
+[; ;main.c: 63: static void HotAir_Control_100ms(void)
 [v _HotAir_Control_100ms `(v ~T0 @X0 1 sf ]
-"53
-[; ;main.c: 53: {
+"64
+[; ;main.c: 64: {
 {
 [e :U _HotAir_Control_100ms ]
 [f ]
-"54
-[; ;main.c: 54:     uint16_t set_adc;
-[v _set_adc `us ~T0 @X0 1 a ]
-"55
-[; ;main.c: 55:     uint16_t fan_adc;
-[v _fan_adc `us ~T0 @X0 1 a ]
-"56
-[; ;main.c: 56:     uint16_t temp_c;
-[v _temp_c `us ~T0 @X0 1 a ]
-"57
-[; ;main.c: 57:     uint16_t set_c;
-[v _set_c `us ~T0 @X0 1 a ]
-"58
-[; ;main.c: 58:     uint16_t requested_fan;
-[v _requested_fan `us ~T0 @X0 1 a ]
-"59
-[; ;main.c: 59:     uint8_t sensor_ok;
-[v _sensor_ok `uc ~T0 @X0 1 a ]
-"61
-[; ;main.c: 61:     hot_air_temp_adc = ADC_Read(20u);
-[e = _hot_air_temp_adc ( _ADC_Read (1 -> -> 20 `ui `uc ]
-"62
-[; ;main.c: 62:     set_adc = ADC_Read(4u);
-[e = _set_adc ( _ADC_Read (1 -> -> 4 `ui `uc ]
-"63
-[; ;main.c: 63:     fan_adc = ADC_Read(21u);
-[e = _fan_adc ( _ADC_Read (1 -> -> 21 `ui `uc ]
 "65
-[; ;main.c: 65:     temp_c = adc_to_temperature_c(hot_air_temp_adc);
-[e = _temp_c ( _adc_to_temperature_c (1 _hot_air_temp_adc ]
+[; ;main.c: 65:     uint16_t set_adc;
+[v _set_adc `us ~T0 @X0 1 a ]
 "66
-[; ;main.c: 66:     set_c = (uint16_t)(((set_adc * 7u) / 9u) + 200u);
-[e = _set_c -> + / * -> _set_adc `ui -> 7 `ui -> 9 `ui -> 200 `ui `us ]
+[; ;main.c: 66:     uint16_t fan_adc;
+[v _fan_adc `us ~T0 @X0 1 a ]
 "67
-[; ;main.c: 67:     requested_fan = (uint16_t)(((uint32_t)fan_adc * 1000u) / 1023u);
-[e = _requested_fan -> / * -> _fan_adc `ul -> -> 1000 `ui `ul -> -> 1023 `ui `ul `us ]
+[; ;main.c: 67:     uint16_t temp_c;
+[v _temp_c `us ~T0 @X0 1 a ]
+"68
+[; ;main.c: 68:     uint16_t set_c;
+[v _set_c `us ~T0 @X0 1 a ]
+"69
+[; ;main.c: 69:     uint16_t requested_fan;
+[v _requested_fan `us ~T0 @X0 1 a ]
 "70
-[; ;main.c: 70:     sensor_ok = (hot_air_temp_adc > 4u) && (hot_air_temp_adc < 1019u);
-[e = _sensor_ok -> -> && > -> _hot_air_temp_adc `ui -> 4 `ui < -> _hot_air_temp_adc `ui -> 1019 `ui `i `uc ]
-"71
-[; ;main.c: 71:     hot_air_sensor_valid = sensor_ok;
-[e = _hot_air_sensor_valid _sensor_ok ]
+[; ;main.c: 70:     uint8_t sensor_ok;
+[v _sensor_ok `uc ~T0 @X0 1 a ]
+"72
+[; ;main.c: 72:     hot_air_temp_adc = ADC_Read(20u);
+[e = _hot_air_temp_adc ( _ADC_Read (1 -> -> 20 `ui `uc ]
 "73
-[; ;main.c: 73:     if (!sensor_ok || fan_adc < 50u)
-[e $ ! || ! != -> _sensor_ok `i -> 0 `i < -> _fan_adc `ui -> 50 `ui 510  ]
+[; ;main.c: 73:     set_adc = ADC_Read(4u);
+[e = _set_adc ( _ADC_Read (1 -> -> 4 `ui `uc ]
 "74
-[; ;main.c: 74:     {
-{
-"75
-[; ;main.c: 75:         hot_air_heater_on = 0u;
-[e = _hot_air_heater_on -> -> 0 `ui `uc ]
+[; ;main.c: 74:     fan_adc = ADC_Read(21u);
+[e = _fan_adc ( _ADC_Read (1 -> -> 21 `ui `uc ]
 "76
-[; ;main.c: 76:     }
-}
-[e $U 511  ]
-"77
-[; ;main.c: 77:     else if (!hot_air_heater_on &&
-[e :U 510 ]
-[e $ ! && ! != -> _hot_air_heater_on `i -> 0 `i <= -> -> + -> _temp_c `ui -> 3 `ui `us `ui -> _set_c `ui 512  ]
-"79
-[; ;main.c: 79:     {
-{
+[; ;main.c: 76:     temp_c = adc_to_temperature_c(hot_air_temp_adc);
+[e = _temp_c ( _adc_to_temperature_c (1 _hot_air_temp_adc ]
 "80
-[; ;main.c: 80:         hot_air_heater_on = 1u;
-[e = _hot_air_heater_on -> -> 1 `ui `uc ]
+[; ;main.c: 80:     set_adc = (uint16_t)(((set_adc * 7u) / 9u) + 200u);
+[e = _set_adc -> + / * -> _set_adc `ui -> 7 `ui -> 9 `ui -> 200 `ui `us ]
 "81
-[; ;main.c: 81:     }
-}
-[e $U 513  ]
-"82
-[; ;main.c: 82:     else if (hot_air_heater_on &&
-[e :U 512 ]
-[e $ ! && != -> _hot_air_heater_on `i -> 0 `i >= -> _temp_c `ui -> -> + -> _set_c `ui -> 3 `ui `us `ui 514  ]
-"84
-[; ;main.c: 84:     {
-{
-"85
-[; ;main.c: 85:         hot_air_heater_on = 0u;
-[e = _hot_air_heater_on -> -> 0 `ui `uc ]
+[; ;main.c: 81:     set_c = adc_to_temperature_c(set_adc);
+[e = _set_c ( _adc_to_temperature_c (1 _set_adc ]
+"83
+[; ;main.c: 83:     requested_fan = (uint16_t)(((uint32_t)fan_adc * 1000u) / 1023u);
+[e = _requested_fan -> / * -> _fan_adc `ul -> -> 1000 `ui `ul -> -> 1023 `ui `ul `us ]
 "86
-[; ;main.c: 86:     }
-}
-[e :U 514 ]
-[e :U 513 ]
-[e :U 511 ]
+[; ;main.c: 86:     sensor_ok = (hot_air_temp_adc > 4u) && (hot_air_temp_adc < 1019u);
+[e = _sensor_ok -> -> && > -> _hot_air_temp_adc `ui -> 4 `ui < -> _hot_air_temp_adc `ui -> 1019 `ui `i `uc ]
+"87
+[; ;main.c: 87:     hot_air_sensor_valid = sensor_ok;
+[e = _hot_air_sensor_valid _sensor_ok ]
 "89
-[; ;main.c: 89:     LATAbits.LATA5 = (sensor_ok && hot_air_heater_on) ? 1u : 0u;
-[e = . . _LATAbits 0 5 -> ? && != -> _sensor_ok `i -> 0 `i != -> _hot_air_heater_on `i -> 0 `i : -> 1 `ui -> 0 `ui `uc ]
-"92
-[; ;main.c: 92:     if (hot_air_heater_on || (sensor_ok && temp_c > 60u))
-[e $ ! || != -> _hot_air_heater_on `i -> 0 `i && != -> _sensor_ok `i -> 0 `i > -> _temp_c `ui -> 60 `ui 515  ]
-"93
-[; ;main.c: 93:     {
+[; ;main.c: 89:     if (!sensor_ok || (fan_adc < 50u))
+[e $ ! || ! != -> _sensor_ok `i -> 0 `i < -> _fan_adc `ui -> 50 `ui 511  ]
+"90
+[; ;main.c: 90:     {
 {
-"94
-[; ;main.c: 94:         if (requested_fan < 300u)
-[e $ ! < -> _requested_fan `ui -> 300 `ui 516  ]
+"91
+[; ;main.c: 91:         hot_air_heater_on = 0u;
+[e = _hot_air_heater_on -> -> 0 `ui `uc ]
+"92
+[; ;main.c: 92:     }
+}
+[e $U 512  ]
+"93
+[; ;main.c: 93:     else if (!hot_air_heater_on &&
+[e :U 511 ]
+[e $ ! && ! != -> _hot_air_heater_on `i -> 0 `i <= -> -> + -> _temp_c `ui -> 3 `ui `us `ui -> _set_c `ui 513  ]
 "95
-[; ;main.c: 95:             requested_fan = 300u;
-[e = _requested_fan -> -> 300 `ui `us ]
-[e :U 516 ]
+[; ;main.c: 95:     {
+{
 "96
-[; ;main.c: 96:     }
+[; ;main.c: 96:         hot_air_heater_on = 1u;
+[e = _hot_air_heater_on -> -> 1 `ui `uc ]
+"97
+[; ;main.c: 97:     }
+}
+[e $U 514  ]
+"98
+[; ;main.c: 98:     else if (hot_air_heater_on &&
+[e :U 513 ]
+[e $ ! && != -> _hot_air_heater_on `i -> 0 `i >= -> _temp_c `ui -> -> + -> _set_c `ui -> 3 `ui `us `ui 515  ]
+"100
+[; ;main.c: 100:     {
+{
+"101
+[; ;main.c: 101:         hot_air_heater_on = 0u;
+[e = _hot_air_heater_on -> -> 0 `ui `uc ]
+"102
+[; ;main.c: 102:     }
 }
 [e :U 515 ]
-"98
-[; ;main.c: 98:     if (requested_fan > 1000u)
-[e $ ! > -> _requested_fan `ui -> 1000 `ui 517  ]
-"99
-[; ;main.c: 99:         requested_fan = 1000u;
-[e = _requested_fan -> -> 1000 `ui `us ]
-[e :U 517 ]
-"102
-[; ;main.c: 102:     if (requested_fan == 0u)
-[e $ ! == -> _requested_fan `ui -> 0 `ui 518  ]
-"103
-[; ;main.c: 103:     {
-{
-"104
-[; ;main.c: 104:         fan_kick_100ms = 0u;
-[e = _fan_kick_100ms -> -> 0 `ui `uc ]
-"105
-[; ;main.c: 105:     }
-}
-[e $U 519  ]
+[e :U 514 ]
+[e :U 512 ]
 "106
-[; ;main.c: 106:     else if (fan_duty_permille == 0u)
-[e :U 518 ]
-[e $ ! == -> _fan_duty_permille `ui -> 0 `ui 520  ]
-"107
-[; ;main.c: 107:     {
-{
+[; ;main.c: 106:     LATAbits.LATA5 = (sensor_ok && hot_air_heater_on) ? 1u : 0u;
+[e = . . _LATAbits 0 5 -> ? && != -> _sensor_ok `i -> 0 `i != -> _hot_air_heater_on `i -> 0 `i : -> 1 `ui -> 0 `ui `uc ]
 "108
-[; ;main.c: 108:         fan_kick_100ms = (uint8_t)(500u / 100u);
-[e = _fan_kick_100ms -> / -> 500 `ui -> 100 `ui `uc ]
+[; ;main.c: 108:     if (!sensor_ok)
+[e $ ! ! != -> _sensor_ok `i -> 0 `i 516  ]
 "109
-[; ;main.c: 109:     }
-}
-[e :U 520 ]
-[e :U 519 ]
+[; ;main.c: 109:     {
+{
+"110
+[; ;main.c: 110:         requested_fan = 1000u;
+[e = _requested_fan -> -> 1000 `ui `us ]
 "111
-[; ;main.c: 111:     fan_duty_permille = requested_fan;
-[e = _fan_duty_permille _requested_fan ]
+[; ;main.c: 111:     }
+}
+[e $U 517  ]
+"112
+[; ;main.c: 112:     else if (hot_air_heater_on || (temp_c > 60u))
+[e :U 516 ]
+[e $ ! || != -> _hot_air_heater_on `i -> 0 `i > -> _temp_c `ui -> 60 `ui 518  ]
+"113
+[; ;main.c: 113:     {
+{
 "114
-[; ;main.c: 114:     fan_pwm_duty_steps =
-[e = _fan_pwm_duty_steps -> / * -> _requested_fan `ui -> 10 `ui -> 1000 `ui `uc ]
+[; ;main.c: 114:         if (requested_fan < 300u)
+[e $ ! < -> _requested_fan `ui -> 300 `ui 519  ]
+"115
+[; ;main.c: 115:             requested_fan = 300u;
+[e = _requested_fan -> -> 300 `ui `us ]
+[e :U 519 ]
 "116
-[; ;main.c: 116: }
-[e :UE 509 ]
+[; ;main.c: 116:     }
+}
+[e :U 518 ]
+[e :U 517 ]
+"118
+[; ;main.c: 118:     if (requested_fan > 1000u)
+[e $ ! > -> _requested_fan `ui -> 1000 `ui 520  ]
+"119
+[; ;main.c: 119:         requested_fan = 1000u;
+[e = _requested_fan -> -> 1000 `ui `us ]
+[e :U 520 ]
+"121
+[; ;main.c: 121:     if (requested_fan == 0u)
+[e $ ! == -> _requested_fan `ui -> 0 `ui 521  ]
+"122
+[; ;main.c: 122:     {
+{
+"123
+[; ;main.c: 123:         fan_kick_100ms = 0u;
+[e = _fan_kick_100ms -> -> 0 `ui `uc ]
+"124
+[; ;main.c: 124:     }
+}
+[e $U 522  ]
+"125
+[; ;main.c: 125:     else if (fan_duty_permille == 0u)
+[e :U 521 ]
+[e $ ! == -> _fan_duty_permille `ui -> 0 `ui 523  ]
+"126
+[; ;main.c: 126:     {
+{
+"127
+[; ;main.c: 127:         fan_kick_100ms = (uint8_t)(500u / 100u);
+[e = _fan_kick_100ms -> / -> 500 `ui -> 100 `ui `uc ]
+"128
+[; ;main.c: 128:     }
+}
+[e :U 523 ]
+[e :U 522 ]
+"130
+[; ;main.c: 130:     fan_duty_permille = requested_fan;
+[e = _fan_duty_permille _requested_fan ]
+"133
+[; ;main.c: 133:     fan_pwm_duty_steps =
+[e = _fan_pwm_duty_steps -> / * -> _requested_fan `ul -> -> 10 `ui `ul -> -> 1000 `ui `ul `uc ]
+"135
+[; ;main.c: 135: }
+[e :UE 510 ]
 }
 [v $root$_main `(v ~T0 @X0 0 e ]
-"120
-[; ;main.c: 120: void main(void)
+"139
+[; ;main.c: 139: void main(void)
 [v _main `(v ~T0 @X0 1 ef ]
-"121
-[; ;main.c: 121: {
+"140
+[; ;main.c: 140: {
 {
 [e :U _main ]
 [f ]
-"122
-[; ;main.c: 122:     uint16_t iron_setpoint;
-[v _iron_setpoint `us ~T0 @X0 1 a ]
-"123
-[; ;main.c: 123:     uint16_t srt_temp;
-[v _srt_temp `us ~T0 @X0 1 a ]
-"124
-[; ;main.c: 124:     uint16_t oldsrt_temp;
-[v _oldsrt_temp `us ~T0 @X0 1 a ]
-"125
-[; ;main.c: 125:     int16_t dtt = 0;
-[v _dtt `s ~T0 @X0 1 a ]
-[e = _dtt -> -> 0 `i `s ]
-"126
-[; ;main.c: 126:     uint8_t setpoint_timer_ms = 0u;
-[v _setpoint_timer_ms `uc ~T0 @X0 1 a ]
-[e = _setpoint_timer_ms -> -> 0 `ui `uc ]
-"128
-[; ;main.c: 128:     pins();
-[e ( _pins ..  ]
-"129
-[; ;main.c: 129:     UART_Init();
-[e ( _UART_Init ..  ]
-"130
-[; ;main.c: 130:     ADC_Init();
-[e ( _ADC_Init ..  ]
-"131
-[; ;main.c: 131:     Timer0_1ms_Init();
-[e ( _Timer0_1ms_Init ..  ]
-"132
-[; ;main.c: 132:     PWM_Init();
-[e ( _PWM_Init ..  ]
-"133
-[; ;main.c: 133:     I2C1_Init();
-[e ( _I2C1_Init ..  ]
-"134
-[; ;main.c: 134:     display_init();
-[e ( _display_init ..  ]
-"136
-[; ;main.c: 136:     display_backlight(1);
-[e ( _display_backlight (1 -> -> 1 `i `a ]
-"137
-[; ;main.c: 137:     display_update(0u, 0u, 0u);
-[e ( _display_update (3 , , -> -> 0 `ui `us -> -> 0 `ui `us -> -> 0 `ui `uc ]
-"140
-[; ;main.c: 140:     LATAbits.LATA5 = 0u;
-[e = . . _LATAbits 0 5 -> -> 0 `ui `uc ]
 "141
-[; ;main.c: 141:     LATBbits.LATB6 = 0u;
-[e = . . _LATBbits 0 3 -> -> 0 `ui `uc ]
+[; ;main.c: 141:     uint16_t iron_setpoint;
+[v _iron_setpoint `us ~T0 @X0 1 a ]
+"142
+[; ;main.c: 142:     uint16_t srt_temp;
+[v _srt_temp `us ~T0 @X0 1 a ]
+"143
+[; ;main.c: 143:     uint16_t oldsrt_temp;
+[v _oldsrt_temp `us ~T0 @X0 1 a ]
 "144
-[; ;main.c: 144:     iron_setpoint = (((ADC_Read(1u) * 7u) / 9u) + 200u);
-[e = _iron_setpoint -> + / * -> ( _ADC_Read (1 -> -> 1 `ui `uc `ui -> 7 `ui -> 9 `ui -> 200 `ui `us ]
+[; ;main.c: 144:     uint16_t last_iron_sample_ms;
+[v _last_iron_sample_ms `us ~T0 @X0 1 a ]
 "145
-[; ;main.c: 145:     srt_temp = (uint16_t)((iron_setpoint * 33u) / 52u);
-[e = _srt_temp -> / * -> _iron_setpoint `ui -> 33 `ui -> 52 `ui `us ]
+[; ;main.c: 145:     uint16_t last_setpoint_ms;
+[v _last_setpoint_ms `us ~T0 @X0 1 a ]
 "146
-[; ;main.c: 146:     oldsrt_temp = srt_temp;
-[e = _oldsrt_temp _srt_temp ]
+[; ;main.c: 146:     uint16_t last_hot_air_ms;
+[v _last_hot_air_ms `us ~T0 @X0 1 a ]
+"147
+[; ;main.c: 147:     uint16_t last_pid_ms;
+[v _last_pid_ms `us ~T0 @X0 1 a ]
 "148
-[; ;main.c: 148:     while (1)
-[e :U 523 ]
-"149
-[; ;main.c: 149:     {
-{
+[; ;main.c: 148:     uint16_t setpoint_display_start_ms;
+[v _setpoint_display_start_ms `us ~T0 @X0 1 a ]
+"150
+[; ;main.c: 150:     pins();
+[e ( _pins ..  ]
+"151
+[; ;main.c: 151:     UART_Init();
+[e ( _UART_Init ..  ]
 "152
-[; ;main.c: 152:         if (pid_en)
-[e $ ! != -> _pid_en `i -> 0 `i 525  ]
+[; ;main.c: 152:     ADC_Init();
+[e ( _ADC_Init ..  ]
 "153
-[; ;main.c: 153:         {
-{
+[; ;main.c: 153:     Timer0_1ms_Init();
+[e ( _Timer0_1ms_Init ..  ]
 "154
-[; ;main.c: 154:             temp_avg = (uint16_t)(iron_temp_sum / 50u);
-[e = _temp_avg -> / -> _iron_temp_sum `ui -> 50 `ui `us ]
-"157
-[; ;main.c: 157:             tempSit(temp_avg, iron_setpoint);
-[e ( _tempSit (2 , _temp_avg _iron_setpoint ]
+[; ;main.c: 154:     PWM_Init();
+[e ( _PWM_Init ..  ]
+"155
+[; ;main.c: 155:     I2C1_Init();
+[e ( _I2C1_Init ..  ]
+"156
+[; ;main.c: 156:     display_init();
+[e ( _display_init ..  ]
 "158
-[; ;main.c: 158:             pid_en = 0u;
-[e = _pid_en -> -> 0 `ui `uc ]
-"160
-[; ;main.c: 160:             {
-{
-"161
-[; ;main.c: 161:                 uint16_t temp_avg_c =
-[v _temp_avg_c `us ~T0 @X0 1 a ]
-[e = _temp_avg_c -> / * -> _temp_avg `ui -> 33 `ui -> 52 `ui `us ]
+[; ;main.c: 158:     display_backlight(1);
+[e ( _display_backlight (1 -> -> 1 `i `a ]
+"159
+[; ;main.c: 159:     display_update(0u, 0u, 0u);
+[e ( _display_update (3 , , -> -> 0 `ui `us -> -> 0 `ui `us -> -> 0 `ui `uc ]
+"162
+[; ;main.c: 162:     LATAbits.LATA5 = 0u;
+[e = . . _LATAbits 0 5 -> -> 0 `ui `uc ]
 "163
-[; ;main.c: 163:                 uint8_t fan_percent =
-[v _fan_percent `uc ~T0 @X0 1 a ]
-[e = _fan_percent -> / + -> _fan_duty_permille `ui -> 5 `ui -> 10 `ui `uc ]
+[; ;main.c: 163:     LATBbits.LATB5 = 0u;
+[e = . . _LATBbits 0 2 -> -> 0 `ui `uc ]
+"164
+[; ;main.c: 164:     LATBbits.LATB6 = 0u;
+[e = . . _LATBbits 0 3 -> -> 0 `ui `uc ]
 "165
-[; ;main.c: 165:                 uint16_t air_display_temp =
-[v _air_display_temp `us ~T0 @X0 1 a ]
-[e = _air_display_temp -> ? != -> _hot_air_sensor_valid `i -> 0 `i : -> ( _adc_to_temperature_c (1 _hot_air_temp_adc `ui -> 0 `ui `us ]
+[; ;main.c: 165:     PWM_SetDuty(0u);
+[e ( _PWM_SetDuty (1 -> -> 0 `ui `us ]
+"167
+[; ;main.c: 167:     iron_setpoint = (((ADC_Read(1u) * 7u) / 9u) + 200u);
+[e = _iron_setpoint -> + / * -> ( _ADC_Read (1 -> -> 1 `ui `uc `ui -> 7 `ui -> 9 `ui -> 200 `ui `us ]
+"168
+[; ;main.c: 168:     srt_temp = (uint16_t)(((uint32_t)iron_setpoint * 33u) / 52u);
+[e = _srt_temp -> / * -> _iron_setpoint `ul -> -> 33 `ui `ul -> -> 52 `ui `ul `us ]
 "169
-[; ;main.c: 169:                 uint16_t iron_display_temp =
-[v _iron_display_temp `us ~T0 @X0 1 a ]
-[e = _iron_display_temp -> ? != -> _SW_Dp `i -> 0 `i : -> _srt_temp `ui -> _temp_avg_c `ui `us ]
+[; ;main.c: 169:     oldsrt_temp = srt_temp;
+[e = _oldsrt_temp _srt_temp ]
 "172
-[; ;main.c: 172:                 display_update(iron_display_temp,
-[e ( _display_update (3 , , _iron_display_temp _air_display_temp _fan_percent ]
+[; ;main.c: 172:     HotAir_Control_100ms();
+[e ( _HotAir_Control_100ms ..  ]
+"174
+[; ;main.c: 174:     last_iron_sample_ms = millis_now();
+[e = _last_iron_sample_ms ( _millis_now ..  ]
 "175
-[; ;main.c: 175:                 display_iron_temp(iron_display_temp, (SW_Dp != 0u));
-[e ( _display_iron_temp (2 , _iron_display_temp -> -> != -> _SW_Dp `ui -> 0 `ui `i `a ]
+[; ;main.c: 175:     last_setpoint_ms = last_iron_sample_ms;
+[e = _last_setpoint_ms _last_iron_sample_ms ]
 "176
-[; ;main.c: 176:             }
-}
+[; ;main.c: 176:     last_hot_air_ms = last_iron_sample_ms;
+[e = _last_hot_air_ms _last_iron_sample_ms ]
 "177
-[; ;main.c: 177:         }
-}
-[e :U 525 ]
+[; ;main.c: 177:     last_pid_ms = last_iron_sample_ms;
+[e = _last_pid_ms _last_iron_sample_ms ]
+"178
+[; ;main.c: 178:     setpoint_display_start_ms = last_iron_sample_ms;
+[e = _setpoint_display_start_ms _last_iron_sample_ms ]
+"180
+[; ;main.c: 180:     while (1)
+[e :U 526 ]
 "181
-[; ;main.c: 181:         if (tick_1ms)
-[e $ ! != -> _tick_1ms `i -> 0 `i 526  ]
-"182
-[; ;main.c: 182:         {
+[; ;main.c: 181:     {
 {
-"183
-[; ;main.c: 183:             tick_1ms = 0u;
-[e = _tick_1ms -> -> 0 `ui `uc ]
-"186
-[; ;main.c: 186:             hot_air_timer_ms++;
-[e ++ _hot_air_timer_ms -> -> 1 `i `uc ]
+"182
+[; ;main.c: 182:         uint16_t now_ms = millis_now();
+[v _now_ms `us ~T0 @X0 1 a ]
+[e = _now_ms ( _millis_now ..  ]
 "187
-[; ;main.c: 187:             if (hot_air_timer_ms >= 100u)
-[e $ ! >= -> _hot_air_timer_ms `ui -> 100 `ui 527  ]
+[; ;main.c: 187:         if ((uint16_t)(now_ms - last_iron_sample_ms) >= 1u)
+[e $ ! >= -> -> - -> _now_ms `ui -> _last_iron_sample_ms `ui `us `ui -> 1 `ui 528  ]
 "188
-[; ;main.c: 188:             {
+[; ;main.c: 188:         {
 {
 "189
-[; ;main.c: 189:                 hot_air_timer_ms = 0u;
-[e = _hot_air_timer_ms -> -> 0 `ui `uc ]
-"190
-[; ;main.c: 190:                 HotAir_Control_100ms();
-[e ( _HotAir_Control_100ms ..  ]
-"191
-[; ;main.c: 191:             }
-}
-[e :U 527 ]
-"194
-[; ;main.c: 194:             setpoint_timer_ms++;
-[e ++ _setpoint_timer_ms -> -> 1 `i `uc ]
-"195
-[; ;main.c: 195:             if (setpoint_timer_ms >= 10u)
-[e $ ! >= -> _setpoint_timer_ms `ui -> 10 `ui 528  ]
-"196
-[; ;main.c: 196:             {
-{
-"197
-[; ;main.c: 197:                 setpoint_timer_ms = 0u;
-[e = _setpoint_timer_ms -> -> 0 `ui `uc ]
-"198
-[; ;main.c: 198:                 iron_setpoint = (((ADC_Read(1u) * 7u) / 9u) + 200u);
-[e = _iron_setpoint -> + / * -> ( _ADC_Read (1 -> -> 1 `ui `uc `ui -> 7 `ui -> 9 `ui -> 200 `ui `us ]
-"199
-[; ;main.c: 199:                 srt_temp = (uint16_t)((iron_setpoint * 33u) / 52u);
-[e = _srt_temp -> / * -> _iron_setpoint `ui -> 33 `ui -> 52 `ui `us ]
-"200
-[; ;main.c: 200:             }
-}
-[e :U 528 ]
-"204
-[; ;main.c: 204:             {
-{
-"205
-[; ;main.c: 205:                 uint16_t new_sample = ADC_Read(15u);
+[; ;main.c: 189:             uint16_t new_sample;
 [v _new_sample `us ~T0 @X0 1 a ]
+"191
+[; ;main.c: 191:             last_iron_sample_ms = now_ms;
+[e = _last_iron_sample_ms _now_ms ]
+"192
+[; ;main.c: 192:             new_sample = ADC_Read(15u);
 [e = _new_sample ( _ADC_Read (1 -> -> 15 `ui `uc ]
+"193
+[; ;main.c: 193:             iron_sensor_valid =
+[e = _iron_sensor_valid -> -> && > -> _new_sample `ui -> 4 `ui < -> _new_sample `ui -> 1019 `ui `i `uc ]
+"196
+[; ;main.c: 196:             if (!iron_sensor_valid)
+[e $ ! ! != -> _iron_sensor_valid `i -> 0 `i 529  ]
+"197
+[; ;main.c: 197:             {
+{
+"202
+[; ;main.c: 202:                 iron_filter_initialized = 0u;
+[e = _iron_filter_initialized -> -> 0 `ui `uc ]
+"203
+[; ;main.c: 203:                 iron_temp_sum = 0u;
+[e = _iron_temp_sum -> -> 0 `ui `us ]
+"204
+[; ;main.c: 204:                 ADC_Read_i = 0u;
+[e = _ADC_Read_i -> -> 0 `ui `uc ]
+"205
+[; ;main.c: 205:             }
+}
+[e $U 530  ]
+"206
+[; ;main.c: 206:             else if (!iron_filter_initialized)
+[e :U 529 ]
+[e $ ! ! != -> _iron_filter_initialized `i -> 0 `i 531  ]
 "207
-[; ;main.c: 207:                 iron_temp_sum -= avr_t[ADC_Read_i];
-[e =- _iron_temp_sum -> *U + &U _avr_t * -> _ADC_Read_i `ux -> -> # *U &U _avr_t `ui `ux `us ]
+[; ;main.c: 207:             {
+{
 "208
-[; ;main.c: 208:                 avr_t[ADC_Read_i] = new_sample;
-[e = *U + &U _avr_t * -> _ADC_Read_i `ux -> -> # *U &U _avr_t `ui `ux _new_sample ]
+[; ;main.c: 208:                 uint8_t i;
+[v _i `uc ~T0 @X0 1 a ]
 "209
-[; ;main.c: 209:                 iron_temp_sum += new_sample;
-[e =+ _iron_temp_sum -> _new_sample `us ]
+[; ;main.c: 209:                 iron_temp_sum = (uint16_t)(new_sample * 50u);
+[e = _iron_temp_sum -> * -> _new_sample `ui -> 50 `ui `us ]
 "210
-[; ;main.c: 210:             }
+[; ;main.c: 210:                 for (i = 0u; i < 50u; i++)
+{
+[e = _i -> -> 0 `ui `uc ]
+[e $ < -> _i `ui -> 50 `ui 532  ]
+[e $U 533  ]
+[e :U 532 ]
+"211
+[; ;main.c: 211:                     avr_t[i] = new_sample;
+[e = *U + &U _avr_t * -> _i `ux -> -> # *U &U _avr_t `ui `ux _new_sample ]
+"210
+[; ;main.c: 210:                 for (i = 0u; i < 50u; i++)
+[e ++ _i -> -> 1 `i `uc ]
+[e $ < -> _i `ui -> 50 `ui 532  ]
+[e :U 533 ]
+"211
+[; ;main.c: 211:                     avr_t[i] = new_sample;
 }
 "212
-[; ;main.c: 212:             ADC_Read_i++;
-[e ++ _ADC_Read_i -> -> 1 `i `uc ]
-"213
-[; ;main.c: 213:             if (ADC_Read_i >= 50u)
-[e $ ! >= -> _ADC_Read_i `ui -> 50 `ui 529  ]
-"214
-[; ;main.c: 214:                 ADC_Read_i = 0u;
+[; ;main.c: 212:                 ADC_Read_i = 0u;
 [e = _ADC_Read_i -> -> 0 `ui `uc ]
-[e :U 529 ]
-"216
-[; ;main.c: 216:             tick_pid++;
-[e ++ _tick_pid -> -> 1 `i `us ]
-"217
-[; ;main.c: 217:             if (tick_pid >= 200u)
-[e $ ! >= -> _tick_pid `ui -> 200 `ui 530  ]
-"218
-[; ;main.c: 218:             {
-{
-"219
-[; ;main.c: 219:                 tick_pid = 0u;
-[e = _tick_pid -> -> 0 `ui `us ]
-"220
-[; ;main.c: 220:                 pid_en = 1u;
-[e = _pid_en -> -> 1 `ui `uc ]
-"221
-[; ;main.c: 221:             }
+"213
+[; ;main.c: 213:                 iron_filter_initialized = 1u;
+[e = _iron_filter_initialized -> -> 1 `ui `uc ]
+"214
+[; ;main.c: 214:             }
 }
-[e :U 530 ]
-"223
-[; ;main.c: 223:             if (SW_Dp)
-[e $ ! != -> _SW_Dp `i -> 0 `i 531  ]
-"224
-[; ;main.c: 224:             {
-{
-"225
-[; ;main.c: 225:                 tick_1s++;
-[e ++ _tick_1s -> -> 1 `i `us ]
-"226
-[; ;main.c: 226:                 if (tick_1s >= 3000u)
-[e $ ! >= -> _tick_1s `ui -> 3000 `ui 532  ]
-"227
-[; ;main.c: 227:                 {
-{
-"228
-[; ;main.c: 228:                     tick_1s = 0u;
-[e = _tick_1s -> -> 0 `ui `us ]
-"229
-[; ;main.c: 229:                     SW_Dp = 0u;
-[e = _SW_Dp -> -> 0 `ui `uc ]
-"230
-[; ;main.c: 230:                 }
-}
-[e :U 532 ]
-"231
-[; ;main.c: 231:             }
-}
+[e $U 535  ]
+"215
+[; ;main.c: 215:             else
 [e :U 531 ]
-"233
-[; ;main.c: 233:             dtt = (int16_t)srt_temp - (int16_t)oldsrt_temp;
-[e = _dtt -> - -> -> _srt_temp `s `i -> -> _oldsrt_temp `s `i `s ]
-"234
-[; ;main.c: 234:             if (dtt < 0)
-[e $ ! < -> _dtt `i -> 0 `i 533  ]
-"235
-[; ;main.c: 235:                 dtt = (int16_t)-dtt;
-[e = _dtt -> -U -> _dtt `i `s ]
-[e :U 533 ]
-"237
-[; ;main.c: 237:             if (dtt > 10)
-[e $ ! > -> _dtt `i -> 10 `i 534  ]
-"238
-[; ;main.c: 238:             {
+"216
+[; ;main.c: 216:             {
 {
+"217
+[; ;main.c: 217:                 iron_temp_sum -= avr_t[ADC_Read_i];
+[e =- _iron_temp_sum -> *U + &U _avr_t * -> _ADC_Read_i `ux -> -> # *U &U _avr_t `ui `ux `us ]
+"218
+[; ;main.c: 218:                 avr_t[ADC_Read_i] = new_sample;
+[e = *U + &U _avr_t * -> _ADC_Read_i `ux -> -> # *U &U _avr_t `ui `ux _new_sample ]
+"219
+[; ;main.c: 219:                 iron_temp_sum += new_sample;
+[e =+ _iron_temp_sum -> _new_sample `us ]
+"221
+[; ;main.c: 221:                 ADC_Read_i++;
+[e ++ _ADC_Read_i -> -> 1 `i `uc ]
+"222
+[; ;main.c: 222:                 if (ADC_Read_i >= 50u)
+[e $ ! >= -> _ADC_Read_i `ui -> 50 `ui 536  ]
+"223
+[; ;main.c: 223:                     ADC_Read_i = 0u;
+[e = _ADC_Read_i -> -> 0 `ui `uc ]
+[e :U 536 ]
+"224
+[; ;main.c: 224:             }
+}
+[e :U 535 ]
+[e :U 530 ]
+"225
+[; ;main.c: 225:         }
+}
+[e :U 528 ]
+"228
+[; ;main.c: 228:         if ((uint16_t)(now_ms - last_setpoint_ms) >= 10u)
+[e $ ! >= -> -> - -> _now_ms `ui -> _last_setpoint_ms `ui `us `ui -> 10 `ui 537  ]
+"229
+[; ;main.c: 229:         {
+{
+"230
+[; ;main.c: 230:             last_setpoint_ms = now_ms;
+[e = _last_setpoint_ms _now_ms ]
+"231
+[; ;main.c: 231:             iron_setpoint = (((ADC_Read(1u) * 7u) / 9u) + 200u);
+[e = _iron_setpoint -> + / * -> ( _ADC_Read (1 -> -> 1 `ui `uc `ui -> 7 `ui -> 9 `ui -> 200 `ui `us ]
+"232
+[; ;main.c: 232:             srt_temp = (uint16_t)(((uint32_t)iron_setpoint * 33u) / 52u);
+[e = _srt_temp -> / * -> _iron_setpoint `ul -> -> 33 `ui `ul -> -> 52 `ui `ul `us ]
+"233
+[; ;main.c: 233:         }
+}
+[e :U 537 ]
+"236
+[; ;main.c: 236:         if ((uint16_t)(now_ms - last_hot_air_ms) >= 100u)
+[e $ ! >= -> -> - -> _now_ms `ui -> _last_hot_air_ms `ui `us `ui -> 100 `ui 538  ]
+"237
+[; ;main.c: 237:         {
+{
+"238
+[; ;main.c: 238:             last_hot_air_ms = now_ms;
+[e = _last_hot_air_ms _now_ms ]
 "239
-[; ;main.c: 239:                 oldsrt_temp = srt_temp;
-[e = _oldsrt_temp _srt_temp ]
+[; ;main.c: 239:             HotAir_Control_100ms();
+[e ( _HotAir_Control_100ms ..  ]
 "240
-[; ;main.c: 240:                 SW_Dp = 1u;
-[e = _SW_Dp -> -> 1 `ui `uc ]
-"241
-[; ;main.c: 241:                 tick_1s = 0u;
-[e = _tick_1s -> -> 0 `ui `us ]
-"242
-[; ;main.c: 242:             }
+[; ;main.c: 240:         }
 }
-[e :U 534 ]
-"243
-[; ;main.c: 243:         }
-}
-[e :U 526 ]
+[e :U 538 ]
 "244
-[; ;main.c: 244:     }
-}
-[e :U 522 ]
-"148
-[; ;main.c: 148:     while (1)
-[e $U 523  ]
-[e :U 524 ]
+[; ;main.c: 244:         if ((uint16_t)(now_ms - last_pid_ms) >= 200u)
+[e $ ! >= -> -> - -> _now_ms `ui -> _last_pid_ms `ui `us `ui -> 200 `ui 539  ]
 "245
-[; ;main.c: 245: }
-[e :UE 521 ]
+[; ;main.c: 245:         {
+{
+"246
+[; ;main.c: 246:             uint16_t temp_avg;
+[v _temp_avg `us ~T0 @X0 1 a ]
+"247
+[; ;main.c: 247:             uint16_t temp_avg_c;
+[v _temp_avg_c `us ~T0 @X0 1 a ]
+"248
+[; ;main.c: 248:             uint8_t fan_percent;
+[v _fan_percent `uc ~T0 @X0 1 a ]
+"249
+[; ;main.c: 249:             uint16_t air_display_temp;
+[v _air_display_temp `us ~T0 @X0 1 a ]
+"250
+[; ;main.c: 250:             uint16_t iron_display_temp;
+[v _iron_display_temp `us ~T0 @X0 1 a ]
+"252
+[; ;main.c: 252:             last_pid_ms = now_ms;
+[e = _last_pid_ms _now_ms ]
+"253
+[; ;main.c: 253:             temp_avg = (uint16_t)(iron_temp_sum / 50u);
+[e = _temp_avg -> / -> _iron_temp_sum `ui -> 50 `ui `us ]
+"255
+[; ;main.c: 255:             if (iron_sensor_valid &&
+[e $ ! && && != -> _iron_sensor_valid `i -> 0 `i > -> _temp_avg `ui -> 4 `ui < -> _temp_avg `ui -> 1019 `ui 540  ]
+"257
+[; ;main.c: 257:             {
+{
+"258
+[; ;main.c: 258:                 tempSit(temp_avg, iron_setpoint);
+[e ( _tempSit (2 , _temp_avg _iron_setpoint ]
+"259
+[; ;main.c: 259:             }
+}
+[e $U 541  ]
+"260
+[; ;main.c: 260:             else
+[e :U 540 ]
+"261
+[; ;main.c: 261:             {
+{
+"262
+[; ;main.c: 262:                 PWM_SetDuty(0u);
+[e ( _PWM_SetDuty (1 -> -> 0 `ui `us ]
+"263
+[; ;main.c: 263:                 i_PID = 0;
+[e = _i_PID -> -> 0 `i `s ]
+"264
+[; ;main.c: 264:             }
+}
+[e :U 541 ]
+"266
+[; ;main.c: 266:             temp_avg_c = adc_to_temperature_c(temp_avg);
+[e = _temp_avg_c ( _adc_to_temperature_c (1 _temp_avg ]
+"267
+[; ;main.c: 267:             fan_percent = (uint8_t)((fan_duty_permille + 5u) / 10u);
+[e = _fan_percent -> / + -> _fan_duty_permille `ui -> 5 `ui -> 10 `ui `uc ]
+"268
+[; ;main.c: 268:             air_display_temp = hot_air_sensor_valid
+[e = _air_display_temp -> ? != -> _hot_air_sensor_valid `i -> 0 `i : -> ( _adc_to_temperature_c (1 _hot_air_temp_adc `ui -> 0 `ui `us ]
+"271
+[; ;main.c: 271:             iron_display_temp = SW_Dp ? srt_temp : temp_avg_c;
+[e = _iron_display_temp -> ? != -> _SW_Dp `i -> 0 `i : -> _srt_temp `ui -> _temp_avg_c `ui `us ]
+"273
+[; ;main.c: 273:             display_update(iron_display_temp,
+[e ( _display_update (3 , , _iron_display_temp _air_display_temp _fan_percent ]
+"276
+[; ;main.c: 276:         }
+}
+[e :U 539 ]
+"279
+[; ;main.c: 279:         if ((srt_temp > (uint16_t)(oldsrt_temp + 10u)) ||
+[e $ ! || > -> _srt_temp `ui -> -> + -> _oldsrt_temp `ui -> 10 `ui `us `ui > -> _oldsrt_temp `ui -> -> + -> _srt_temp `ui -> 10 `ui `us `ui 542  ]
+"281
+[; ;main.c: 281:         {
+{
+"282
+[; ;main.c: 282:             oldsrt_temp = srt_temp;
+[e = _oldsrt_temp _srt_temp ]
+"283
+[; ;main.c: 283:             SW_Dp = 1u;
+[e = _SW_Dp -> -> 1 `ui `uc ]
+"284
+[; ;main.c: 284:             setpoint_display_start_ms = now_ms;
+[e = _setpoint_display_start_ms _now_ms ]
+"285
+[; ;main.c: 285:         }
+}
+[e :U 542 ]
+"287
+[; ;main.c: 287:         if (SW_Dp &&
+[e $ ! && != -> _SW_Dp `i -> 0 `i >= -> -> - -> _now_ms `ui -> _setpoint_display_start_ms `ui `us `ui -> 3000 `ui 543  ]
+"289
+[; ;main.c: 289:         {
+{
+"290
+[; ;main.c: 290:             SW_Dp = 0u;
+[e = _SW_Dp -> -> 0 `ui `uc ]
+"291
+[; ;main.c: 291:         }
+}
+[e :U 543 ]
+"292
+[; ;main.c: 292:     }
+}
+[e :U 525 ]
+"180
+[; ;main.c: 180:     while (1)
+[e $U 526  ]
+[e :U 527 ]
+"293
+[; ;main.c: 293: }
+[e :UE 524 ]
 }

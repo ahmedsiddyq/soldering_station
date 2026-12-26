@@ -12,6 +12,7 @@
 
 
 
+
 # 1 "D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\\pic\\include/xc.h" 1 3
 # 18 "D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\\pic\\include/xc.h" 3
 extern const char __xc8_OPTIM_SPEED;
@@ -6044,10 +6045,10 @@ extern __bank0 unsigned char __resetbits;
 extern __bank0 __bit __powerdown;
 extern __bank0 __bit __timeout;
 # 29 "D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\\pic\\include/xc.h" 2 3
-# 5 "./timer_1ms.h" 2
+# 6 "./timer_1ms.h" 2
 
 
-extern volatile uint8_t tick_1ms;
+extern volatile uint16_t system_ms;
 
 void Timer0_1ms_Init(void);
 # 3 "timer_1ms.c" 2
@@ -6056,6 +6057,9 @@ void Timer0_1ms_Init(void);
 
 
 
+
+
+extern volatile uint16_t system_ms;
 
 
 extern volatile uint8_t fan_pwm_duty_steps;
@@ -6067,25 +6071,27 @@ void Timer0_1ms_Init(void)
     TMR0H = 0xFC;
     TMR0L = 0x18;
 
-    PIR0bits.TMR0IF = 0;
-    PIE0bits.TMR0IE = 1;
+    PIR0bits.TMR0IF = 0u;
+    PIE0bits.TMR0IE = 1u;
     T0CON0 = 0x90;
 
-    INTCONbits.PEIE = 1;
-    INTCONbits.GIE = 1;
+    INTCONbits.PEIE = 1u;
+    INTCONbits.GIE = 1u;
 }
 
 void __attribute__((picinterrupt(("")))) ISR(void)
 {
-    static uint8_t fan_phase = 0;
-    static uint8_t fan_ms_divider = 0;
+    static uint8_t fan_phase = 0u;
+    static uint8_t fan_ms_divider = 0u;
 
     if (PIR0bits.TMR0IF)
     {
-        PIR0bits.TMR0IF = 0;
+        PIR0bits.TMR0IF = 0u;
         TMR0H = 0xFC;
         TMR0L = 0x18;
-        tick_1ms = 1;
+
+        system_ms++;
+
 
 
         fan_phase++;
@@ -6101,12 +6107,8 @@ void __attribute__((picinterrupt(("")))) ISR(void)
         }
 
         if (fan_kick_100ms != 0u)
-            LATBbits.LATB6 = 1;
+            LATBbits.LATB6 = 1u;
         else
-            LATBbits.LATB6 = (fan_phase < fan_pwm_duty_steps) ? 1 : 0;
-
+            LATBbits.LATB6 = (fan_phase < fan_pwm_duty_steps) ? 1u : 0u;
     }
-
-
-
 }

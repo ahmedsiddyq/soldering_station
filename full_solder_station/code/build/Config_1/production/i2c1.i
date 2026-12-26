@@ -6052,132 +6052,120 @@ extern __bank0 __bit __timeout;
 void I2C1_Init(void);
 
 
-
-_Bool I2C1_Write(uint8_t addr7, const uint8_t *data, uint8_t len);
-
-
 _Bool I2C1_WriteByte(uint8_t addr7, uint8_t data);
-
-
-
-_Bool I2C1_Read(uint8_t addr7, uint8_t *data, uint8_t len);
 # 2 "i2c1.c" 2
 
 
 
 
 
-static void I2C1_WaitIdle(void)
+
+static _Bool I2C1_WaitIdle(void)
 {
+    uint16_t timeout = 20000u;
 
-
-
-    while ((SSP1CON2 & 0x1Fu) || SSP1STATbits.R_nW) {
-        ;
+    while ((((SSP1CON2 & 0x1Fu) != 0u) || SSP1STATbits.R_nW) &&
+           (timeout != 0u))
+    {
+        timeout--;
     }
+
+    return (((SSP1CON2 & 0x1Fu) == 0u) && !SSP1STATbits.R_nW);
 }
 
-static void I2C1_Start(void)
+static _Bool I2C1_WaitComplete(void)
 {
-    I2C1_WaitIdle();
-    SSP1CON2bits.SEN = 1;
-    while (SSP1CON2bits.SEN) { ; }
+    uint16_t timeout = 20000u;
+
+    while (!PIR1bits.SSP1IF && (timeout != 0u))
+        timeout--;
+
+    if (!PIR1bits.SSP1IF)
+        return 0;
+
+    PIR1bits.SSP1IF = 0u;
+    return 1;
 }
 
-static void I2C1_RepeatedStart(void)
+static _Bool I2C1_Start(void)
 {
-    I2C1_WaitIdle();
-    SSP1CON2bits.RSEN = 1;
-    while (SSP1CON2bits.RSEN) { ; }
+    if (!I2C1_WaitIdle())
+        return 0;
+
+    PIR1bits.SSP1IF = 0u;
+    SSP1CON2bits.SEN = 1u;
+
+    if (!I2C1_WaitComplete())
+        return 0;
+
+    return !SSP1CON2bits.SEN;
 }
 
-static void I2C1_Stop(void)
+static _Bool I2C1_Stop(void)
 {
-    I2C1_WaitIdle();
-    SSP1CON2bits.PEN = 1;
-    while (SSP1CON2bits.PEN) { ; }
+    if (!I2C1_WaitIdle())
+        return 0;
+
+    PIR1bits.SSP1IF = 0u;
+    SSP1CON2bits.PEN = 1u;
+
+    if (!I2C1_WaitComplete())
+        return 0;
+
+    return !SSP1CON2bits.PEN;
 }
 
-
-static _Bool I2C1_PutByte(uint8_t b)
+static _Bool I2C1_PutByte(uint8_t data)
 {
-    I2C1_WaitIdle();
-    SSP1BUF = b;
-    I2C1_WaitIdle();
-    return (SSP1CON2bits.ACKSTAT == 0);
-}
+    if (!I2C1_WaitIdle())
+        return 0;
+
+    PIR1bits.SSP1IF = 0u;
+    SSP1BUF = data;
 
 
 
-static uint8_t I2C1_GetByte(_Bool ackIt)
-{
-    I2C1_WaitIdle();
-    SSP1CON2bits.RCEN = 1;
-    while (SSP1CON2bits.RCEN) { ; }
-    uint8_t b = SSP1BUF;
+    if (!I2C1_WaitComplete())
+        return 0;
 
-    I2C1_WaitIdle();
-    SSP1CON2bits.ACKDT = ackIt ? 0 : 1;
-    SSP1CON2bits.ACKEN = 1;
-    while (SSP1CON2bits.ACKEN) { ; }
-
-    return b;
+    return (SSP1CON2bits.ACKSTAT == 0u);
 }
 
 void I2C1_Init(void)
 {
 
 
+    SSP1CON1 = 0u;
+    SSP1CON2 = 0u;
+    SSP1CON3 = 0u;
 
-
-
-    SSP1CON1 = 0x00;
-    SSP1CON1bits.SSPM = 0b1000;
-    SSP1STATbits.SMP = 1;
-    SSP1STATbits.CKE = 0;
-
+    SSP1STATbits.SMP = 1u;
+    SSP1STATbits.CKE = 0u;
 
     SSP1ADD = (uint8_t)(((32000000UL / 4UL) / 100000UL) - 1UL);
 
-    SSP1CON1bits.SSPEN = 1;
-}
+    PIR1bits.SSP1IF = 0u;
+    PIR1bits.BCL1IF = 0u;
 
-_Bool I2C1_Write(uint8_t addr7, const uint8_t *data, uint8_t len)
-{
-    _Bool ok = 1;
-
-    I2C1_Start();
-    ok = I2C1_PutByte((uint8_t)(addr7 << 1) | 0u);
-
-    for (uint8_t i = 0; ok && (i < len); i++) {
-        ok = I2C1_PutByte(data[i]);
-    }
-
-    I2C1_Stop();
-    return ok;
+    SSP1CON1bits.SSPM = 0b1000;
+    SSP1CON1bits.SSPEN = 1u;
 }
 
 _Bool I2C1_WriteByte(uint8_t addr7, uint8_t data)
 {
-    return I2C1_Write(addr7, &data, 1);
-}
+    _Bool ok;
+    _Bool stop_ok;
 
-_Bool I2C1_Read(uint8_t addr7, uint8_t *data, uint8_t len)
-{
-    if (len == 0) return 0;
-
-    I2C1_Start();
-    _Bool ok = I2C1_PutByte((uint8_t)(addr7 << 1) | 1u);
-    if (!ok) {
-        I2C1_Stop();
+    if (!I2C1_Start())
         return 0;
-    }
 
-    for (uint8_t i = 0; i < len; i++) {
-        _Bool lastByte = (i == (len - 1));
-        data[i] = I2C1_GetByte(!lastByte);
-    }
+    ok = I2C1_PutByte((uint8_t)((addr7 << 1) | 0u));
 
-    I2C1_Stop();
-    return 1;
+    if (ok)
+        ok = I2C1_PutByte(data);
+
+
+    stop_ok = I2C1_Stop();
+
+    return (ok && stop_ok);
 }

@@ -69,6 +69,17 @@ Version 4.0 HI-TECH Software Intermediate Code
 "1771
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 1771: extern volatile SSP1STATbits_t SSP1STATbits __attribute__((address(0x18F)));
 [v _SSP1STATbits `VS93 ~T0 @X0 0 e@399 ]
+"5128
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 5128:     struct {
+[s S267 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S267 . ADIF SSP1IF BCL1IF TX1IF RC1IF TMR1IF TMR2IF CCP1IF ]
+"5127
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 5127: typedef union {
+[u S266 `S267 1 ]
+[n S266 . . ]
+"5139
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 5139: extern volatile PIR1bits_t PIR1bits __attribute__((address(0x70D)));
+[v _PIR1bits `VS266 ~T0 @X0 0 e@1805 ]
 "2152
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 2152:     struct {
 [s S114 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
@@ -102,6 +113,12 @@ Version 4.0 HI-TECH Software Intermediate Code
 "2026
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 2026: extern volatile unsigned char SSP1CON1 __attribute__((address(0x190)));
 [v _SSP1CON1 `Vuc ~T0 @X0 0 e@400 ]
+"2333
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 2333: extern volatile unsigned char SSP1CON3 __attribute__((address(0x192)));
+[v _SSP1CON3 `Vuc ~T0 @X0 0 e@402 ]
+"1472
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 1472: extern volatile unsigned char SSP1ADD __attribute__((address(0x18D)));
+[v _SSP1ADD `Vuc ~T0 @X0 0 e@397 ]
 "2032
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 2032:     struct {
 [s S110 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
@@ -121,9 +138,6 @@ Version 4.0 HI-TECH Software Intermediate Code
 "2056
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 2056: extern volatile SSP1CON1bits_t SSP1CON1bits __attribute__((address(0x190)));
 [v _SSP1CON1bits `VS109 ~T0 @X0 0 e@400 ]
-"1472
-[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 1472: extern volatile unsigned char SSP1ADD __attribute__((address(0x18D)));
-[v _SSP1ADD `Vuc ~T0 @X0 0 e@397 ]
 "111 D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 111: __asm("INDF0 equ 00h");
 [; <" INDF0 equ 00h ;# ">
@@ -670,389 +684,294 @@ Version 4.0 HI-TECH Software Intermediate Code
 "9570
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc/pic16f15243.h: 9570: __asm("TOSH equ 01FEFh");
 [; <" TOSH equ 01FEFh ;# ">
-"7 i2c1.c
-[; ;i2c1.c: 7: static void I2C1_WaitIdle(void)
-[v _I2C1_WaitIdle `(v ~T0 @X0 1 sf ]
-"8
-[; ;i2c1.c: 8: {
+"8 i2c1.c
+[; ;i2c1.c: 8: static _Bool I2C1_WaitIdle(void)
+[v _I2C1_WaitIdle `(a ~T0 @X0 1 sf ]
+"9
+[; ;i2c1.c: 9: {
 {
 [e :U _I2C1_WaitIdle ]
 [f ]
+"10
+[; ;i2c1.c: 10:     uint16_t timeout = 20000u;
+[v _timeout `us ~T0 @X0 1 a ]
+[e = _timeout -> -> 20000 `ui `us ]
 "12
-[; ;i2c1.c: 12:     while ((SSP1CON2 & 0x1Fu) || SSP1STATbits.R_nW) {
+[; ;i2c1.c: 12:     while ((((SSP1CON2 & 0x1Fu) != 0u) || SSP1STATbits.R_nW) &&
 [e $U 508  ]
 [e :U 509 ]
-{
 "14
-[; ;i2c1.c: 14:     }
+[; ;i2c1.c: 14:     {
+{
+"15
+[; ;i2c1.c: 15:         timeout--;
+[e -- _timeout -> -> 1 `i `us ]
+"16
+[; ;i2c1.c: 16:     }
 }
 [e :U 508 ]
 "12
-[; ;i2c1.c: 12:     while ((SSP1CON2 & 0x1Fu) || SSP1STATbits.R_nW) {
-[e $ || != & -> _SSP1CON2 `ui -> 31 `ui -> -> 0 `i `ui != -> . . _SSP1STATbits 0 2 `i -> 0 `i 509  ]
+[; ;i2c1.c: 12:     while ((((SSP1CON2 & 0x1Fu) != 0u) || SSP1STATbits.R_nW) &&
+[e $ && || != & -> _SSP1CON2 `ui -> 31 `ui -> 0 `ui != -> . . _SSP1STATbits 0 2 `i -> 0 `i != -> _timeout `ui -> 0 `ui 509  ]
 [e :U 510 ]
-"15
-[; ;i2c1.c: 15: }
+"18
+[; ;i2c1.c: 18:     return (((SSP1CON2 & 0x1Fu) == 0u) && !SSP1STATbits.R_nW);
+[e ) -> -> && == & -> _SSP1CON2 `ui -> 31 `ui -> 0 `ui ! != -> . . _SSP1STATbits 0 2 `i -> 0 `i `i `a ]
+[e $UE 507  ]
+"19
+[; ;i2c1.c: 19: }
 [e :UE 507 ]
 }
-"17
-[; ;i2c1.c: 17: static void I2C1_Start(void)
-[v _I2C1_Start `(v ~T0 @X0 1 sf ]
-"18
-[; ;i2c1.c: 18: {
+"21
+[; ;i2c1.c: 21: static _Bool I2C1_WaitComplete(void)
+[v _I2C1_WaitComplete `(a ~T0 @X0 1 sf ]
+"22
+[; ;i2c1.c: 22: {
+{
+[e :U _I2C1_WaitComplete ]
+[f ]
+"23
+[; ;i2c1.c: 23:     uint16_t timeout = 20000u;
+[v _timeout `us ~T0 @X0 1 a ]
+[e = _timeout -> -> 20000 `ui `us ]
+"25
+[; ;i2c1.c: 25:     while (!PIR1bits.SSP1IF && (timeout != 0u))
+[e $U 512  ]
+[e :U 513 ]
+"26
+[; ;i2c1.c: 26:         timeout--;
+[e -- _timeout -> -> 1 `i `us ]
+[e :U 512 ]
+"25
+[; ;i2c1.c: 25:     while (!PIR1bits.SSP1IF && (timeout != 0u))
+[e $ && ! != -> . . _PIR1bits 0 1 `i -> 0 `i != -> _timeout `ui -> 0 `ui 513  ]
+[e :U 514 ]
+"28
+[; ;i2c1.c: 28:     if (!PIR1bits.SSP1IF)
+[e $ ! ! != -> . . _PIR1bits 0 1 `i -> 0 `i 515  ]
+"29
+[; ;i2c1.c: 29:         return 0;
+[e ) -> -> 0 `i `a ]
+[e $UE 511  ]
+[e :U 515 ]
+"31
+[; ;i2c1.c: 31:     PIR1bits.SSP1IF = 0u;
+[e = . . _PIR1bits 0 1 -> -> 0 `ui `uc ]
+"32
+[; ;i2c1.c: 32:     return 1;
+[e ) -> -> 1 `i `a ]
+[e $UE 511  ]
+"33
+[; ;i2c1.c: 33: }
+[e :UE 511 ]
+}
+"35
+[; ;i2c1.c: 35: static _Bool I2C1_Start(void)
+[v _I2C1_Start `(a ~T0 @X0 1 sf ]
+"36
+[; ;i2c1.c: 36: {
 {
 [e :U _I2C1_Start ]
 [f ]
-"19
-[; ;i2c1.c: 19:     I2C1_WaitIdle();
-[e ( _I2C1_WaitIdle ..  ]
-"20
-[; ;i2c1.c: 20:     SSP1CON2bits.SEN = 1;
-[e = . . _SSP1CON2bits 0 0 -> -> 1 `i `uc ]
-"21
-[; ;i2c1.c: 21:     while (SSP1CON2bits.SEN) { ; }
-[e $U 512  ]
-[e :U 513 ]
-{
-}
-[e :U 512 ]
-[e $ != -> . . _SSP1CON2bits 0 0 `i -> 0 `i 513  ]
-[e :U 514 ]
-"22
-[; ;i2c1.c: 22: }
-[e :UE 511 ]
-}
-"24
-[; ;i2c1.c: 24: static void I2C1_RepeatedStart(void)
-[v _I2C1_RepeatedStart `(v ~T0 @X0 1 sf ]
-"25
-[; ;i2c1.c: 25: {
-{
-[e :U _I2C1_RepeatedStart ]
-[f ]
-"26
-[; ;i2c1.c: 26:     I2C1_WaitIdle();
-[e ( _I2C1_WaitIdle ..  ]
-"27
-[; ;i2c1.c: 27:     SSP1CON2bits.RSEN = 1;
-[e = . . _SSP1CON2bits 0 1 -> -> 1 `i `uc ]
-"28
-[; ;i2c1.c: 28:     while (SSP1CON2bits.RSEN) { ; }
-[e $U 516  ]
+"37
+[; ;i2c1.c: 37:     if (!I2C1_WaitIdle())
+[e $ ! ! != -> ( _I2C1_WaitIdle ..  `i -> 0 `i 517  ]
+"38
+[; ;i2c1.c: 38:         return 0;
+[e ) -> -> 0 `i `a ]
+[e $UE 516  ]
 [e :U 517 ]
-{
-}
-[e :U 516 ]
-[e $ != -> . . _SSP1CON2bits 0 1 `i -> 0 `i 517  ]
+"40
+[; ;i2c1.c: 40:     PIR1bits.SSP1IF = 0u;
+[e = . . _PIR1bits 0 1 -> -> 0 `ui `uc ]
+"41
+[; ;i2c1.c: 41:     SSP1CON2bits.SEN = 1u;
+[e = . . _SSP1CON2bits 0 0 -> -> 1 `ui `uc ]
+"43
+[; ;i2c1.c: 43:     if (!I2C1_WaitComplete())
+[e $ ! ! != -> ( _I2C1_WaitComplete ..  `i -> 0 `i 518  ]
+"44
+[; ;i2c1.c: 44:         return 0;
+[e ) -> -> 0 `i `a ]
+[e $UE 516  ]
 [e :U 518 ]
-"29
-[; ;i2c1.c: 29: }
-[e :UE 515 ]
+"46
+[; ;i2c1.c: 46:     return !SSP1CON2bits.SEN;
+[e ) -> -> ! != -> . . _SSP1CON2bits 0 0 `i -> 0 `i `i `a ]
+[e $UE 516  ]
+"47
+[; ;i2c1.c: 47: }
+[e :UE 516 ]
 }
-"31
-[; ;i2c1.c: 31: static void I2C1_Stop(void)
-[v _I2C1_Stop `(v ~T0 @X0 1 sf ]
-"32
-[; ;i2c1.c: 32: {
+"49
+[; ;i2c1.c: 49: static _Bool I2C1_Stop(void)
+[v _I2C1_Stop `(a ~T0 @X0 1 sf ]
+"50
+[; ;i2c1.c: 50: {
 {
 [e :U _I2C1_Stop ]
 [f ]
-"33
-[; ;i2c1.c: 33:     I2C1_WaitIdle();
-[e ( _I2C1_WaitIdle ..  ]
-"34
-[; ;i2c1.c: 34:     SSP1CON2bits.PEN = 1;
-[e = . . _SSP1CON2bits 0 2 -> -> 1 `i `uc ]
-"35
-[; ;i2c1.c: 35:     while (SSP1CON2bits.PEN) { ; }
-[e $U 520  ]
-[e :U 521 ]
-{
-}
+"51
+[; ;i2c1.c: 51:     if (!I2C1_WaitIdle())
+[e $ ! ! != -> ( _I2C1_WaitIdle ..  `i -> 0 `i 520  ]
+"52
+[; ;i2c1.c: 52:         return 0;
+[e ) -> -> 0 `i `a ]
+[e $UE 519  ]
 [e :U 520 ]
-[e $ != -> . . _SSP1CON2bits 0 2 `i -> 0 `i 521  ]
-[e :U 522 ]
-"36
-[; ;i2c1.c: 36: }
+"54
+[; ;i2c1.c: 54:     PIR1bits.SSP1IF = 0u;
+[e = . . _PIR1bits 0 1 -> -> 0 `ui `uc ]
+"55
+[; ;i2c1.c: 55:     SSP1CON2bits.PEN = 1u;
+[e = . . _SSP1CON2bits 0 2 -> -> 1 `ui `uc ]
+"57
+[; ;i2c1.c: 57:     if (!I2C1_WaitComplete())
+[e $ ! ! != -> ( _I2C1_WaitComplete ..  `i -> 0 `i 521  ]
+"58
+[; ;i2c1.c: 58:         return 0;
+[e ) -> -> 0 `i `a ]
+[e $UE 519  ]
+[e :U 521 ]
+"60
+[; ;i2c1.c: 60:     return !SSP1CON2bits.PEN;
+[e ) -> -> ! != -> . . _SSP1CON2bits 0 2 `i -> 0 `i `i `a ]
+[e $UE 519  ]
+"61
+[; ;i2c1.c: 61: }
 [e :UE 519 ]
 }
-"39
-[; ;i2c1.c: 39: static _Bool I2C1_PutByte(uint8_t b)
+"63
+[; ;i2c1.c: 63: static _Bool I2C1_PutByte(uint8_t data)
 [v _I2C1_PutByte `(a ~T0 @X0 1 sf1`uc ]
-"40
-[; ;i2c1.c: 40: {
+"64
+[; ;i2c1.c: 64: {
 {
 [e :U _I2C1_PutByte ]
-"39
-[; ;i2c1.c: 39: static _Bool I2C1_PutByte(uint8_t b)
-[v _b `uc ~T0 @X0 1 r1 ]
-"40
-[; ;i2c1.c: 40: {
-[f ]
-"41
-[; ;i2c1.c: 41:     I2C1_WaitIdle();
-[e ( _I2C1_WaitIdle ..  ]
-"42
-[; ;i2c1.c: 42:     SSP1BUF = b;
-[e = _SSP1BUF _b ]
-"43
-[; ;i2c1.c: 43:     I2C1_WaitIdle();
-[e ( _I2C1_WaitIdle ..  ]
-"44
-[; ;i2c1.c: 44:     return (SSP1CON2bits.ACKSTAT == 0);
-[e ) -> -> == -> . . _SSP1CON2bits 0 6 `i -> 0 `i `i `a ]
-[e $UE 523  ]
-"45
-[; ;i2c1.c: 45: }
-[e :UE 523 ]
-}
-"49
-[; ;i2c1.c: 49: static uint8_t I2C1_GetByte(_Bool ackIt)
-[v _I2C1_GetByte `(uc ~T0 @X0 1 sf1`a ]
-"50
-[; ;i2c1.c: 50: {
-{
-[e :U _I2C1_GetByte ]
-"49
-[; ;i2c1.c: 49: static uint8_t I2C1_GetByte(_Bool ackIt)
-[v _ackIt `a ~T0 @X0 1 r1 ]
-"50
-[; ;i2c1.c: 50: {
-[f ]
-"51
-[; ;i2c1.c: 51:     I2C1_WaitIdle();
-[e ( _I2C1_WaitIdle ..  ]
-"52
-[; ;i2c1.c: 52:     SSP1CON2bits.RCEN = 1;
-[e = . . _SSP1CON2bits 0 3 -> -> 1 `i `uc ]
-"53
-[; ;i2c1.c: 53:     while (SSP1CON2bits.RCEN) { ; }
-[e $U 525  ]
-[e :U 526 ]
-{
-}
-[e :U 525 ]
-[e $ != -> . . _SSP1CON2bits 0 3 `i -> 0 `i 526  ]
-[e :U 527 ]
-"54
-[; ;i2c1.c: 54:     uint8_t b = SSP1BUF;
-[v _b `uc ~T0 @X0 1 a ]
-[e = _b _SSP1BUF ]
-"56
-[; ;i2c1.c: 56:     I2C1_WaitIdle();
-[e ( _I2C1_WaitIdle ..  ]
-"57
-[; ;i2c1.c: 57:     SSP1CON2bits.ACKDT = ackIt ? 0 : 1;
-[e = . . _SSP1CON2bits 0 5 -> ? != -> _ackIt `i -> 0 `i : -> 0 `i -> 1 `i `uc ]
-"58
-[; ;i2c1.c: 58:     SSP1CON2bits.ACKEN = 1;
-[e = . . _SSP1CON2bits 0 4 -> -> 1 `i `uc ]
-"59
-[; ;i2c1.c: 59:     while (SSP1CON2bits.ACKEN) { ; }
-[e $U 528  ]
-[e :U 529 ]
-{
-}
-[e :U 528 ]
-[e $ != -> . . _SSP1CON2bits 0 4 `i -> 0 `i 529  ]
-[e :U 530 ]
-"61
-[; ;i2c1.c: 61:     return b;
-[e ) _b ]
-[e $UE 524  ]
-"62
-[; ;i2c1.c: 62: }
-[e :UE 524 ]
-}
+"63
+[; ;i2c1.c: 63: static _Bool I2C1_PutByte(uint8_t data)
+[v _data `uc ~T0 @X0 1 r1 ]
 "64
-[; ;i2c1.c: 64: void I2C1_Init(void)
-[v _I2C1_Init `(v ~T0 @X0 1 ef ]
+[; ;i2c1.c: 64: {
+[f ]
 "65
-[; ;i2c1.c: 65: {
+[; ;i2c1.c: 65:     if (!I2C1_WaitIdle())
+[e $ ! ! != -> ( _I2C1_WaitIdle ..  `i -> 0 `i 523  ]
+"66
+[; ;i2c1.c: 66:         return 0;
+[e ) -> -> 0 `i `a ]
+[e $UE 522  ]
+[e :U 523 ]
+"68
+[; ;i2c1.c: 68:     PIR1bits.SSP1IF = 0u;
+[e = . . _PIR1bits 0 1 -> -> 0 `ui `uc ]
+"69
+[; ;i2c1.c: 69:     SSP1BUF = data;
+[e = _SSP1BUF _data ]
+"73
+[; ;i2c1.c: 73:     if (!I2C1_WaitComplete())
+[e $ ! ! != -> ( _I2C1_WaitComplete ..  `i -> 0 `i 524  ]
+"74
+[; ;i2c1.c: 74:         return 0;
+[e ) -> -> 0 `i `a ]
+[e $UE 522  ]
+[e :U 524 ]
+"76
+[; ;i2c1.c: 76:     return (SSP1CON2bits.ACKSTAT == 0u);
+[e ) -> -> == -> . . _SSP1CON2bits 0 6 `ui -> 0 `ui `i `a ]
+[e $UE 522  ]
+"77
+[; ;i2c1.c: 77: }
+[e :UE 522 ]
+}
+"79
+[; ;i2c1.c: 79: void I2C1_Init(void)
+[v _I2C1_Init `(v ~T0 @X0 1 ef ]
+"80
+[; ;i2c1.c: 80: {
 {
 [e :U _I2C1_Init ]
 [f ]
-"71
-[; ;i2c1.c: 71:     SSP1CON1 = 0x00;
-[e = _SSP1CON1 -> -> 0 `i `uc ]
-"72
-[; ;i2c1.c: 72:     SSP1CON1bits.SSPM = 0b1000;
-[e = . . _SSP1CON1bits 0 0 -> -> 8 `i `uc ]
-"73
-[; ;i2c1.c: 73:     SSP1STATbits.SMP = 1;
-[e = . . _SSP1STATbits 0 7 -> -> 1 `i `uc ]
-"74
-[; ;i2c1.c: 74:     SSP1STATbits.CKE = 0;
-[e = . . _SSP1STATbits 0 6 -> -> 0 `i `uc ]
-"77
-[; ;i2c1.c: 77:     SSP1ADD = (uint8_t)(((32000000UL / 4UL) / 100000UL) - 1UL);
-[e = _SSP1ADD -> - / / -> 32000000 `ul -> 4 `ul -> 100000 `ul -> 1 `ul `uc ]
-"79
-[; ;i2c1.c: 79:     SSP1CON1bits.SSPEN = 1;
-[e = . . _SSP1CON1bits 0 2 -> -> 1 `i `uc ]
-"80
-[; ;i2c1.c: 80: }
-[e :UE 531 ]
-}
-"82
-[; ;i2c1.c: 82: _Bool I2C1_Write(uint8_t addr7, const uint8_t *data, uint8_t len)
-[v _I2C1_Write `(a ~T0 @X0 1 ef3`uc`*Cuc`uc ]
 "83
-[; ;i2c1.c: 83: {
-{
-[e :U _I2C1_Write ]
-"82
-[; ;i2c1.c: 82: _Bool I2C1_Write(uint8_t addr7, const uint8_t *data, uint8_t len)
-[v _addr7 `uc ~T0 @X0 1 r1 ]
-[v _data `*Cuc ~T0 @X0 1 r2 ]
-[v _len `uc ~T0 @X0 1 r3 ]
-"83
-[; ;i2c1.c: 83: {
-[f ]
+[; ;i2c1.c: 83:     SSP1CON1 = 0u;
+[e = _SSP1CON1 -> -> 0 `ui `uc ]
 "84
-[; ;i2c1.c: 84:     _Bool ok = 1;
-[v _ok `a ~T0 @X0 1 a ]
-[e = _ok -> -> 1 `i `a ]
-"86
-[; ;i2c1.c: 86:     I2C1_Start();
-[e ( _I2C1_Start ..  ]
+[; ;i2c1.c: 84:     SSP1CON2 = 0u;
+[e = _SSP1CON2 -> -> 0 `ui `uc ]
+"85
+[; ;i2c1.c: 85:     SSP1CON3 = 0u;
+[e = _SSP1CON3 -> -> 0 `ui `uc ]
 "87
-[; ;i2c1.c: 87:     ok = I2C1_PutByte((uint8_t)(addr7 << 1) | 0u);
-[e = _ok ( _I2C1_PutByte (1 -> | -> -> << -> _addr7 `i -> 1 `i `uc `ui -> 0 `ui `uc ]
-"89
-[; ;i2c1.c: 89:     for (uint8_t i = 0; ok && (i < len); i++) {
-{
-[v _i `uc ~T0 @X0 1 a ]
-[e = _i -> -> 0 `i `uc ]
-[e $U 536  ]
-[e :U 533 ]
-{
+[; ;i2c1.c: 87:     SSP1STATbits.SMP = 1u;
+[e = . . _SSP1STATbits 0 7 -> -> 1 `ui `uc ]
+"88
+[; ;i2c1.c: 88:     SSP1STATbits.CKE = 0u;
+[e = . . _SSP1STATbits 0 6 -> -> 0 `ui `uc ]
 "90
-[; ;i2c1.c: 90:         ok = I2C1_PutByte(data[i]);
-[e = _ok ( _I2C1_PutByte (1 *U + _data * -> _i `ux -> -> # *U _data `ui `ux ]
-"91
-[; ;i2c1.c: 91:     }
-}
-"89
-[; ;i2c1.c: 89:     for (uint8_t i = 0; ok && (i < len); i++) {
-[e ++ _i -> -> 1 `i `uc ]
-[e :U 536 ]
-[e $ && != -> _ok `i -> 0 `i < -> _i `i -> _len `i 533  ]
-[e :U 534 ]
-"91
-[; ;i2c1.c: 91:     }
-}
+[; ;i2c1.c: 90:     SSP1ADD = (uint8_t)(((32000000UL / 4UL) / 100000UL) - 1UL);
+[e = _SSP1ADD -> - / / -> 32000000 `ul -> 4 `ul -> 100000 `ul -> 1 `ul `uc ]
+"92
+[; ;i2c1.c: 92:     PIR1bits.SSP1IF = 0u;
+[e = . . _PIR1bits 0 1 -> -> 0 `ui `uc ]
 "93
-[; ;i2c1.c: 93:     I2C1_Stop();
-[e ( _I2C1_Stop ..  ]
-"94
-[; ;i2c1.c: 94:     return ok;
-[e ) _ok ]
-[e $UE 532  ]
+[; ;i2c1.c: 93:     PIR1bits.BCL1IF = 0u;
+[e = . . _PIR1bits 0 2 -> -> 0 `ui `uc ]
 "95
-[; ;i2c1.c: 95: }
-[e :UE 532 ]
-}
+[; ;i2c1.c: 95:     SSP1CON1bits.SSPM = 0b1000;
+[e = . . _SSP1CON1bits 0 0 -> -> 8 `i `uc ]
+"96
+[; ;i2c1.c: 96:     SSP1CON1bits.SSPEN = 1u;
+[e = . . _SSP1CON1bits 0 2 -> -> 1 `ui `uc ]
 "97
-[; ;i2c1.c: 97: _Bool I2C1_WriteByte(uint8_t addr7, uint8_t data)
+[; ;i2c1.c: 97: }
+[e :UE 525 ]
+}
+"99
+[; ;i2c1.c: 99: _Bool I2C1_WriteByte(uint8_t addr7, uint8_t data)
 [v _I2C1_WriteByte `(a ~T0 @X0 1 ef2`uc`uc ]
-"98
-[; ;i2c1.c: 98: {
+"100
+[; ;i2c1.c: 100: {
 {
 [e :U _I2C1_WriteByte ]
-"97
-[; ;i2c1.c: 97: _Bool I2C1_WriteByte(uint8_t addr7, uint8_t data)
+"99
+[; ;i2c1.c: 99: _Bool I2C1_WriteByte(uint8_t addr7, uint8_t data)
 [v _addr7 `uc ~T0 @X0 1 r1 ]
 [v _data `uc ~T0 @X0 1 r2 ]
-"98
-[; ;i2c1.c: 98: {
-[f ]
-"99
-[; ;i2c1.c: 99:     return I2C1_Write(addr7, &data, 1);
-[e ) ( _I2C1_Write (3 , , _addr7 -> &U _data `*Cuc -> -> 1 `i `uc ]
-[e $UE 537  ]
 "100
-[; ;i2c1.c: 100: }
-[e :UE 537 ]
-}
-"102
-[; ;i2c1.c: 102: _Bool I2C1_Read(uint8_t addr7, uint8_t *data, uint8_t len)
-[v _I2C1_Read `(a ~T0 @X0 1 ef3`uc`*uc`uc ]
-"103
-[; ;i2c1.c: 103: {
-{
-[e :U _I2C1_Read ]
-"102
-[; ;i2c1.c: 102: _Bool I2C1_Read(uint8_t addr7, uint8_t *data, uint8_t len)
-[v _addr7 `uc ~T0 @X0 1 r1 ]
-[v _data `*uc ~T0 @X0 1 r2 ]
-[v _len `uc ~T0 @X0 1 r3 ]
-"103
-[; ;i2c1.c: 103: {
+[; ;i2c1.c: 100: {
 [f ]
-"104
-[; ;i2c1.c: 104:     if (len == 0) return 0;
-[e $ ! == -> _len `i -> 0 `i 539  ]
-[e ) -> -> 0 `i `a ]
-[e $UE 538  ]
-[e :U 539 ]
-"106
-[; ;i2c1.c: 106:     I2C1_Start();
-[e ( _I2C1_Start ..  ]
-"107
-[; ;i2c1.c: 107:     _Bool ok = I2C1_PutByte((uint8_t)(addr7 << 1) | 1u);
+"101
+[; ;i2c1.c: 101:     _Bool ok;
 [v _ok `a ~T0 @X0 1 a ]
-[e = _ok ( _I2C1_PutByte (1 -> | -> -> << -> _addr7 `i -> 1 `i `uc `ui -> 1 `ui `uc ]
-"108
-[; ;i2c1.c: 108:     if (!ok) {
-[e $ ! ! != -> _ok `i -> 0 `i 540  ]
-{
-"109
-[; ;i2c1.c: 109:         I2C1_Stop();
-[e ( _I2C1_Stop ..  ]
-"110
-[; ;i2c1.c: 110:         return 0;
+"102
+[; ;i2c1.c: 102:     _Bool stop_ok;
+[v _stop_ok `a ~T0 @X0 1 a ]
+"104
+[; ;i2c1.c: 104:     if (!I2C1_Start())
+[e $ ! ! != -> ( _I2C1_Start ..  `i -> 0 `i 527  ]
+"105
+[; ;i2c1.c: 105:         return 0;
 [e ) -> -> 0 `i `a ]
-[e $UE 538  ]
-"111
-[; ;i2c1.c: 111:     }
-}
-[e :U 540 ]
+[e $UE 526  ]
+[e :U 527 ]
+"107
+[; ;i2c1.c: 107:     ok = I2C1_PutByte((uint8_t)((addr7 << 1) | 0u));
+[e = _ok ( _I2C1_PutByte (1 -> | -> << -> _addr7 `i -> 1 `i `ui -> 0 `ui `uc ]
+"109
+[; ;i2c1.c: 109:     if (ok)
+[e $ ! != -> _ok `i -> 0 `i 528  ]
+"110
+[; ;i2c1.c: 110:         ok = I2C1_PutByte(data);
+[e = _ok ( _I2C1_PutByte (1 _data ]
+[e :U 528 ]
 "113
-[; ;i2c1.c: 113:     for (uint8_t i = 0; i < len; i++) {
-{
-[v _i `uc ~T0 @X0 1 a ]
-[e = _i -> -> 0 `i `uc ]
-[e $U 544  ]
-[e :U 541 ]
-{
-"114
-[; ;i2c1.c: 114:         _Bool lastByte = (i == (len - 1));
-[v _lastByte `a ~T0 @X0 1 a ]
-[e = _lastByte -> -> == -> _i `i - -> _len `i -> 1 `i `i `a ]
+[; ;i2c1.c: 113:     stop_ok = I2C1_Stop();
+[e = _stop_ok ( _I2C1_Stop ..  ]
 "115
-[; ;i2c1.c: 115:         data[i] = I2C1_GetByte(!lastByte);
-[e = *U + _data * -> _i `ux -> -> # *U _data `ui `ux ( _I2C1_GetByte (1 -> -> ! != -> _lastByte `i -> 0 `i `i `a ]
+[; ;i2c1.c: 115:     return (ok && stop_ok);
+[e ) -> -> && != -> _ok `i -> 0 `i != -> _stop_ok `i -> 0 `i `i `a ]
+[e $UE 526  ]
 "116
-[; ;i2c1.c: 116:     }
-}
-"113
-[; ;i2c1.c: 113:     for (uint8_t i = 0; i < len; i++) {
-[e ++ _i -> -> 1 `i `uc ]
-[e :U 544 ]
-[e $ < -> _i `i -> _len `i 541  ]
-[e :U 542 ]
-"116
-[; ;i2c1.c: 116:     }
-}
-"118
-[; ;i2c1.c: 118:     I2C1_Stop();
-[e ( _I2C1_Stop ..  ]
-"119
-[; ;i2c1.c: 119:     return 1;
-[e ) -> -> 1 `i `a ]
-[e $UE 538  ]
-"120
-[; ;i2c1.c: 120: }
-[e :UE 538 ]
+[; ;i2c1.c: 116: }
+[e :UE 526 ]
 }

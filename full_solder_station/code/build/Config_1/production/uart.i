@@ -8,6 +8,7 @@
 # 2 "<built-in>" 2
 # 1 "uart.c" 2
 
+
 # 1 "./uart.h" 1
 
 
@@ -6045,23 +6046,14 @@ extern __bank0 __bit __timeout;
 # 29 "D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\\pic\\include/xc.h" 2 3
 # 4 "./uart.h" 2
 
-
 void UART_Init(void);
-void UART_Write(char data);
-void UART_WriteString(const char *str);
-uint8_t UART_DataReady(void);
-char UART_Read(void);
-void UART_Write16(uint16_t value);
-void UART_Write16String(uint16_t value, const char *str);
-# 3 "uart.c" 2
-
+# 4 "uart.c" 2
 
 void UART_Init(void)
 {
     BAUD1CONbits.BRG16 = 1;
     TX1STAbits.BRGH = 1;
     TX1STAbits.SYNC = 0;
-
 
 
     SP1BRGL = 0x40;
@@ -6072,59 +6064,4 @@ void UART_Init(void)
     RC1STAbits.CREN = 1;
     TX1STAbits.TXEN = 1;
     RC1STAbits.SPEN = 1;
-}
-
-void UART_Write(char data)
-{
-    while (!PIR1bits.TX1IF);
-    TX1REG = data;
-}
-
-void UART_WriteString(const char *str)
-{
-    while (*str) UART_Write(*str++);
-}
-
-uint8_t UART_DataReady(void)
-{
-    return PIR1bits.RC1IF;
-}
-
-char UART_Read(void)
-{
-    if (RC1STAbits.OERR) {
-        RC1STAbits.CREN = 0;
-        RC1STAbits.CREN = 1;
-    }
-    while (!PIR1bits.RC1IF);
-    return RC1REG;
-}
-
-void putch(char c)
-{
-    UART_Write(c);
-}
-void UART_Write16(uint16_t value)
-{
-    char buffer[6];
-    uint8_t i = 0;
-
-    if (value == 0) {
-        UART_Write('0');
-        return;
-    }
-
-    while (value > 0) {
-        buffer[i++] = '0' + (value % 10);
-        value /= 10;
-    }
-
-    while (i > 0) {
-        UART_Write(buffer[--i]);
-    }
-}
-void UART_Write16String(uint16_t value, const char *str)
-{
-    UART_Write16(value);
-    UART_WriteString(str);
 }
