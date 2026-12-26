@@ -6253,17 +6253,29 @@ _Bool display_write_number3(uint16_t value)
     if (value > 999u)
         return 0;
 
-    char hundreds = '0' + (value / 100u);
-    char tens = '0' + ((value / 10u) % 10u);
-    char units = '0' + (value % 10u);
+    uint8_t hundreds = 0;
+    uint8_t tens = 0;
 
-    if (!display_write_char(hundreds))
+    while (value >= 100u) {
+        value -= 100u;
+        hundreds++;
+    }
+    while (value >= 10u) {
+        value -= 10u;
+        tens++;
+    }
+
+    char h = (char)('0' + hundreds);
+    char t = (char)('0' + tens);
+    char u = (char)('0' + value);
+
+    if (!display_write_char(h))
         return 0;
 
-    if (!display_write_char(tens))
+    if (!display_write_char(t))
         return 0;
 
-    return display_write_char(units);
+    return display_write_char(u);
 }
 
 

@@ -6166,7 +6166,7 @@ void Timer0_1ms_Init(void);
 
 
 
-void UART_Init(uint32_t baud);
+void UART_Init(void);
 void UART_Write(char data);
 void UART_WriteString(const char *str);
 uint8_t UART_DataReady(void);
@@ -6280,7 +6280,7 @@ void main(void)
 
     pins();
 
-    UART_Init(9600);
+    UART_Init();
 
     ADC_Init();
 
@@ -6316,7 +6316,7 @@ void main(void)
 
 
         srt_temp =
-            (uint16_t)(((((ADC_Read(4u) * 7u) / 9u) + 200u) * 351UL) / 553UL);
+            (uint16_t)(((((ADC_Read(4u) * 7u) / 9u) + 200u) * 33u) / 52u);
 
 
 

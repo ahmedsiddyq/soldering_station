@@ -6034,7 +6034,7 @@ extern __bank0 __bit __timeout;
 
 
 
-void UART_Init(uint32_t baud);
+void UART_Init(void);
 void UART_Write(char data);
 void UART_WriteString(const char *str);
 uint8_t UART_DataReady(void);
@@ -6045,15 +6045,16 @@ void UART_Write16String(uint16_t value, const char *str);
 
 
 
-void UART_Init(uint32_t baud)
+void UART_Init(void)
 {
     BAUD1CONbits.BRG16 = 1;
     TX1STAbits.BRGH = 1;
     TX1STAbits.SYNC = 0;
 
-    uint32_t spbrg = (32000000UL / (4UL * baud)) - 1;
-    SP1BRGL = (uint8_t)(spbrg & 0xFF);
-    SP1BRGH = (uint8_t)(spbrg >> 8);
+
+
+    SP1BRGL = 0x40;
+    SP1BRGH = 0x03;
 
     TX1STAbits.TX9 = 0;
     RC1STAbits.RX9 = 0;

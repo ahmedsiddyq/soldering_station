@@ -602,17 +602,12 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 9570: __asm("TOSH equ 01FEFh");
 [; <" TOSH equ 01FEFh ;# ">
 "5 uart.c
-[; ;uart.c: 5: void UART_Init(uint32_t baud)
-[v _UART_Init `(v ~T0 @X0 1 ef1`ul ]
+[; ;uart.c: 5: void UART_Init(void)
+[v _UART_Init `(v ~T0 @X0 1 ef ]
 "6
 [; ;uart.c: 6: {
 {
 [e :U _UART_Init ]
-"5
-[; ;uart.c: 5: void UART_Init(uint32_t baud)
-[v _baud `ul ~T0 @X0 1 r1 ]
-"6
-[; ;uart.c: 6: {
 [f ]
 "7
 [; ;uart.c: 7:     BAUD1CONbits.BRG16 = 1;
@@ -623,254 +618,250 @@ Version 4.0 HI-TECH Software Intermediate Code
 "9
 [; ;uart.c: 9:     TX1STAbits.SYNC = 0;
 [e = . . _TX1STAbits 0 4 -> -> 0 `i `uc ]
-"11
-[; ;uart.c: 11:     uint32_t spbrg = (32000000UL / (4UL * baud)) - 1;
-[v _spbrg `ul ~T0 @X0 1 a ]
-[e = _spbrg - / -> 32000000 `ul * -> 4 `ul _baud -> -> -> 1 `i `l `ul ]
-"12
-[; ;uart.c: 12:     SP1BRGL = (uint8_t)(spbrg & 0xFF);
-[e = _SP1BRGL -> & _spbrg -> -> -> 255 `i `l `ul `uc ]
 "13
-[; ;uart.c: 13:     SP1BRGH = (uint8_t)(spbrg >> 8);
-[e = _SP1BRGH -> >> _spbrg -> 8 `i `uc ]
-"15
-[; ;uart.c: 15:     TX1STAbits.TX9 = 0;
-[e = . . _TX1STAbits 0 6 -> -> 0 `i `uc ]
+[; ;uart.c: 13:     SP1BRGL = 0x40;
+[e = _SP1BRGL -> -> 64 `i `uc ]
+"14
+[; ;uart.c: 14:     SP1BRGH = 0x03;
+[e = _SP1BRGH -> -> 3 `i `uc ]
 "16
-[; ;uart.c: 16:     RC1STAbits.RX9 = 0;
-[e = . . _RC1STAbits 0 6 -> -> 0 `i `uc ]
+[; ;uart.c: 16:     TX1STAbits.TX9 = 0;
+[e = . . _TX1STAbits 0 6 -> -> 0 `i `uc ]
 "17
-[; ;uart.c: 17:     RC1STAbits.CREN = 1;
-[e = . . _RC1STAbits 0 4 -> -> 1 `i `uc ]
+[; ;uart.c: 17:     RC1STAbits.RX9 = 0;
+[e = . . _RC1STAbits 0 6 -> -> 0 `i `uc ]
 "18
-[; ;uart.c: 18:     TX1STAbits.TXEN = 1;
-[e = . . _TX1STAbits 0 5 -> -> 1 `i `uc ]
+[; ;uart.c: 18:     RC1STAbits.CREN = 1;
+[e = . . _RC1STAbits 0 4 -> -> 1 `i `uc ]
 "19
-[; ;uart.c: 19:     RC1STAbits.SPEN = 1;
-[e = . . _RC1STAbits 0 7 -> -> 1 `i `uc ]
+[; ;uart.c: 19:     TX1STAbits.TXEN = 1;
+[e = . . _TX1STAbits 0 5 -> -> 1 `i `uc ]
 "20
-[; ;uart.c: 20: }
+[; ;uart.c: 20:     RC1STAbits.SPEN = 1;
+[e = . . _RC1STAbits 0 7 -> -> 1 `i `uc ]
+"21
+[; ;uart.c: 21: }
 [e :UE 507 ]
 }
-"22
-[; ;uart.c: 22: void UART_Write(char data)
-[v _UART_Write `(v ~T0 @X0 1 ef1`uc ]
 "23
-[; ;uart.c: 23: {
+[; ;uart.c: 23: void UART_Write(char data)
+[v _UART_Write `(v ~T0 @X0 1 ef1`uc ]
+"24
+[; ;uart.c: 24: {
 {
 [e :U _UART_Write ]
-"22
-[; ;uart.c: 22: void UART_Write(char data)
-[v _data `uc ~T0 @X0 1 r1 ]
 "23
-[; ;uart.c: 23: {
-[f ]
+[; ;uart.c: 23: void UART_Write(char data)
+[v _data `uc ~T0 @X0 1 r1 ]
 "24
-[; ;uart.c: 24:     while (!PIR1bits.TX1IF);
+[; ;uart.c: 24: {
+[f ]
+"25
+[; ;uart.c: 25:     while (!PIR1bits.TX1IF);
 [e $U 509  ]
 [e :U 510 ]
 [e :U 509 ]
 [e $ ! != -> . . _PIR1bits 0 3 `i -> 0 `i 510  ]
 [e :U 511 ]
-"25
-[; ;uart.c: 25:     TX1REG = data;
-[e = _TX1REG -> _data `uc ]
 "26
-[; ;uart.c: 26: }
+[; ;uart.c: 26:     TX1REG = data;
+[e = _TX1REG -> _data `uc ]
+"27
+[; ;uart.c: 27: }
 [e :UE 508 ]
 }
-"28
-[; ;uart.c: 28: void UART_WriteString(const char *str)
-[v _UART_WriteString `(v ~T0 @X0 1 ef1`*Cuc ]
 "29
-[; ;uart.c: 29: {
+[; ;uart.c: 29: void UART_WriteString(const char *str)
+[v _UART_WriteString `(v ~T0 @X0 1 ef1`*Cuc ]
+"30
+[; ;uart.c: 30: {
 {
 [e :U _UART_WriteString ]
-"28
-[; ;uart.c: 28: void UART_WriteString(const char *str)
-[v _str `*Cuc ~T0 @X0 1 r1 ]
 "29
-[; ;uart.c: 29: {
-[f ]
+[; ;uart.c: 29: void UART_WriteString(const char *str)
+[v _str `*Cuc ~T0 @X0 1 r1 ]
 "30
-[; ;uart.c: 30:     while (*str) UART_Write(*str++);
+[; ;uart.c: 30: {
+[f ]
+"31
+[; ;uart.c: 31:     while (*str) UART_Write(*str++);
 [e $U 513  ]
 [e :U 514 ]
 [e ( _UART_Write (1 *U ++ _str * -> -> 1 `i `x -> -> # *U _str `i `x ]
 [e :U 513 ]
 [e $ != -> *U _str `i -> 0 `i 514  ]
 [e :U 515 ]
-"31
-[; ;uart.c: 31: }
+"32
+[; ;uart.c: 32: }
 [e :UE 512 ]
 }
-"33
-[; ;uart.c: 33: uint8_t UART_DataReady(void)
-[v _UART_DataReady `(uc ~T0 @X0 1 ef ]
 "34
-[; ;uart.c: 34: {
+[; ;uart.c: 34: uint8_t UART_DataReady(void)
+[v _UART_DataReady `(uc ~T0 @X0 1 ef ]
+"35
+[; ;uart.c: 35: {
 {
 [e :U _UART_DataReady ]
 [f ]
-"35
-[; ;uart.c: 35:     return PIR1bits.RC1IF;
+"36
+[; ;uart.c: 36:     return PIR1bits.RC1IF;
 [e ) . . _PIR1bits 0 4 ]
 [e $UE 516  ]
-"36
-[; ;uart.c: 36: }
+"37
+[; ;uart.c: 37: }
 [e :UE 516 ]
 }
-"38
-[; ;uart.c: 38: char UART_Read(void)
-[v _UART_Read `(uc ~T0 @X0 1 ef ]
 "39
-[; ;uart.c: 39: {
+[; ;uart.c: 39: char UART_Read(void)
+[v _UART_Read `(uc ~T0 @X0 1 ef ]
+"40
+[; ;uart.c: 40: {
 {
 [e :U _UART_Read ]
 [f ]
-"40
-[; ;uart.c: 40:     if (RC1STAbits.OERR) {
+"41
+[; ;uart.c: 41:     if (RC1STAbits.OERR) {
 [e $ ! != -> . . _RC1STAbits 0 1 `i -> 0 `i 518  ]
 {
-"41
-[; ;uart.c: 41:         RC1STAbits.CREN = 0;
-[e = . . _RC1STAbits 0 4 -> -> 0 `i `uc ]
 "42
-[; ;uart.c: 42:         RC1STAbits.CREN = 1;
-[e = . . _RC1STAbits 0 4 -> -> 1 `i `uc ]
+[; ;uart.c: 42:         RC1STAbits.CREN = 0;
+[e = . . _RC1STAbits 0 4 -> -> 0 `i `uc ]
 "43
-[; ;uart.c: 43:     }
+[; ;uart.c: 43:         RC1STAbits.CREN = 1;
+[e = . . _RC1STAbits 0 4 -> -> 1 `i `uc ]
+"44
+[; ;uart.c: 44:     }
 }
 [e :U 518 ]
-"44
-[; ;uart.c: 44:     while (!PIR1bits.RC1IF);
+"45
+[; ;uart.c: 45:     while (!PIR1bits.RC1IF);
 [e $U 519  ]
 [e :U 520 ]
 [e :U 519 ]
 [e $ ! != -> . . _PIR1bits 0 4 `i -> 0 `i 520  ]
 [e :U 521 ]
-"45
-[; ;uart.c: 45:     return RC1REG;
+"46
+[; ;uart.c: 46:     return RC1REG;
 [e ) -> _RC1REG `uc ]
 [e $UE 517  ]
-"46
-[; ;uart.c: 46: }
+"47
+[; ;uart.c: 47: }
 [e :UE 517 ]
 }
-"48
-[; ;uart.c: 48: void putch(char c)
-[v _putch `(v ~T0 @X0 1 ef1`uc ]
 "49
-[; ;uart.c: 49: {
+[; ;uart.c: 49: void putch(char c)
+[v _putch `(v ~T0 @X0 1 ef1`uc ]
+"50
+[; ;uart.c: 50: {
 {
 [e :U _putch ]
-"48
-[; ;uart.c: 48: void putch(char c)
-[v _c `uc ~T0 @X0 1 r1 ]
 "49
-[; ;uart.c: 49: {
-[f ]
+[; ;uart.c: 49: void putch(char c)
+[v _c `uc ~T0 @X0 1 r1 ]
 "50
-[; ;uart.c: 50:     UART_Write(c);
-[e ( _UART_Write (1 _c ]
+[; ;uart.c: 50: {
+[f ]
 "51
-[; ;uart.c: 51: }
+[; ;uart.c: 51:     UART_Write(c);
+[e ( _UART_Write (1 _c ]
+"52
+[; ;uart.c: 52: }
 [e :UE 522 ]
 }
-"52
-[; ;uart.c: 52: void UART_Write16(uint16_t value)
-[v _UART_Write16 `(v ~T0 @X0 1 ef1`us ]
 "53
-[; ;uart.c: 53: {
+[; ;uart.c: 53: void UART_Write16(uint16_t value)
+[v _UART_Write16 `(v ~T0 @X0 1 ef1`us ]
+"54
+[; ;uart.c: 54: {
 {
 [e :U _UART_Write16 ]
-"52
-[; ;uart.c: 52: void UART_Write16(uint16_t value)
-[v _value `us ~T0 @X0 1 r1 ]
 "53
-[; ;uart.c: 53: {
-[f ]
+[; ;uart.c: 53: void UART_Write16(uint16_t value)
+[v _value `us ~T0 @X0 1 r1 ]
 "54
-[; ;uart.c: 54:     char buffer[6];
-[v _buffer `uc ~T0 @X0 -> 6 `i a ]
+[; ;uart.c: 54: {
+[f ]
 "55
-[; ;uart.c: 55:     uint8_t i = 0;
+[; ;uart.c: 55:     char buffer[6];
+[v _buffer `uc ~T0 @X0 -> 6 `i a ]
+"56
+[; ;uart.c: 56:     uint8_t i = 0;
 [v _i `uc ~T0 @X0 1 a ]
 [e = _i -> -> 0 `i `uc ]
-"57
-[; ;uart.c: 57:     if (value == 0) {
+"58
+[; ;uart.c: 58:     if (value == 0) {
 [e $ ! == -> _value `ui -> -> 0 `i `ui 524  ]
 {
-"58
-[; ;uart.c: 58:         UART_Write('0');
-[e ( _UART_Write (1 -> -> 48 `ui `uc ]
 "59
-[; ;uart.c: 59:         return;
-[e $UE 523  ]
+[; ;uart.c: 59:         UART_Write('0');
+[e ( _UART_Write (1 -> -> 48 `ui `uc ]
 "60
-[; ;uart.c: 60:     }
+[; ;uart.c: 60:         return;
+[e $UE 523  ]
+"61
+[; ;uart.c: 61:     }
 }
 [e :U 524 ]
-"62
-[; ;uart.c: 62:     while (value > 0) {
+"63
+[; ;uart.c: 63:     while (value > 0) {
 [e $U 525  ]
 [e :U 526 ]
 {
-"63
-[; ;uart.c: 63:         buffer[i++] = '0' + (value % 10);
-[e = *U + &U _buffer * -> ++ _i -> -> 1 `i `uc `ux -> -> # *U &U _buffer `ui `ux -> + -> 48 `ui % -> _value `ui -> -> 10 `i `ui `uc ]
 "64
-[; ;uart.c: 64:         value /= 10;
-[e =/ _value -> -> 10 `i `ui ]
+[; ;uart.c: 64:         buffer[i++] = '0' + (value % 10);
+[e = *U + &U _buffer * -> ++ _i -> -> 1 `i `uc `ux -> -> # *U &U _buffer `ui `ux -> + -> 48 `ui % -> _value `ui -> -> 10 `i `ui `uc ]
 "65
-[; ;uart.c: 65:     }
+[; ;uart.c: 65:         value /= 10;
+[e =/ _value -> -> 10 `i `ui ]
+"66
+[; ;uart.c: 66:     }
 }
 [e :U 525 ]
-"62
-[; ;uart.c: 62:     while (value > 0) {
+"63
+[; ;uart.c: 63:     while (value > 0) {
 [e $ > -> _value `ui -> -> 0 `i `ui 526  ]
 [e :U 527 ]
-"67
-[; ;uart.c: 67:     while (i > 0) {
+"68
+[; ;uart.c: 68:     while (i > 0) {
 [e $U 528  ]
 [e :U 529 ]
 {
-"68
-[; ;uart.c: 68:         UART_Write(buffer[--i]);
-[e ( _UART_Write (1 *U + &U _buffer * -> =- _i -> -> 1 `i `uc `ux -> -> # *U &U _buffer `ui `ux ]
 "69
-[; ;uart.c: 69:     }
+[; ;uart.c: 69:         UART_Write(buffer[--i]);
+[e ( _UART_Write (1 *U + &U _buffer * -> =- _i -> -> 1 `i `uc `ux -> -> # *U &U _buffer `ui `ux ]
+"70
+[; ;uart.c: 70:     }
 }
 [e :U 528 ]
-"67
-[; ;uart.c: 67:     while (i > 0) {
+"68
+[; ;uart.c: 68:     while (i > 0) {
 [e $ > -> _i `i -> 0 `i 529  ]
 [e :U 530 ]
-"70
-[; ;uart.c: 70: }
+"71
+[; ;uart.c: 71: }
 [e :UE 523 ]
 }
-"71
-[; ;uart.c: 71: void UART_Write16String(uint16_t value, const char *str)
-[v _UART_Write16String `(v ~T0 @X0 1 ef2`us`*Cuc ]
 "72
-[; ;uart.c: 72: {
+[; ;uart.c: 72: void UART_Write16String(uint16_t value, const char *str)
+[v _UART_Write16String `(v ~T0 @X0 1 ef2`us`*Cuc ]
+"73
+[; ;uart.c: 73: {
 {
 [e :U _UART_Write16String ]
-"71
-[; ;uart.c: 71: void UART_Write16String(uint16_t value, const char *str)
+"72
+[; ;uart.c: 72: void UART_Write16String(uint16_t value, const char *str)
 [v _value `us ~T0 @X0 1 r1 ]
 [v _str `*Cuc ~T0 @X0 1 r2 ]
-"72
-[; ;uart.c: 72: {
-[f ]
 "73
-[; ;uart.c: 73:     UART_Write16(value);
-[e ( _UART_Write16 (1 _value ]
+[; ;uart.c: 73: {
+[f ]
 "74
-[; ;uart.c: 74:     UART_WriteString(str);
-[e ( _UART_WriteString (1 _str ]
+[; ;uart.c: 74:     UART_Write16(value);
+[e ( _UART_Write16 (1 _value ]
 "75
-[; ;uart.c: 75: }
+[; ;uart.c: 75:     UART_WriteString(str);
+[e ( _UART_WriteString (1 _str ]
+"76
+[; ;uart.c: 76: }
 [e :UE 531 ]
 }

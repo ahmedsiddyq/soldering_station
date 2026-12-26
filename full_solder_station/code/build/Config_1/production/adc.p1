@@ -683,8 +683,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;adc.c: 33:     if (channel == 4u)
 [e $ ! == -> _channel `ui -> 4 `ui 515  ]
 "34
-[; ;adc.c: 34:         adc = (adc * 47UL) / 60UL;
-[e = _adc -> / * -> _adc `ul -> 47 `ul -> 60 `ul `us ]
+[; ;adc.c: 34:         adc = (adc * 47u) / 60u;
+[e = _adc -> / * -> _adc `ui -> 47 `ui -> 60 `ui `us ]
 [e :U 515 ]
 "36
 [; ;adc.c: 36:     return adc;

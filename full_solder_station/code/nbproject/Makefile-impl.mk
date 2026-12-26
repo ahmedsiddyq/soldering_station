@@ -31,7 +31,7 @@ DEFAULTCONF=Config_1
 CONF=${DEFAULTCONF}
 
 # All Configurations
-ALLCONFS=default Config_1 
+ALLCONFS=Config_1 
 
 
 # build
@@ -45,14 +45,12 @@ ALLCONFS=default Config_1
 
 # clobber
 .clobber-impl: .clobber-pre .depcheck-impl
-	    ${MAKE} SUBPROJECTS=${SUBPROJECTS} CONF=default clean
 	    ${MAKE} SUBPROJECTS=${SUBPROJECTS} CONF=Config_1 clean
 
 
 
 # all
 .all-impl: .all-pre .depcheck-impl
-	    ${MAKE} SUBPROJECTS=${SUBPROJECTS} CONF=default build
 	    ${MAKE} SUBPROJECTS=${SUBPROJECTS} CONF=Config_1 build
 
 

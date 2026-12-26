@@ -124,8 +124,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 [v _RC2PPS `Vuc ~T0 @X0 0 e@7970 ]
 [p mainexit ]
 "6 ./uart.h
-[; ;./uart.h: 6: void UART_Init(uint32_t baud);
-[v _UART_Init `(v ~T0 @X0 0 ef1`ul ]
+[; ;./uart.h: 6: void UART_Init(void);
+[v _UART_Init `(v ~T0 @X0 0 ef ]
 "20 ./adc.h
 [; ;./adc.h: 20: void ADC_Init(void);
 [v _ADC_Init `(v ~T0 @X0 0 ef ]
@@ -949,8 +949,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;main.c: 33:     pins();
 [e ( _pins ..  ]
 "35
-[; ;main.c: 35:     UART_Init(9600);
-[e ( _UART_Init (1 -> -> -> 9600 `i `l `ul ]
+[; ;main.c: 35:     UART_Init();
+[e ( _UART_Init ..  ]
 "37
 [; ;main.c: 37:     ADC_Init();
 [e ( _ADC_Init ..  ]
@@ -992,7 +992,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 {
 "70
 [; ;main.c: 70:         srt_temp =
-[e = _srt_temp -> / * -> + / * -> ( _ADC_Read (1 -> -> 4 `ui `uc `ui -> 7 `ui -> 9 `ui -> 200 `ui `ul -> 351 `ul -> 553 `ul `us ]
+[e = _srt_temp -> / * + / * -> ( _ADC_Read (1 -> -> 4 `ui `uc `ui -> 7 `ui -> 9 `ui -> 200 `ui -> 33 `ui -> 52 `ui `us ]
 "78
 [; ;main.c: 78:         if (pid_en)
 [e $ ! != -> _pid_en `i -> 0 `i 512  ]
