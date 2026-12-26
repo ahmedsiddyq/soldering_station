@@ -32,7 +32,8 @@ uint16_t ADC_Read(uint8_t channel)
 
     adc = ((uint16_t)ADRESH << 8) | ADRESL;
 
-    if (channel == ADC_CH_TEMP_SET)
+    // Both setpoint potentiometers use the same input scaling.
+    if ((channel == ADC_CH_TEMP_SET) || (channel == ADC_CH_IRON_TEMP_SET))
         adc = (adc * 47u) / 60u;
 
     return adc;
