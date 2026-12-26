@@ -8,7 +8,7 @@
 // Pin 7  RC3 = hall_sensor     (digital input)
 // Pin 8  RC6 = TEMP            (digital input; no ADC channel on RC6)
 // Pin 9  RC7 = not connected
-// Pin 10 RB7 = not connected
+// Pin 10 RB7 = iron_temp       (analog input, AN15)
 // Pin 11 RB6 = fan_gate        (digital output)
 // Pin 12 RB5 = heater_gate     (PWM3 output)
 // Pin 13 RB4 = I2C1 SCL
@@ -42,8 +42,9 @@ void pins(void)
     TRISCbits.TRISC5 = 1;   // fan_set (analog input)
     TRISCbits.TRISC4 = 1;   // coil_temp (analog input)
     TRISCbits.TRISC3 = 1;   // hall_sensor
-    TRISCbits.TRISC6 = 1;   // TEMP
+    TRISCbits.TRISC6 = 1;   // TEMP digital input
     TRISCbits.TRISC7 = 1;   // unused
+    TRISBbits.TRISB7 = 1;   // iron_temp (analog input, AN15)
     TRISBbits.TRISB6 = 0;   // fan_gate
     TRISBbits.TRISB5 = 0;   // heater_gate / PWM3
     I2C1_SCL_TRIS = 1;      // I2C peripheral controls the line
@@ -52,8 +53,9 @@ void pins(void)
     TRISCbits.TRISC0 = 0;   // UART TX
     TRISAbits.TRISA2 = 1;   // UART RX
 
-    // Analog inputs: RA4, RC4 and RC5.
+    // Analog inputs: RA4, RB7, RC4 and RC5.
     ANSELAbits.ANSA4 = 1;   // coil_temp_set / AN4
+    ANSELBbits.ANSB7 = 1;   // iron_temp / AN15
     ANSELCbits.ANSC4 = 1;   // coil_temp / ANC4
     ANSELCbits.ANSC5 = 1;   // fan_set / ANC5
 
@@ -67,7 +69,7 @@ void pins(void)
     ANSELCbits.ANSC1 = 0;   // temp_set
     ANSELCbits.ANSC2 = 0;   // I2C SDA
     ANSELCbits.ANSC3 = 0;   // hall_sensor
-    ANSELCbits.ANSC6 = 0;   // TEMP
+    ANSELCbits.ANSC6 = 0;   // TEMP digital input
     ANSELCbits.ANSC7 = 0;   // unused
 
     // PPS is configured once. PPS1WAY is enabled in configuration bits.
