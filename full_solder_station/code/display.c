@@ -267,7 +267,6 @@ bool display_update(uint16_t iron_temp,
     ok = display_set_cursor(9, 1) && ok;
     ok = display_write_string("FAN:") && ok;
     ok = display_write_number3(fan_speed) && ok;
-    ok = display_write_char('%') && ok;
 
     return ok;
 }
