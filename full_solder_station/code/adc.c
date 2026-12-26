@@ -20,7 +20,9 @@ uint16_t ADC_Read(uint8_t channel)
 {
     uint16_t adc;
 
-    ADCON1bits.PREF = (channel == ADC_CH_TEMP) ? 0b11 : 0b00;
+    // Both temperature amplifier outputs use the 4.096V FVR reference.
+    ADCON1bits.PREF = ((channel == ADC_CH_COIL_TEMP) ||
+                       (channel == ADC_CH_IRON_TEMP)) ? 0b11 : 0b00;
     ADCON0bits.CHS = channel;
 
     __delay_us(5);
