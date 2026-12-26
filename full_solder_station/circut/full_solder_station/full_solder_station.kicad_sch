@@ -2335,30 +2335,6 @@
 			)
 		)
 	)
-	(global_label "TX"
-		(shape input)
-		(at 196.85 104.14 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "0c230131-d660-41f9-9b12-f0148c5e1227")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 202.0123 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
 	(global_label "scl"
 		(shape input)
 		(at 250.19 104.14 0)
@@ -2553,7 +2529,7 @@
 	)
 	(global_label "temp_set"
 		(shape input)
-		(at 196.85 106.68 0)
+		(at 196.85 101.6 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -2563,7 +2539,7 @@
 		)
 		(uuid "7296a7a5-e5c8-460a-82fb-aee7be14f421")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 208.3018 106.68 0)
+			(at 208.3018 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2719,6 +2695,30 @@
 			)
 		)
 	)
+	(global_label "RX"
+		(shape input)
+		(at 196.85 104.14 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "cceb2096-8199-414e-97ce-6acffa59a4c4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 202.3147 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "VPP"
 		(shape input)
 		(at 120.65 101.6 180)
@@ -2743,6 +2743,30 @@
 			)
 		)
 	)
+	(global_label "TX"
+		(shape input)
+		(at 196.85 106.68 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e2408ffa-ea6b-470d-aefb-1312cbe000d6")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 202.0123 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "sda"
 		(shape input)
 		(at 250.19 101.6 0)
@@ -2756,30 +2780,6 @@
 		(uuid "e416dea1-5a3c-4a04-b1b0-8dab944f06b6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 256.5013 101.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "RX"
-		(shape input)
-		(at 196.85 101.6 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "e93bd877-dbcf-4f7a-bd1f-c9218b933425")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 202.3147 101.6 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
