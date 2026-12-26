@@ -1,104 +1,95 @@
-// PIC16F15223T-I/SL pin map (from schematic)
+// PIC16F15243-I/SS (20-pin) pin map from the current schematic.
 //
-// RA5 (pin 2)  = TEMP
-// RA4 (pin 3)  = temp_set
-// RA3 (pin 4)  = MCLR/VPP
-// RC5 (pin 5)  = current
-// RC4 (pin 6)  = heater_gate
-// RC3 (pin 7)  = not connected
-// RC2 (pin 8)  = clk  -> I2C SCL
-// RC1 (pin 9)  = dat  -> I2C SDA
-// RC0 (pin 10) = TX
-// RA2 (pin 11) = RX
-// RA1 / RA0    = ICSPCLK / ICSPDAT (leave alone)
+// Pin 2  RA5 = heater_coil_en  (digital output)
+// Pin 3  RA4 = coil_temp_set   (analog input, AN4)
+// Pin 4  RA3 = MCLR/VPP        (ICSP/VPP; do not use as GPIO)
+// Pin 5  RC5 = fan_set         (analog input, ANC5)
+// Pin 6  RC4 = coil_temp       (analog input, ANC4)
+// Pin 7  RC3 = hall_sensor     (digital input)
+// Pin 8  RC6 = TEMP            (digital input; no ADC channel on RC6)
+// Pin 9  RC7 = not connected
+// Pin 10 RB7 = not connected
+// Pin 11 RB6 = fan_gate        (digital output)
+// Pin 12 RB5 = heater_gate     (PWM3 output)
+// Pin 13 RB4 = I2C1 SCL
+// Pin 14 RC2 = I2C1 SDA
+// Pin 15 RC1 = temp_set        (digital input)
+// Pin 16 RC0 = UART1 TX
+// Pin 17 RA2 = UART1 RX
+// Pin 18 RA1 = ICSPCLK
+// Pin 19 RA0 = ICSPDAT
+// Pin 1  VDD; Pin 20 VSS
 
-#define I2C1_SCL_TRIS   TRISCbits.TRISC2
-#define I2C1_SDA_TRIS   TRISCbits.TRISC1
-#define I2C1_SCL_ANSEL  ANSELCbits.ANSC2
-#define I2C1_SDA_ANSEL  ANSELCbits.ANSC1
+#define I2C1_SCL_TRIS   TRISBbits.TRISB4
+#define I2C1_SDA_TRIS   TRISCbits.TRISC2
+#define I2C1_SCL_ANSEL  ANSELBbits.ANSB4
+#define I2C1_SDA_ANSEL  ANSELCbits.ANSC2
 
+#define TEMP_SET_INPUT  PORTCbits.RC1
+#define TEMP_INPUT      PORTCbits.RC6
+#define HALL_SENSOR_INPUT PORTCbits.RC3
 
 void pins(void)
 {
-    // =========================
-    // GPIO direction
-    // =========================
-    TRISAbits.TRISA5 = 1;   // TEMP        = RA5, input
-    TRISAbits.TRISA4 = 1;   // temp_set    = RA4, input
+    // Start all power-control outputs in their safe OFF state.
+    LATAbits.LATA5 = 0;     // heater_coil_en
+    LATBbits.LATB5 = 0;     // heater_gate / PWM3
+    LATBbits.LATB6 = 0;     // fan_gate
 
-    TRISCbits.TRISC4 = 0;   // heater_gate = RC4, output
-    TRISCbits.TRISC5 = 1;   // current     = RC5, input
+    // GPIO directions
+    TRISAbits.TRISA5 = 0;   // heater_coil_en
+    TRISAbits.TRISA4 = 1;   // coil_temp_set (analog input)
+    TRISCbits.TRISC5 = 1;   // fan_set (analog input)
+    TRISCbits.TRISC4 = 1;   // coil_temp (analog input)
+    TRISCbits.TRISC3 = 1;   // hall_sensor
+    TRISCbits.TRISC6 = 1;   // TEMP
+    TRISCbits.TRISC7 = 1;   // unused
+    TRISBbits.TRISB6 = 0;   // fan_gate
+    TRISBbits.TRISB5 = 0;   // heater_gate / PWM3
+    I2C1_SCL_TRIS = 1;      // I2C peripheral controls the line
+    I2C1_SDA_TRIS = 1;      // I2C peripheral controls the line
+    TRISCbits.TRISC1 = 1;   // temp_set
+    TRISCbits.TRISC0 = 0;   // UART TX
+    TRISAbits.TRISA2 = 1;   // UART RX
 
-    TRISCbits.TRISC0 = 0;   // TX          = RC0, output
-    TRISAbits.TRISA2 = 1;   // RX          = RA2, input
+    // Analog inputs: RA4, RC4 and RC5.
+    ANSELAbits.ANSA4 = 1;   // coil_temp_set / AN4
+    ANSELCbits.ANSC4 = 1;   // coil_temp / ANC4
+    ANSELCbits.ANSC5 = 1;   // fan_set / ANC5
 
-    // RC3 is unconnected: drive it low as an output so it doesn't float
-    LATCbits.LATC3   = 0;
-    TRISCbits.TRISC3 = 0;
+    // All digital pins must have their analog buffers disabled.
+    ANSELAbits.ANSA5 = 0;   // heater_coil_en
+    ANSELAbits.ANSA2 = 0;   // UART RX
+    ANSELBbits.ANSB4 = 0;   // I2C SCL
+    ANSELBbits.ANSB5 = 0;   // heater PWM output
+    ANSELBbits.ANSB6 = 0;   // fan_gate
+    ANSELCbits.ANSC0 = 0;   // UART TX
+    ANSELCbits.ANSC1 = 0;   // temp_set
+    ANSELCbits.ANSC2 = 0;   // I2C SDA
+    ANSELCbits.ANSC3 = 0;   // hall_sensor
+    ANSELCbits.ANSC6 = 0;   // TEMP
+    ANSELCbits.ANSC7 = 0;   // unused
 
-
-    // =========================
-    // Analog / Digital
-    // =========================
- 
-    ANSELAbits.ANSA5 = 1;   // TEMP
-    ANSELAbits.ANSA4 = 1;   // temp_set
-    ANSELAbits.ANSA2 = 0;   // RX
-
-    ANSELCbits.ANSC5 = 1;   // current
-    ANSELCbits.ANSC4 = 0;   // heater_gate
-    ANSELCbits.ANSC3 = 0;   // unused
-    ANSELCbits.ANSC0 = 0;   // TX
-    I2C1_SCL_ANSEL   = 0;   // RC2 (SCL)
-    I2C1_SDA_ANSEL   = 0;   // RC1 (SDA)
-
-
-    // =========================
-    // Unlock PPS
-    // =========================
-
+    // PPS is configured once. PPS1WAY is enabled in configuration bits.
     PPSLOCK = 0x55;
     PPSLOCK = 0xAA;
     PPSLOCKbits.PPSLOCKED = 0;
 
+    // UART1: TX1 -> RC0, RX1 <- RA2.
+    RC0PPS = 0x05;          // TX1 output function
+    RXPPS = 0x02;           // RA2 input selection
 
-    // =========================
-    // UART1
-    // =========================
+    // Heater PWM: PWM3 -> RB5.
+    RB5PPS = 0x03;          // PWM3 output function
 
-    // TX1 -> RC0
-    RC0PPS = 0x05;
+    // I2C1: SCL -> RB4, SDA -> RC2.
+    // PPS input selection: (port index << 3) | pin index; A=0, B=1, C=2.
+    SSP1CLKPPS = 0x0C;      // RB4 -> SCL1 input
+    SSP1DATPPS = 0x12;      // RC2 -> SDA1 input
 
-    // RX1 <- RA2
-    RXPPS = 0x02;
-    
-    
-// PWM3 -> RC4 (heater_gate)
-RC4PPS = 0x03;      // PWM3
-
-    // =========================
-    // I2C1
-    // =========================
-
-    // Both pins stay inputs; the MSSP drives them open-drain as needed
-    I2C1_SCL_TRIS = 1;
-    I2C1_SDA_TRIS = 1;
-
-    // I2C inputs
-    SSP1CLKPPS = 0x12;      // RC2 -> SCL1 input
-    SSP1DATPPS = 0x11;      // RC1 -> SDA1 input
-
-    // I2C outputs (must be on the same pins as the inputs)
-    RC2PPS = 0x07;          // SCL1 -> RC2
-    RC1PPS = 0x08;          // SDA1 -> RC1
-
-    // Weak pull-ups (verify RC2I2C / RC1I2C exist on this device;
-    // otherwise use WPUC, and prefer external resistors for real I2C)
-WPUCbits.WPUC2 = 1;     // SCL (RC2)
-WPUCbits.WPUC1 = 1;     // SDA (RC1)
-    // =========================
-    // Lock PPS
-    // =========================
+    // I2C peripheral output functions must be assigned to the same pins.
+    RB4PPS = 0x07;          // SCL1 output -> RB4
+    RC2PPS = 0x08;          // SDA1 output -> RC2
 
     PPSLOCK = 0x55;
     PPSLOCK = 0xAA;
