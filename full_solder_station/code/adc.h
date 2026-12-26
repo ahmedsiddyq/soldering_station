@@ -13,7 +13,8 @@
 #define ADC_CH_FAN_SET         21u  // RC5 = ANC5
 
 #define temp       ADC_Read(ADC_CH_TEMP)
-#define CURRENT    ADC_Read(ADC_CH_FAN_SET)
+#define fan_set    ADC_Read(ADC_CH_FAN_SET)
+#define coil_temp  ADC_Read(ADC_CH_COIL_TEMP)
 #define set_temp   (((ADC_Read(ADC_CH_TEMP_SET) * 35U) / 45U) + 200U)
 
 void ADC_Init(void);
