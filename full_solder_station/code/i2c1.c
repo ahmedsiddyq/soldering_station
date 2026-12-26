@@ -1,66 +1,116 @@
- #include "i2c1.h"
+#include "i2c1.h"
 
-// Pin direction and PPS routing are configured in pins() in pin_deffiine.h:
-// SCL1 -> RB4, SDA1 -> RC2 on the PIC16F15243-I/SS.
+// PIC16F15243 MSSP1 completion flag is PIR1.SSP1IF.
+// Every MSSP operation is bounded so a disconnected/stuck bus cannot
+// lock the whole station in an infinite wait.
+#define I2C1_TIMEOUT_LOOPS 20000u
 
-
-static void I2C1_WaitIdle(void)
+static bool I2C1_WaitIdle(void)
 {
-    // Bus is busy while any of the auto-clearing sequence bits are set,
-    // or while the module is actively shifting a byte out (R_nW=1
-    // during master transmit).
-    while ((SSP1CON2 & 0x1Fu) || SSP1STATbits.R_nW) {
-        ;
+    uint16_t timeout = I2C1_TIMEOUT_LOOPS;
+
+    while ((((SSP1CON2 & 0x1Fu) != 0u) || SSP1STATbits.R_nW) &&
+           (timeout != 0u))
+    {
+        timeout--;
     }
+
+    return (((SSP1CON2 & 0x1Fu) == 0u) && !SSP1STATbits.R_nW);
 }
 
-static void I2C1_Start(void)
+static bool I2C1_WaitComplete(void)
 {
-    I2C1_WaitIdle();
-    SSP1CON2bits.SEN = 1;   // generate Start condition (self-clears)
-    while (SSP1CON2bits.SEN) { ; }
+    uint16_t timeout = I2C1_TIMEOUT_LOOPS;
+
+    while (!PIR1bits.SSP1IF && (timeout != 0u))
+        timeout--;
+
+    if (!PIR1bits.SSP1IF)
+        return false;
+
+    PIR1bits.SSP1IF = 0u;
+    return true;
 }
 
-static void I2C1_Stop(void)
+static bool I2C1_Start(void)
 {
-    I2C1_WaitIdle();
-    SSP1CON2bits.PEN = 1;   // generate Stop condition (self-clears)
-    while (SSP1CON2bits.PEN) { ; }
+    if (!I2C1_WaitIdle())
+        return false;
+
+    PIR1bits.SSP1IF = 0u;
+    SSP1CON2bits.SEN = 1u;
+
+    if (!I2C1_WaitComplete())
+        return false;
+
+    return !SSP1CON2bits.SEN;
 }
 
-// Send one byte, return true if the slave ACKed it.
-static bool I2C1_PutByte(uint8_t b)
+static bool I2C1_Stop(void)
 {
-    I2C1_WaitIdle();
-    SSP1BUF = b;
-    I2C1_WaitIdle();                 // wait for the 9 clocks (8 data + ACK) to finish
-    return (SSP1CON2bits.ACKSTAT == 0);  // ACKSTAT: 0 = ACK, 1 = NACK
+    if (!I2C1_WaitIdle())
+        return false;
+
+    PIR1bits.SSP1IF = 0u;
+    SSP1CON2bits.PEN = 1u;
+
+    if (!I2C1_WaitComplete())
+        return false;
+
+    return !SSP1CON2bits.PEN;
+}
+
+static bool I2C1_PutByte(uint8_t data)
+{
+    if (!I2C1_WaitIdle())
+        return false;
+
+    PIR1bits.SSP1IF = 0u;
+    SSP1BUF = data;
+
+    // SSP1IF is set by hardware after all eight data bits and the ACK/NACK
+    // clock have completed. ACKSTAT is only valid after this event.
+    if (!I2C1_WaitComplete())
+        return false;
+
+    return (SSP1CON2bits.ACKSTAT == 0u);
 }
 
 void I2C1_Init(void)
 {
-    // Pin setup and PPS routing are handled in pins(): SCL1 -> RB4,
-    // SDA1 -> RC2. Fit external pull-ups (typically 2.2k-4.7k to VDD)
-    // on both I2C lines.
+    // SCL1 -> RB4, SDA1 -> RC2; PPS is configured in pins().
+    // External pull-ups (typically 2.2k-4.7k to VDD) are required.
+    SSP1CON1 = 0u;
+    SSP1CON2 = 0u;
+    SSP1CON3 = 0u;
 
-    // --- MSSP1 module: I2C Master mode ---
-    SSP1CON1 = 0x00;
-    SSP1CON1bits.SSPM  = 0b1000;   // I2C Master mode, clock = Fosc/(4*(SSP1ADD+1))
-    SSP1STATbits.SMP   = 1;        // slew rate control disabled (100 kHz Standard mode)
-    SSP1STATbits.CKE   = 0;        // standard I2C input levels (not SMBus)
+    SSP1STATbits.SMP = 1u;       // Standard-mode 100 kHz slew-rate setting
+    SSP1STATbits.CKE = 0u;       // I2C levels, not SMBus
 
-    // Baud rate generator: SSP1ADD = (Fosc / (4 * I2C1_CLOCK_HZ)) - 1
     SSP1ADD = (uint8_t)(((_XTAL_FREQ / 4UL) / I2C1_CLOCK_HZ) - 1UL);
 
-    SSP1CON1bits.SSPEN = 1;        // enable MSSP1, pins now under module control
+    PIR1bits.SSP1IF = 0u;
+    PIR1bits.BCL1IF = 0u;
+
+    SSP1CON1bits.SSPM = 0b1000;  // I2C Master mode, clock = Fosc/(4*(ADD+1))
+    SSP1CON1bits.SSPEN = 1u;
 }
 
 bool I2C1_WriteByte(uint8_t addr7, uint8_t data)
 {
-    I2C1_Start();
-    bool ok = I2C1_PutByte((uint8_t)((addr7 << 1) | 0u));
+    bool ok;
+    bool stop_ok;
+
+    if (!I2C1_Start())
+        return false;
+
+    ok = I2C1_PutByte((uint8_t)((addr7 << 1) | 0u));
+
     if (ok)
         ok = I2C1_PutByte(data);
-    I2C1_Stop();
-    return ok;
+
+    // Always attempt STOP after a successful START, including NACK cases.
+    stop_ok = I2C1_Stop();
+
+    return (ok && stop_ok);
 }
