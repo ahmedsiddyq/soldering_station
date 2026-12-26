@@ -221,6 +221,24 @@ bool display_write_number(uint16_t value)
 // Soldering station display
 // --------------------------------------------------
 
+bool display_iron_temp(uint16_t iron_temp, bool show_setpoint)
+{
+    bool ok = true;
+
+    if (iron_temp > 999u)
+        iron_temp = 999u;
+
+    ok = display_set_cursor(5, 0) && ok;
+    ok = display_write_number3(iron_temp) && ok;
+
+    // Column 8 separates IRON from AIR; mark setpoint display there.
+    ok = display_set_cursor(8, 0) && ok;
+    ok = display_write_char(show_setpoint ? '*' : ' ') && ok;
+
+    return ok;
+}
+
+
 bool display_update(uint16_t iron_temp,
                     uint16_t air_temp,
                     uint8_t fan_speed)
@@ -245,8 +263,8 @@ bool display_update(uint16_t iron_temp,
     ok = display_write_string("AIR:") && ok;
     ok = display_write_number3(air_temp) && ok;
 
-    // Row 1: FAN:075%
-    ok = display_set_cursor(0, 1) && ok;
+    // Row 1: FAN:075% aligned under AIR on the right
+    ok = display_set_cursor(9, 1) && ok;
     ok = display_write_string("FAN:") && ok;
     ok = display_write_number3(fan_speed) && ok;
     ok = display_write_char('%') && ok;
