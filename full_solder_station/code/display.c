@@ -218,10 +218,11 @@ bool display_update(uint16_t iron_temp,
     ok = display_write_string("AIR:") && ok;
     ok = display_write_number3(air_temp) && ok;
 
-    // Row 1: FAN:075% aligned under AIR on the right
-    ok = display_set_cursor(9, 1) && ok;
+    // Row 1: FAN:075% (eight characters, columns 8..15)
+    ok = display_set_cursor(8, 1) && ok;
     ok = display_write_string("FAN:") && ok;
     ok = display_write_number3(fan_speed) && ok;
+    ok = display_write_char('%') && ok;
 
     return ok;
 }
