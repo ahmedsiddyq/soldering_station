@@ -1,5 +1,5 @@
 
-// PIC16F15225 Configuration Bit Settings
+// PIC16F15243 Configuration Bit Settings
 
 // 'C' source line config statements
 
