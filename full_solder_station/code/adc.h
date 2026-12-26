@@ -6,6 +6,7 @@
 #include <stdint.h>
 
 // PIC16F15243 ADC channel selection values (ADCON0.CHS).
+#define ADC_CH_IRON_TEMP       15u  // RB7 = AN15
 #define ADC_CH_COIL_TEMP       20u  // RC4 = ANC4
 #define ADC_CH_TEMP            ADC_CH_COIL_TEMP
 #define ADC_CH_COIL_TEMP_SET    4u  // RA4 = ANA4
