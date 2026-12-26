@@ -6,9 +6,6 @@
 #define TMR0_RELOAD_H 0xFC
 #define TMR0_RELOAD_L 0x18
 
-volatile uint8_t tick_1ms = 0;
-
-
 void Timer0_1ms_Init(void)
 {
     T0CON1 = 0x43;          // T0CS=Fosc/4, synchronized, prescale 1:8
