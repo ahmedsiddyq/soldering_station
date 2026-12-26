@@ -15,7 +15,7 @@
 #define temp       ADC_Read(ADC_CH_TEMP)
 #define fan_set    ADC_Read(ADC_CH_FAN_SET)
 #define coil_temp  ADC_Read(ADC_CH_COIL_TEMP)
-#define set_temp   (((ADC_Read(ADC_CH_TEMP_SET) * 35U) / 45U) + 200U)
+#define set_temp   (((ADC_Read(ADC_CH_TEMP_SET) * 7u) / 9u) + 200u)
 
 void ADC_Init(void);
 uint16_t ADC_Read(uint8_t channel);
