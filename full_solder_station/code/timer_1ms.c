@@ -1,6 +1,9 @@
 // timer_1ms.c
 #include "timer_1ms.h"
 
+// Shared 1 ms scheduler flag: written by the ISR, cleared by main.
+volatile uint8_t tick_1ms = 0u;
+
 // Fosc/4 = 8MHz, /8 prescale = 1MHz (1us) tick. Need 1000 ticks for 1ms.
 // Reload = 65536 - 1000 = 64536 = 0xFC18
 #define TMR0_RELOAD_H 0xFC

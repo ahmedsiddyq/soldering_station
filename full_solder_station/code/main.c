@@ -122,7 +122,6 @@ void main(void)
     uint16_t iron_setpoint;
     uint16_t srt_temp;
     uint16_t oldsrt_temp;
-    int16_t dtt = 0;
     uint8_t setpoint_timer_ms = 0u;
 
     pins();
@@ -172,7 +171,6 @@ void main(void)
                 display_update(iron_display_temp,
                                air_display_temp,
                                fan_percent);
-                display_iron_temp(iron_display_temp, (SW_Dp != 0u));
             }
         }
 
@@ -230,11 +228,8 @@ void main(void)
                 }
             }
 
-            dtt = (int16_t)srt_temp - (int16_t)oldsrt_temp;
-            if (dtt < 0)
-                dtt = (int16_t)-dtt;
-
-            if (dtt > 10)
+            if ((srt_temp > (uint16_t)(oldsrt_temp + 10u)) ||
+                (oldsrt_temp > (uint16_t)(srt_temp + 10u)))
             {
                 oldsrt_temp = srt_temp;
                 SW_Dp = 1u;

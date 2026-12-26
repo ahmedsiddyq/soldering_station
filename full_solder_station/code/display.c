@@ -51,7 +51,7 @@ static bool lcd_send(uint8_t data, bool is_data)
     uint8_t mode = is_data ? LCD_RS : 0u;
 
     uint8_t high = (data & 0xF0u) | mode;
-    uint8_t low  = ((data << 4) & 0xF0u) | mode;
+    uint8_t low  = (uint8_t)((uint8_t)(data << 4) | mode);
 
     if (!lcd_write_nibble(high))
         return false;
@@ -117,11 +117,6 @@ void display_init(void)
 // Basic functions
 // --------------------------------------------------
 
-bool display_clear(void)
-{
-    return lcd_command(LCD_CMD_CLEAR);
-}
-
 bool display_set_cursor(uint8_t col, uint8_t row)
 {
     if (col >= LCD_COLS || row >= LCD_ROWS)
@@ -151,18 +146,6 @@ bool display_write_string(const char *str)
     }
 
     return true;
-}
-
-bool display_display_on(bool on)
-{
-    if (on)
-        s_display_ctrl |= LCD_DISPLAY_ON;
-    else
-        s_display_ctrl &= (uint8_t)~LCD_DISPLAY_ON;
-
-    return lcd_command(
-        LCD_CMD_DISPLAY | s_display_ctrl
-    );
 }
 
 bool display_backlight(bool on)
@@ -207,49 +190,9 @@ bool display_write_number3(uint16_t value)
     return display_write_char(u);
 }
 
-// Variable-length number, without leading zeros
-bool display_write_number(uint16_t value)
-{
-    char buf[5];
-    uint8_t i = sizeof(buf);
-
-    do
-    {
-        buf[--i] = '0' + (value % 10u);
-        value /= 10u;
-
-    } while (value && i);
-
-    while (i < sizeof(buf))
-    {
-        if (!display_write_char(buf[i++]))
-            return false;
-    }
-
-    return true;
-}
-
 // --------------------------------------------------
 // Soldering station display
 // --------------------------------------------------
-
-bool display_iron_temp(uint16_t iron_temp, bool show_setpoint)
-{
-    bool ok = true;
-
-    if (iron_temp > 999u)
-        iron_temp = 999u;
-
-    ok = display_set_cursor(5, 0) && ok;
-    ok = display_write_number3(iron_temp) && ok;
-
-    // Column 8 separates IRON from AIR; mark setpoint display there.
-    ok = display_set_cursor(8, 0) && ok;
-    ok = display_write_char(show_setpoint ? '*' : ' ') && ok;
-
-    return ok;
-}
-
 
 bool display_update(uint16_t iron_temp,
                     uint16_t air_temp,
