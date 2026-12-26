@@ -63,15 +63,9 @@ static uint8_t I2C1_GetByte(bool ackIt)
 
 void I2C1_Init(void)
 {
-     // --- Digital I/O + PPS routing ---
-
-     // Pin setup is handled in pins(): SCL1 is routed to RB4 and SDA1 to RC2.
-    // Use external pull-up resistors on both I2C lines.
-
-    // NOTE: internal pull-ups are weak (~ tens of kOhm) and mainly a
-    // fallback. The FD650B needs proper external pull-ups (2.2k-4.7k
-    // to VDD on both SDA and SCL) per standard I2C practice -- add
-    // them on the board even with RxyI2C.PU enabled.
+    // Pin setup and PPS routing are handled in pins(): SCL1 -> RB4,
+    // SDA1 -> RC2. Fit external pull-ups (typically 2.2k-4.7k to VDD)
+    // on both I2C lines.
 
     // --- MSSP1 module: I2C Master mode ---
     SSP1CON1 = 0x00;
