@@ -21,7 +21,7 @@ bool display_backlight(bool on);
 bool display_write_number(uint16_t value);
 bool display_write_number3(uint16_t value);
 
-bool display_update(uint16_t iron_temp,
+bool display_iron_temp(uint16_t iron_temp, bool show_setpoint);\n\nbool display_update(uint16_t iron_temp,
                     uint16_t air_temp,
                     uint8_t fan_speed);
 
