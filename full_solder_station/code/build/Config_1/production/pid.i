@@ -6033,12 +6033,6 @@ extern __bank0 __bit __timeout;
 # 4 "./pid.h" 2
 
 
-# 1 "./adc.h" 1
-# 23 "./adc.h"
-void ADC_Init(void);
-uint16_t ADC_Read(uint8_t channel);
-# 6 "./pid.h" 2
-
 # 1 "./pwm.h" 1
 
 
@@ -6048,25 +6042,28 @@ uint16_t ADC_Read(uint8_t channel);
 
 void PWM_Init(void);
 void PWM_SetDuty(uint16_t permille);
-# 7 "./pid.h" 2
+# 6 "./pid.h" 2
+
 
 extern int16_t i_PID;
 
 
 
 
-void tempSit(uint16_t tempNa);
+
+void tempSit(uint16_t tempNa, uint16_t setpoint);
 # 1 "pid.c" 2
 
 
 int16_t i_PID = 0;
 
-void tempSit(uint16_t tempNa)
+void tempSit(uint16_t tempNa, uint16_t setpoint)
 {
-    int16_t err = (int16_t)(((ADC_Read(1u) * 7u) / 9u) + 200u) - (int16_t)tempNa;
+    int16_t err = (int16_t)setpoint - (int16_t)tempNa;
     int16_t p = (int16_t)(err * 5);
     int16_t iterm_now = (int16_t)((i_PID * 1) / 20);
     int16_t duty_check = (int16_t)(iterm_now + p);
+
 
     if (!((duty_check >= 1000 && err > 0) ||
           (duty_check <= 0 && err < 0)))
@@ -6075,7 +6072,6 @@ void tempSit(uint16_t tempNa)
 
         if (i_PID > (1000 * 20 / 1))
             i_PID = (1000 * 20 / 1);
-
         if (i_PID < 0)
             i_PID = 0;
     }
@@ -6086,7 +6082,6 @@ void tempSit(uint16_t tempNa)
 
         if (duty > 1000)
             duty = 1000;
-
         if (duty < 0)
             duty = 0;
 

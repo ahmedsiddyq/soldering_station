@@ -1,7 +1,4 @@
 Version 4.0 HI-TECH Software Intermediate Code
-"24 ./adc.h
-[; ;./adc.h: 24: uint16_t ADC_Read(uint8_t channel);
-[v _ADC_Read `(us ~T0 @X0 0 ef1`uc ]
 "8 ./pwm.h
 [; ;./pwm.h: 8: void PWM_SetDuty(uint16_t permille);
 [v _PWM_SetDuty `(v ~T0 @X0 0 ef1`us ]
@@ -558,22 +555,23 @@ Version 4.0 HI-TECH Software Intermediate Code
 -> -> 0 `i `s
 ]
 "5
-[; ;pid.c: 5: void tempSit(uint16_t tempNa)
-[v _tempSit `(v ~T0 @X0 1 ef1`us ]
+[; ;pid.c: 5: void tempSit(uint16_t tempNa, uint16_t setpoint)
+[v _tempSit `(v ~T0 @X0 1 ef2`us`us ]
 "6
 [; ;pid.c: 6: {
 {
 [e :U _tempSit ]
 "5
-[; ;pid.c: 5: void tempSit(uint16_t tempNa)
+[; ;pid.c: 5: void tempSit(uint16_t tempNa, uint16_t setpoint)
 [v _tempNa `us ~T0 @X0 1 r1 ]
+[v _setpoint `us ~T0 @X0 1 r2 ]
 "6
 [; ;pid.c: 6: {
 [f ]
 "7
-[; ;pid.c: 7:     int16_t err = (int16_t)(((ADC_Read(1u) * 7u) / 9u) + 200u) - (int16_t)tempNa;
+[; ;pid.c: 7:     int16_t err = (int16_t)setpoint - (int16_t)tempNa;
 [v _err `s ~T0 @X0 1 a ]
-[e = _err -> - -> -> + / * -> ( _ADC_Read (1 -> -> 1 `ui `uc `ui -> 7 `ui -> 9 `ui -> 200 `ui `s `i -> -> _tempNa `s `i `s ]
+[e = _err -> - -> -> _setpoint `s `i -> -> _tempNa `s `i `s ]
 "8
 [; ;pid.c: 8:     int16_t p = (int16_t)(err * 5);
 [v _p `s ~T0 @X0 1 a ]
@@ -586,20 +584,20 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;pid.c: 10:     int16_t duty_check = (int16_t)(iterm_now + p);
 [v _duty_check `s ~T0 @X0 1 a ]
 [e = _duty_check -> + -> _iterm_now `i -> _p `i `s ]
-"12
-[; ;pid.c: 12:     if (!((duty_check >= 1000 && err > 0) ||
+"13
+[; ;pid.c: 13:     if (!((duty_check >= 1000 && err > 0) ||
 [e $ ! ! || && >= -> _duty_check `i -> 1000 `i > -> _err `i -> 0 `i && <= -> _duty_check `i -> 0 `i < -> _err `i -> 0 `i 508  ]
-"14
-[; ;pid.c: 14:     {
-{
 "15
-[; ;pid.c: 15:         i_PID = (int16_t)(i_PID + err);
+[; ;pid.c: 15:     {
+{
+"16
+[; ;pid.c: 16:         i_PID = (int16_t)(i_PID + err);
 [e = _i_PID -> + -> _i_PID `i -> _err `i `s ]
-"17
-[; ;pid.c: 17:         if (i_PID > (1000 * 20 / 1))
-[e $ ! > -> _i_PID `i / * -> 1000 `i -> 20 `i -> 1 `i 509  ]
 "18
-[; ;pid.c: 18:             i_PID = (1000 * 20 / 1);
+[; ;pid.c: 18:         if (i_PID > (1000 * 20 / 1))
+[e $ ! > -> _i_PID `i / * -> 1000 `i -> 20 `i -> 1 `i 509  ]
+"19
+[; ;pid.c: 19:             i_PID = (1000 * 20 / 1);
 [e = _i_PID -> / * -> 1000 `i -> 20 `i -> 1 `i `s ]
 [e :U 509 ]
 "20
@@ -631,20 +629,20 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;pid.c: 29:             duty = 1000;
 [e = _duty -> -> 1000 `i `s ]
 [e :U 511 ]
-"31
-[; ;pid.c: 31:         if (duty < 0)
+"30
+[; ;pid.c: 30:         if (duty < 0)
 [e $ ! < -> _duty `i -> 0 `i 512  ]
-"32
-[; ;pid.c: 32:             duty = 0;
+"31
+[; ;pid.c: 31:             duty = 0;
 [e = _duty -> -> 0 `i `s ]
 [e :U 512 ]
-"34
-[; ;pid.c: 34:         PWM_SetDuty((uint16_t)duty);
+"33
+[; ;pid.c: 33:         PWM_SetDuty((uint16_t)duty);
 [e ( _PWM_SetDuty (1 -> _duty `us ]
-"35
-[; ;pid.c: 35:     }
+"34
+[; ;pid.c: 34:     }
 }
-"36
-[; ;pid.c: 36: }
+"35
+[; ;pid.c: 35: }
 [e :UE 507 ]
 }
