@@ -114,7 +114,7 @@ void main(void)
 
             uint16_t fan_adc = ADC_Read(ADC_CH_FAN_SET);
             uint8_t fan_percent =
-                (uint8_t)((fan_adc * 25u) / 256u);
+                (uint8_t)((fan_adc * 25u + 128u) / 256u);
 
             /* ---------- Display ---------- */
 
