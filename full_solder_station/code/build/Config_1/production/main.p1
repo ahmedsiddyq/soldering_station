@@ -65,17 +65,6 @@ Version 4.0 HI-TECH Software Intermediate Code
 "8109
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8109: extern volatile ANSELAbits_t ANSELAbits __attribute__((address(0x1F38)));
 [v _ANSELAbits `VS435 ~T0 @X0 0 e@7992 ]
-"8797
-[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8797:     struct {
-[s S468 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S468 . ANSC0 ANSC1 ANSC2 ANSC3 ANSC4 ANSC5 ANSC6 ANSC7 ]
-"8796
-[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8796: typedef union {
-[u S467 `S468 1 ]
-[n S467 . . ]
-"8808
-[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8808: extern volatile ANSELCbits_t ANSELCbits __attribute__((address(0x1F4E)));
-[v _ANSELCbits `VS467 ~T0 @X0 0 e@8014 ]
 "8485
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8485:     struct {
 [s S452 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
@@ -87,6 +76,17 @@ Version 4.0 HI-TECH Software Intermediate Code
 "8493
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8493: extern volatile ANSELBbits_t ANSELBbits __attribute__((address(0x1F43)));
 [v _ANSELBbits `VS451 ~T0 @X0 0 e@8003 ]
+"8797
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8797:     struct {
+[s S468 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S468 . ANSC0 ANSC1 ANSC2 ANSC3 ANSC4 ANSC5 ANSC6 ANSC7 ]
+"8796
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8796: typedef union {
+[u S467 `S468 1 ]
+[n S467 . . ]
+"8808
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8808: extern volatile ANSELCbits_t ANSELCbits __attribute__((address(0x1F4E)));
+[v _ANSELCbits `VS467 ~T0 @X0 0 e@8014 ]
 "5990
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 5990: extern volatile unsigned char PPSLOCK __attribute__((address(0x1E8F)));
 [v _PPSLOCK `Vuc ~T0 @X0 0 e@7823 ]
@@ -126,8 +126,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 "6 ./uart.h
 [; ;./uart.h: 6: void UART_Init(void);
 [v _UART_Init `(v ~T0 @X0 0 ef ]
-"20 ./adc.h
-[; ;./adc.h: 20: void ADC_Init(void);
+"21 ./adc.h
+[; ;./adc.h: 21: void ADC_Init(void);
 [v _ADC_Init `(v ~T0 @X0 0 ef ]
 "9 ./timer_1ms.h
 [; ;./timer_1ms.h: 9: void Timer0_1ms_Init(void);
@@ -147,8 +147,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 "26
 [; ;./display.h: 26: _Bool display_update(uint16_t iron_temp,
 [v _display_update `(a ~T0 @X0 0 ef3`us`us`uc ]
-"21 ./adc.h
-[; ;./adc.h: 21: uint16_t ADC_Read(uint8_t channel);
+"22 ./adc.h
+[; ;./adc.h: 22: uint16_t ADC_Read(uint8_t channel);
 [v _ADC_Read `(us ~T0 @X0 0 ef1`uc ]
 "13 ./pid.h
 [; ;./pid.h: 13: void tempSit(uint16_t tempNa);
@@ -781,109 +781,115 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;./pin_deffiine.h: 46:     TRISCbits.TRISC7 = 1;
 [e = . . _TRISCbits 0 7 -> -> 1 `i `uc ]
 "47
-[; ;./pin_deffiine.h: 47:     TRISBbits.TRISB6 = 0;
-[e = . . _TRISBbits 0 3 -> -> 0 `i `uc ]
+[; ;./pin_deffiine.h: 47:     TRISBbits.TRISB7 = 1;
+[e = . . _TRISBbits 0 4 -> -> 1 `i `uc ]
 "48
-[; ;./pin_deffiine.h: 48:     TRISBbits.TRISB5 = 0;
-[e = . . _TRISBbits 0 2 -> -> 0 `i `uc ]
+[; ;./pin_deffiine.h: 48:     TRISBbits.TRISB6 = 0;
+[e = . . _TRISBbits 0 3 -> -> 0 `i `uc ]
 "49
-[; ;./pin_deffiine.h: 49:     TRISBbits.TRISB4 = 1;
-[e = . . _TRISBbits 0 1 -> -> 1 `i `uc ]
+[; ;./pin_deffiine.h: 49:     TRISBbits.TRISB5 = 0;
+[e = . . _TRISBbits 0 2 -> -> 0 `i `uc ]
 "50
-[; ;./pin_deffiine.h: 50:     TRISCbits.TRISC2 = 1;
-[e = . . _TRISCbits 0 2 -> -> 1 `i `uc ]
+[; ;./pin_deffiine.h: 50:     TRISBbits.TRISB4 = 1;
+[e = . . _TRISBbits 0 1 -> -> 1 `i `uc ]
 "51
-[; ;./pin_deffiine.h: 51:     TRISCbits.TRISC1 = 1;
-[e = . . _TRISCbits 0 1 -> -> 1 `i `uc ]
+[; ;./pin_deffiine.h: 51:     TRISCbits.TRISC2 = 1;
+[e = . . _TRISCbits 0 2 -> -> 1 `i `uc ]
 "52
-[; ;./pin_deffiine.h: 52:     TRISCbits.TRISC0 = 0;
-[e = . . _TRISCbits 0 0 -> -> 0 `i `uc ]
+[; ;./pin_deffiine.h: 52:     TRISCbits.TRISC1 = 1;
+[e = . . _TRISCbits 0 1 -> -> 1 `i `uc ]
 "53
-[; ;./pin_deffiine.h: 53:     TRISAbits.TRISA2 = 1;
+[; ;./pin_deffiine.h: 53:     TRISCbits.TRISC0 = 0;
+[e = . . _TRISCbits 0 0 -> -> 0 `i `uc ]
+"54
+[; ;./pin_deffiine.h: 54:     TRISAbits.TRISA2 = 1;
 [e = . . _TRISAbits 0 2 -> -> 1 `i `uc ]
-"56
-[; ;./pin_deffiine.h: 56:     ANSELAbits.ANSA4 = 1;
-[e = . . _ANSELAbits 0 4 -> -> 1 `i `uc ]
 "57
-[; ;./pin_deffiine.h: 57:     ANSELCbits.ANSC4 = 1;
-[e = . . _ANSELCbits 0 4 -> -> 1 `i `uc ]
+[; ;./pin_deffiine.h: 57:     ANSELAbits.ANSA4 = 1;
+[e = . . _ANSELAbits 0 4 -> -> 1 `i `uc ]
 "58
-[; ;./pin_deffiine.h: 58:     ANSELCbits.ANSC5 = 1;
+[; ;./pin_deffiine.h: 58:     ANSELBbits.ANSB7 = 1;
+[e = . . _ANSELBbits 0 4 -> -> 1 `i `uc ]
+"59
+[; ;./pin_deffiine.h: 59:     ANSELCbits.ANSC4 = 1;
+[e = . . _ANSELCbits 0 4 -> -> 1 `i `uc ]
+"60
+[; ;./pin_deffiine.h: 60:     ANSELCbits.ANSC5 = 1;
 [e = . . _ANSELCbits 0 5 -> -> 1 `i `uc ]
-"61
-[; ;./pin_deffiine.h: 61:     ANSELAbits.ANSA5 = 0;
-[e = . . _ANSELAbits 0 5 -> -> 0 `i `uc ]
-"62
-[; ;./pin_deffiine.h: 62:     ANSELAbits.ANSA2 = 0;
-[e = . . _ANSELAbits 0 2 -> -> 0 `i `uc ]
 "63
-[; ;./pin_deffiine.h: 63:     ANSELBbits.ANSB4 = 0;
-[e = . . _ANSELBbits 0 1 -> -> 0 `i `uc ]
+[; ;./pin_deffiine.h: 63:     ANSELAbits.ANSA5 = 0;
+[e = . . _ANSELAbits 0 5 -> -> 0 `i `uc ]
 "64
-[; ;./pin_deffiine.h: 64:     ANSELBbits.ANSB5 = 0;
-[e = . . _ANSELBbits 0 2 -> -> 0 `i `uc ]
+[; ;./pin_deffiine.h: 64:     ANSELAbits.ANSA2 = 0;
+[e = . . _ANSELAbits 0 2 -> -> 0 `i `uc ]
 "65
-[; ;./pin_deffiine.h: 65:     ANSELBbits.ANSB6 = 0;
-[e = . . _ANSELBbits 0 3 -> -> 0 `i `uc ]
+[; ;./pin_deffiine.h: 65:     ANSELBbits.ANSB4 = 0;
+[e = . . _ANSELBbits 0 1 -> -> 0 `i `uc ]
 "66
-[; ;./pin_deffiine.h: 66:     ANSELCbits.ANSC0 = 0;
-[e = . . _ANSELCbits 0 0 -> -> 0 `i `uc ]
+[; ;./pin_deffiine.h: 66:     ANSELBbits.ANSB5 = 0;
+[e = . . _ANSELBbits 0 2 -> -> 0 `i `uc ]
 "67
-[; ;./pin_deffiine.h: 67:     ANSELCbits.ANSC1 = 0;
-[e = . . _ANSELCbits 0 1 -> -> 0 `i `uc ]
+[; ;./pin_deffiine.h: 67:     ANSELBbits.ANSB6 = 0;
+[e = . . _ANSELBbits 0 3 -> -> 0 `i `uc ]
 "68
-[; ;./pin_deffiine.h: 68:     ANSELCbits.ANSC2 = 0;
-[e = . . _ANSELCbits 0 2 -> -> 0 `i `uc ]
+[; ;./pin_deffiine.h: 68:     ANSELCbits.ANSC0 = 0;
+[e = . . _ANSELCbits 0 0 -> -> 0 `i `uc ]
 "69
-[; ;./pin_deffiine.h: 69:     ANSELCbits.ANSC3 = 0;
-[e = . . _ANSELCbits 0 3 -> -> 0 `i `uc ]
+[; ;./pin_deffiine.h: 69:     ANSELCbits.ANSC1 = 0;
+[e = . . _ANSELCbits 0 1 -> -> 0 `i `uc ]
 "70
-[; ;./pin_deffiine.h: 70:     ANSELCbits.ANSC6 = 0;
-[e = . . _ANSELCbits 0 6 -> -> 0 `i `uc ]
+[; ;./pin_deffiine.h: 70:     ANSELCbits.ANSC2 = 0;
+[e = . . _ANSELCbits 0 2 -> -> 0 `i `uc ]
 "71
-[; ;./pin_deffiine.h: 71:     ANSELCbits.ANSC7 = 0;
+[; ;./pin_deffiine.h: 71:     ANSELCbits.ANSC3 = 0;
+[e = . . _ANSELCbits 0 3 -> -> 0 `i `uc ]
+"72
+[; ;./pin_deffiine.h: 72:     ANSELCbits.ANSC6 = 0;
+[e = . . _ANSELCbits 0 6 -> -> 0 `i `uc ]
+"73
+[; ;./pin_deffiine.h: 73:     ANSELCbits.ANSC7 = 0;
 [e = . . _ANSELCbits 0 7 -> -> 0 `i `uc ]
-"74
-[; ;./pin_deffiine.h: 74:     PPSLOCK = 0x55;
-[e = _PPSLOCK -> -> 85 `i `uc ]
-"75
-[; ;./pin_deffiine.h: 75:     PPSLOCK = 0xAA;
-[e = _PPSLOCK -> -> 170 `i `uc ]
 "76
-[; ;./pin_deffiine.h: 76:     PPSLOCKbits.PPSLOCKED = 0;
-[e = . . _PPSLOCKbits 0 0 -> -> 0 `i `uc ]
-"79
-[; ;./pin_deffiine.h: 79:     RC0PPS = 0x05;
-[e = _RC0PPS -> -> 5 `i `uc ]
-"80
-[; ;./pin_deffiine.h: 80:     RXPPS = 0x02;
-[e = _RXPPS -> -> 2 `i `uc ]
-"83
-[; ;./pin_deffiine.h: 83:     RB5PPS = 0x03;
-[e = _RB5PPS -> -> 3 `i `uc ]
-"87
-[; ;./pin_deffiine.h: 87:     SSP1CLKPPS = 0x0C;
-[e = _SSP1CLKPPS -> -> 12 `i `uc ]
-"88
-[; ;./pin_deffiine.h: 88:     SSP1DATPPS = 0x12;
-[e = _SSP1DATPPS -> -> 18 `i `uc ]
-"91
-[; ;./pin_deffiine.h: 91:     RB4PPS = 0x07;
-[e = _RB4PPS -> -> 7 `i `uc ]
-"92
-[; ;./pin_deffiine.h: 92:     RC2PPS = 0x08;
-[e = _RC2PPS -> -> 8 `i `uc ]
-"94
-[; ;./pin_deffiine.h: 94:     PPSLOCK = 0x55;
+[; ;./pin_deffiine.h: 76:     PPSLOCK = 0x55;
 [e = _PPSLOCK -> -> 85 `i `uc ]
-"95
-[; ;./pin_deffiine.h: 95:     PPSLOCK = 0xAA;
+"77
+[; ;./pin_deffiine.h: 77:     PPSLOCK = 0xAA;
 [e = _PPSLOCK -> -> 170 `i `uc ]
+"78
+[; ;./pin_deffiine.h: 78:     PPSLOCKbits.PPSLOCKED = 0;
+[e = . . _PPSLOCKbits 0 0 -> -> 0 `i `uc ]
+"81
+[; ;./pin_deffiine.h: 81:     RC0PPS = 0x05;
+[e = _RC0PPS -> -> 5 `i `uc ]
+"82
+[; ;./pin_deffiine.h: 82:     RXPPS = 0x02;
+[e = _RXPPS -> -> 2 `i `uc ]
+"85
+[; ;./pin_deffiine.h: 85:     RB5PPS = 0x03;
+[e = _RB5PPS -> -> 3 `i `uc ]
+"89
+[; ;./pin_deffiine.h: 89:     SSP1CLKPPS = 0x0C;
+[e = _SSP1CLKPPS -> -> 12 `i `uc ]
+"90
+[; ;./pin_deffiine.h: 90:     SSP1DATPPS = 0x12;
+[e = _SSP1DATPPS -> -> 18 `i `uc ]
+"93
+[; ;./pin_deffiine.h: 93:     RB4PPS = 0x07;
+[e = _RB4PPS -> -> 7 `i `uc ]
+"94
+[; ;./pin_deffiine.h: 94:     RC2PPS = 0x08;
+[e = _RC2PPS -> -> 8 `i `uc ]
 "96
-[; ;./pin_deffiine.h: 96:     PPSLOCKbits.PPSLOCKED = 1;
-[e = . . _PPSLOCKbits 0 0 -> -> 1 `i `uc ]
+[; ;./pin_deffiine.h: 96:     PPSLOCK = 0x55;
+[e = _PPSLOCK -> -> 85 `i `uc ]
 "97
-[; ;./pin_deffiine.h: 97: }
+[; ;./pin_deffiine.h: 97:     PPSLOCK = 0xAA;
+[e = _PPSLOCK -> -> 170 `i `uc ]
+"98
+[; ;./pin_deffiine.h: 98:     PPSLOCKbits.PPSLOCKED = 1;
+[e = . . _PPSLOCKbits 0 0 -> -> 1 `i `uc ]
+"99
+[; ;./pin_deffiine.h: 99: }
 [e :UE 507 ]
 }
 "13 main.c

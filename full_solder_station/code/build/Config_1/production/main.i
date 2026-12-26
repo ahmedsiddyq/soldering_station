@@ -6095,6 +6095,7 @@ void pins(void)
     TRISCbits.TRISC3 = 1;
     TRISCbits.TRISC6 = 1;
     TRISCbits.TRISC7 = 1;
+    TRISBbits.TRISB7 = 1;
     TRISBbits.TRISB6 = 0;
     TRISBbits.TRISB5 = 0;
     TRISBbits.TRISB4 = 1;
@@ -6105,6 +6106,7 @@ void pins(void)
 
 
     ANSELAbits.ANSA4 = 1;
+    ANSELBbits.ANSB7 = 1;
     ANSELCbits.ANSC4 = 1;
     ANSELCbits.ANSC5 = 1;
 
@@ -6176,7 +6178,7 @@ void UART_Write16String(uint16_t value, const char *str);
 # 42 "./header.h" 2
 
 # 1 "./adc.h" 1
-# 20 "./adc.h"
+# 21 "./adc.h"
 void ADC_Init(void);
 uint16_t ADC_Read(uint8_t channel);
 # 43 "./header.h" 2

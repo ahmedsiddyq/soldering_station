@@ -1,6 +1,6 @@
 Version 4.0 HI-TECH Software Intermediate Code
-"21 ./adc.h
-[; ;./adc.h: 21: uint16_t ADC_Read(uint8_t channel);
+"22 ./adc.h
+[; ;./adc.h: 22: uint16_t ADC_Read(uint8_t channel);
 [v _ADC_Read `(us ~T0 @X0 0 ef1`uc ]
 "8 ./pwm.h
 [; ;./pwm.h: 8: void PWM_SetDuty(uint16_t permille);

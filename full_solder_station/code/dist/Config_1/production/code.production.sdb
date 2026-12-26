@@ -503,16 +503,16 @@
 "8109
 [u S114 . 1 `S107 1 . 1 0 ]
 [v _ANSELAbits ANSELAbits `VES114  1 e 1 @7992 ]
-[s S145 . 1 `uc 1 . 1 0 :4:0 
+[s S124 . 1 `uc 1 . 1 0 :4:0 
 `uc 1 ANSB4 1 0 :1:4 
 `uc 1 ANSB5 1 0 :1:5 
 `uc 1 ANSB6 1 0 :1:6 
 `uc 1 ANSB7 1 0 :1:7 
 ]
 "8493
-[u S151 . 1 `S145 1 . 1 0 ]
-[v _ANSELBbits ANSELBbits `VES151  1 e 1 @8003 ]
-[s S124 . 1 `uc 1 ANSC0 1 0 :1:0 
+[u S130 . 1 `S124 1 . 1 0 ]
+[v _ANSELBbits ANSELBbits `VES130  1 e 1 @8003 ]
+[s S139 . 1 `uc 1 ANSC0 1 0 :1:0 
 `uc 1 ANSC1 1 0 :1:1 
 `uc 1 ANSC2 1 0 :1:2 
 `uc 1 ANSC3 1 0 :1:3 
@@ -522,8 +522,8 @@
 `uc 1 ANSC7 1 0 :1:7 
 ]
 "8808
-[u S133 . 1 `S124 1 . 1 0 ]
-[v _ANSELCbits ANSELCbits `VES133  1 e 1 @8014 ]
+[u S148 . 1 `S139 1 . 1 0 ]
+[v _ANSELCbits ANSELCbits `VES148  1 e 1 @8014 ]
 "21 F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
 [v _s_backlight s_backlight `uc  1 s 1 s_backlight ]
 "22
@@ -609,9 +609,9 @@
 [v ADC_Read@adc adc `us  1 a 2 5 ]
 "19
 [v ADC_Read@channel channel `uc  1 a 1 wreg ]
-"23
+"24
 [v ADC_Read@channel channel `uc  1 a 1 7 ]
-"37
+"39
 } 0
 "15 D:\apps\mplab_platform\XC8\pic\sources\c99\common\Umul16.c
 [v ___wmul __wmul `(ui  1 e 2 0 ]
@@ -638,7 +638,7 @@
 "32 F:\drive\OneDrive\project\solder_staion\full_solder_station\code/pin_deffiine.h
 [v _pins pins `(v  1 e 1 0 ]
 {
-"97
+"99
 } 0
 "254 F:\drive\OneDrive\project\solder_staion\full_solder_station\code\display.c
 [v _display_update display_update `(a  1 e 1 0 ]

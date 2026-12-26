@@ -657,40 +657,40 @@ Version 4.0 HI-TECH Software Intermediate Code
 "21
 [; ;adc.c: 21:     uint16_t adc;
 [v _adc `us ~T0 @X0 1 a ]
-"23
-[; ;adc.c: 23:     ADCON1bits.PREF = (channel == 20u) ? 0b11 : 0b00;
-[e = . . _ADCON1bits 0 0 -> ? == -> _channel `ui -> 20 `ui : -> 3 `i -> 0 `i `uc ]
 "24
-[; ;adc.c: 24:     ADCON0bits.CHS = channel;
-[e = . . _ADCON0bits 0 2 _channel ]
+[; ;adc.c: 24:     ADCON1bits.PREF = ((channel == 20u) ||
+[e = . . _ADCON1bits 0 0 -> ? || == -> _channel `ui -> 20 `ui == -> _channel `ui -> 15 `ui : -> 3 `i -> 0 `i `uc ]
 "26
-[; ;adc.c: 26:     _delay((unsigned long)((5)*(32000000UL/4000000.0)));
-[e ( __delay (1 -> * -> -> 5 `i `d / -> -> 32000000 `ul `d .4000000.0 `ul ]
+[; ;adc.c: 26:     ADCON0bits.CHS = channel;
+[e = . . _ADCON0bits 0 2 _channel ]
 "28
-[; ;adc.c: 28:     ADCON0bits.GO = 1;
+[; ;adc.c: 28:     _delay((unsigned long)((5)*(32000000UL/4000000.0)));
+[e ( __delay (1 -> * -> -> 5 `i `d / -> -> 32000000 `ul `d .4000000.0 `ul ]
+"30
+[; ;adc.c: 30:     ADCON0bits.GO = 1;
 [e = . . _ADCON0bits 0 1 -> -> 1 `i `uc ]
-"29
-[; ;adc.c: 29:     while (ADCON0bits.GO);
+"31
+[; ;adc.c: 31:     while (ADCON0bits.GO);
 [e $U 512  ]
 [e :U 513 ]
 [e :U 512 ]
 [e $ != -> . . _ADCON0bits 0 1 `i -> 0 `i 513  ]
 [e :U 514 ]
-"31
-[; ;adc.c: 31:     adc = ((uint16_t)ADRESH << 8) | ADRESL;
-[e = _adc -> | << -> -> _ADRESH `us `ui -> 8 `i -> _ADRESL `ui `us ]
 "33
-[; ;adc.c: 33:     if (channel == 4u)
+[; ;adc.c: 33:     adc = ((uint16_t)ADRESH << 8) | ADRESL;
+[e = _adc -> | << -> -> _ADRESH `us `ui -> 8 `i -> _ADRESL `ui `us ]
+"35
+[; ;adc.c: 35:     if (channel == 4u)
 [e $ ! == -> _channel `ui -> 4 `ui 515  ]
-"34
-[; ;adc.c: 34:         adc = (adc * 47u) / 60u;
+"36
+[; ;adc.c: 36:         adc = (adc * 47u) / 60u;
 [e = _adc -> / * -> _adc `ui -> 47 `ui -> 60 `ui `us ]
 [e :U 515 ]
-"36
-[; ;adc.c: 36:     return adc;
+"38
+[; ;adc.c: 38:     return adc;
 [e ) _adc ]
 [e $UE 511  ]
-"37
-[; ;adc.c: 37: }
+"39
+[; ;adc.c: 39: }
 [e :UE 511 ]
 }

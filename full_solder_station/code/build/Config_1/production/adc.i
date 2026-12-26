@@ -6033,7 +6033,7 @@ extern __bank0 __bit __powerdown;
 extern __bank0 __bit __timeout;
 # 29 "D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\\pic\\include\\xc.h" 2 3
 # 5 "./adc.h" 2
-# 20 "./adc.h"
+# 21 "./adc.h"
 void ADC_Init(void);
 uint16_t ADC_Read(uint8_t channel);
 # 2 "adc.c" 2
@@ -6058,7 +6058,9 @@ uint16_t ADC_Read(uint8_t channel)
 {
     uint16_t adc;
 
-    ADCON1bits.PREF = (channel == 20u) ? 0b11 : 0b00;
+
+    ADCON1bits.PREF = ((channel == 20u) ||
+                       (channel == 15u)) ? 0b11 : 0b00;
     ADCON0bits.CHS = channel;
 
     _delay((unsigned long)((5)*(32000000UL/4000000.0)));
