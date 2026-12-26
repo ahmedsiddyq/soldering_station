@@ -51,11 +51,11 @@ void main(void)
     /* ---------- Variables ---------- */
 
     uint16_t srt_temp =
-        (uint16_t)((set_temp * 351UL) / 553UL);
+        (uint16_t)(((uint16_t)set_temp * 33u) / 52u);
 
     uint16_t oldsrt_temp = srt_temp;
 
-    int32_t dtt = 0;
+    int16_t dtt = 0;
 
 
     /* ================= MAIN LOOP ================= */
@@ -77,7 +77,7 @@ void main(void)
 
         if (pid_en)
         {
-            uint32_t sum = 0;
+            uint16_t sum = 0;
 
 
             /* ---------- Calculate 50-sample sum ---------- */
@@ -107,14 +107,14 @@ void main(void)
             /* ---------- Convert ADC average to temperature ---------- */
 
             uint16_t temp_avg_c =
-                (uint16_t)((temp_avg * 351UL) / 553UL);
+                (uint16_t)((temp_avg * 33u) / 52u);
 
 
             /* ---------- Read and display requested fan setting ---------- */
 
             uint16_t fan_adc = ADC_Read(ADC_CH_FAN_SET);
             uint8_t fan_percent =
-                (uint8_t)((fan_adc * 100UL) / 1023UL);
+                (uint8_t)((fan_adc * 25u) / 256u);
 
             /* ---------- Display ---------- */
 
@@ -193,8 +193,8 @@ void main(void)
                ====================================== */
 
             dtt =
-                (int32_t)srt_temp -
-                (int32_t)oldsrt_temp;
+                (int16_t)srt_temp -
+                (int16_t)oldsrt_temp;
 
 
             /* Absolute value */
