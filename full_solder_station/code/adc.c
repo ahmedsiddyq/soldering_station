@@ -31,7 +31,7 @@ uint16_t ADC_Read(uint8_t channel)
     adc = ((uint16_t)ADRESH << 8) | ADRESL;
 
     if (channel == ADC_CH_TEMP_SET)
-        adc = (adc * 47UL) / 60UL;
+        adc = (adc * 47u) / 60u;
 
     return adc;
 }
