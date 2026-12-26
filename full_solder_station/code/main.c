@@ -35,7 +35,8 @@ static uint16_t hot_air_temp_adc = 0;
 static uint16_t hot_air_set_adc = 0;
 static uint16_t fan_request_adc = 0;
 static uint16_t fan_duty_permille = 0;
-static uint16_t fan_kick_ms = 0;
+volatile uint8_t fan_pwm_duty_steps = 0; // 0..10, written by main and read by Timer0 ISR
+volatile uint8_t fan_kick_100ms = 0;   // five 100 ms intervals = 500 ms start kick
 static uint8_t hot_air_timer_ms = 0;
 static uint8_t fan_pwm_phase = 0;
 static uint8_t hot_air_heater_on = 0;
@@ -44,27 +45,6 @@ static uint8_t hot_air_sensor_valid = 0;
 static uint16_t adc_to_temperature_c(uint16_t adc)
 {
     return (uint16_t)(((uint32_t)adc * 33u) / 52u);
-}
-
-// Call every 1 ms. This is a 100 Hz low-frequency PWM for a 2-wire fan.
-// RB6 must drive an external MOSFET stage, never the fan directly.
-static void Fan_PWM_1ms(void)
-{
-    uint8_t duty_steps;
-
-    fan_pwm_phase++;
-    if (fan_pwm_phase >= FAN_PWM_PERIOD_MS)
-        fan_pwm_phase = 0;
-
-    if (fan_kick_ms != 0u)
-    {
-        fan_kick_ms--;
-        LATBbits.LATB6 = 1;
-        return;
-    }
-
-    duty_steps = (uint8_t)((fan_duty_permille * FAN_PWM_PERIOD_MS) / 1000u);
-    LATBbits.LATB6 = (fan_pwm_phase < duty_steps) ? 1 : 0;
 }
 
 // Call every 100 ms. The hot-air heater uses thermostat hysteresis,
@@ -118,9 +98,10 @@ static void HotAir_Control_100ms(void)
         requested_fan = 1000u;
 
     if (requested_fan != 0u && fan_duty_permille == 0u)
-        fan_kick_ms = FAN_START_KICK_MS;
+        fan_kick_100ms = (uint8_t)(FAN_START_KICK_MS / HOT_AIR_UPDATE_MS);
 
     fan_duty_permille = requested_fan;
+    fan_pwm_duty_steps = (uint8_t)((requested_fan * FAN_PWM_PERIOD_MS) / 1000u);
 }
 
 
@@ -225,8 +206,7 @@ void main(void)
 
             uint16_t iron_display_temp = SW_Dp ? srt_temp : temp_avg_c;
 
-            // Air temperature is not connected in this schematic revision.
-            // FAN displays the requested setting from the fan_set potentiometer.
+            // Display measured hot-air temperature and applied fan duty.
             display_update(iron_display_temp, air_display_temp, fan_percent);
             display_iron_temp(iron_display_temp, (SW_Dp != 0u));
         }
@@ -240,8 +220,7 @@ void main(void)
         {
             tick_1ms = 0;
 
-            // 100 Hz fan supply PWM and 100 ms hot-air thermostat update.
-            Fan_PWM_1ms();
+            // Hot-air thermostat update; fan PWM edges are generated in the 1 ms ISR.
             hot_air_timer_ms++;
             if (hot_air_timer_ms >= HOT_AIR_UPDATE_MS)
             {
