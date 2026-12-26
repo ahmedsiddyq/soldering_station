@@ -4,7 +4,7 @@ int16_t i_PID = 0;
 
 void tempSit(uint16_t tempNa)
 {
-    int16_t err = (int16_t)set_temp - (int16_t)tempNa;
+    int16_t err = (int16_t)iron_set_temp - (int16_t)tempNa;
     int16_t p = (int16_t)(err * KP);
     int16_t iterm_now = (int16_t)((i_PID * KI) / S);
     int16_t duty_check = (int16_t)(iterm_now + p);

@@ -16,7 +16,7 @@
 // Pin 15 RC1 = temp_set        (digital input)
 // Pin 16 RC0 = UART1 TX
 // Pin 17 RA2 = UART1 RX
-// Pin 18 RA1 = ICSPCLK
+// Pin 18 RA1 = iron_temp_set (analog input, AN1; shared with ICSPCLK)
 // Pin 19 RA0 = ICSPDAT
 // Pin 1  VDD; Pin 20 VSS
 
@@ -39,6 +39,7 @@ void pins(void)
     // GPIO directions
     TRISAbits.TRISA5 = 0;   // heater_coil_en
     TRISAbits.TRISA4 = 1;   // coil_temp_set (analog input)
+    TRISAbits.TRISA1 = 1;   // iron_temp_set (analog input, AN1; ICSPCLK shared)
     TRISCbits.TRISC5 = 1;   // fan_set (analog input)
     TRISCbits.TRISC4 = 1;   // coil_temp (analog input)
     TRISCbits.TRISC3 = 1;   // hall_sensor
@@ -53,7 +54,8 @@ void pins(void)
     TRISCbits.TRISC0 = 0;   // UART TX
     TRISAbits.TRISA2 = 1;   // UART RX
 
-    // Analog inputs: RA4, RB7, RC4 and RC5.
+    // Analog inputs: RA1, RA4, RB7, RC4 and RC5.
+    ANSELAbits.ANSA1 = 1;   // iron_temp_set / AN1 (shared with ICSPCLK)
     ANSELAbits.ANSA4 = 1;   // coil_temp_set / AN4
     ANSELBbits.ANSB7 = 1;   // iron_temp / AN15
     ANSELCbits.ANSC4 = 1;   // coil_temp / ANC4

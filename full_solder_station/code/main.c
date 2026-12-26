@@ -51,7 +51,7 @@ void main(void)
     /* ---------- Variables ---------- */
 
     uint16_t srt_temp =
-        (uint16_t)(((uint16_t)set_temp * 33u) / 52u);
+        (uint16_t)(((uint16_t)iron_set_temp * 33u) / 52u);
 
     uint16_t oldsrt_temp = srt_temp;
 
@@ -68,7 +68,7 @@ void main(void)
            ========================================== */
 
         srt_temp =
-            (uint16_t)((set_temp * 33u) / 52u);
+            (uint16_t)((iron_set_temp * 33u) / 52u);
 
 
         /* ==========================================
@@ -141,7 +141,7 @@ void main(void)
                ====================================== */
 
             avr_t[ADC_Read_i] =
-                ADC_Read(ADC_CH_TEMP);
+                ADC_Read(ADC_CH_IRON_TEMP);
 
 
             ADC_Read_i++;
