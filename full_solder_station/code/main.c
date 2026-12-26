@@ -110,20 +110,20 @@ void main(void)
                 (uint16_t)((temp_avg * 351UL) / 553UL);
 
 
+            /* ---------- Read and display requested fan setting ---------- */
+
+            uint16_t fan_adc = ADC_Read(ADC_CH_FAN_SET);
+            uint8_t fan_percent =
+                (uint8_t)((fan_adc * 100UL) / 1023UL);
+
             /* ---------- Display ---------- */
 
-            if (!SW_Dp)
-            {
-                /* Display measured temperature */
+            uint16_t iron_display_temp = SW_Dp ? srt_temp : temp_avg_c;
 
-                display_iron_temp(temp_avg_c, false);
-            }
-            else
-            {
-                /* Display set temperature */
-
-                display_iron_temp(srt_temp, true);
-            }
+            // Air temperature is not connected in this schematic revision.
+            // FAN displays the requested setting from the fan_set potentiometer.
+            display_update(iron_display_temp, 0u, fan_percent);
+            display_iron_temp(iron_display_temp, (SW_Dp != 0u));
         }
 
 
