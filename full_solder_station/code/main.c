@@ -32,7 +32,7 @@ void main(void)
 
     pins();
 
-    UART_Init(9600);
+    UART_Init();
 
     ADC_Init();
 
