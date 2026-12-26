@@ -6,9 +6,8 @@
 #include <stdint.h>
 #include <stdbool.h>
 
-// I2C1 bus speed. FD650B/TM1650-class displays are rated for standard
-// mode (100 kHz); do not run this part faster without checking your
-// datasheet copy's AC timing table.
+// I2C1 bus speed for the PCF8574-based 1602 LCD backpack.
+// Standard-mode 100 kHz is used for broad compatibility.
 #define I2C1_CLOCK_HZ   100000UL
 
 // Must match the clock actually driving the MSSP1 baud rate generator
