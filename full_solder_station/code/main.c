@@ -172,7 +172,6 @@ void main(void)
                 display_update(iron_display_temp,
                                air_display_temp,
                                fan_percent);
-                display_iron_temp(iron_display_temp, (SW_Dp != 0u));
             }
         }
 
