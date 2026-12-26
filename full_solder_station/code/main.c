@@ -37,6 +37,7 @@ volatile uint8_t fan_kick_100ms = 0;
 
 // Hot-air state.
 static uint16_t hot_air_temp_adc = 0;
+static uint16_t fan_duty_permille = 0;
 static uint8_t hot_air_timer_ms = 0;
 static uint8_t hot_air_heater_on = 0;
 static uint8_t hot_air_sensor_valid = 0;
