@@ -44,7 +44,7 @@ void main(void)
 
     display_init();
 
-    display_set_brightness(1);
+    display_backlight(true);
 
 
     /* ---------- Variables ---------- */
