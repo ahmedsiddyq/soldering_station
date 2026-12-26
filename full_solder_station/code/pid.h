@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "adc.h"
 #include "pwm.h"
-int32_t i_PID = 0;
+extern int16_t i_PID;
 #define S  20
 #define KI 1
 #define KP 5
