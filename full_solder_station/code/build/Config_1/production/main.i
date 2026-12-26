@@ -6229,46 +6229,34 @@ void tempSit(uint16_t tempNa);
 # 45 "./header.h" 2
 
 # 1 "./display.h" 1
-# 62 "./display.h"
+
+
+
+
 # 1 "D:\\apps\\mplab_platform\\XC8\\pic\\include\\c99\\stdbool.h" 1 3
-# 62 "./display.h" 2
+# 5 "./display.h" 2
 
 
 
-
-
-
-extern const uint8_t display_font[16];
 
 
 
 void display_init(void);
 
+_Bool display_clear(void);
+_Bool display_set_cursor(uint8_t col, uint8_t row);
+_Bool display_write_char(char c);
+_Bool display_write_string(const char *str);
 
 _Bool display_display_on(_Bool on);
-
-
-_Bool display_set_brightness(uint8_t brightness);
-
-
-_Bool display_write_digit_raw(uint8_t position, uint8_t segments);
-
-
-_Bool display_write_digit_hex(uint8_t position, uint8_t value, _Bool dot);
-
-
-_Bool display_clear_digit(uint8_t position);
-
-
-_Bool display_clear_all(void);
-
-
+_Bool display_backlight(_Bool on);
 
 _Bool display_write_number(uint16_t value);
+_Bool display_write_number3(uint16_t value);
 
-
-
-_Bool display_read_keys(uint8_t *key_code, _Bool *pressed);
+_Bool display_update(uint16_t iron_temp,
+                    uint16_t air_temp,
+                    uint8_t fan_speed);
 # 46 "./header.h" 2
 
 # 1 "./i2c1.h" 1

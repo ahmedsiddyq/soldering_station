@@ -8,7 +8,9 @@
 # 2 "<built-in>" 2
 # 1 "display.c" 2
 # 1 "./display.h" 1
-# 61 "./display.h"
+
+
+
 # 1 "D:\\apps\\mplab_platform\\XC8\\pic\\include\\c99\\stdint.h" 1 3
 
 
@@ -114,47 +116,32 @@ typedef int32_t int_fast32_t;
 typedef uint16_t uint_fast16_t;
 typedef uint32_t uint_fast32_t;
 # 145 "D:\\apps\\mplab_platform\\XC8\\pic\\include\\c99\\stdint.h" 2 3
-# 61 "./display.h" 2
+# 4 "./display.h" 2
 
 # 1 "D:\\apps\\mplab_platform\\XC8\\pic\\include\\c99\\stdbool.h" 1 3
-# 62 "./display.h" 2
+# 5 "./display.h" 2
 
 
 
-
-
-
-extern const uint8_t display_font[16];
 
 
 
 void display_init(void);
 
+_Bool display_clear(void);
+_Bool display_set_cursor(uint8_t col, uint8_t row);
+_Bool display_write_char(char c);
+_Bool display_write_string(const char *str);
 
 _Bool display_display_on(_Bool on);
-
-
-_Bool display_set_brightness(uint8_t brightness);
-
-
-_Bool display_write_digit_raw(uint8_t position, uint8_t segments);
-
-
-_Bool display_write_digit_hex(uint8_t position, uint8_t value, _Bool dot);
-
-
-_Bool display_clear_digit(uint8_t position);
-
-
-_Bool display_clear_all(void);
-
-
+_Bool display_backlight(_Bool on);
 
 _Bool display_write_number(uint16_t value);
+_Bool display_write_number3(uint16_t value);
 
-
-
-_Bool display_read_keys(uint8_t *key_code, _Bool *pressed);
+_Bool display_update(uint16_t iron_temp,
+                    uint16_t air_temp,
+                    uint8_t fan_speed);
 # 1 "display.c" 2
 
 # 1 "./i2c1.h" 1
@@ -6099,129 +6086,239 @@ _Bool I2C1_WriteByte(uint8_t addr7, uint8_t data);
 
 _Bool I2C1_Read(uint8_t addr7, uint8_t *data, uint8_t len);
 # 2 "display.c" 2
+# 21 "display.c"
+static uint8_t s_backlight = 0x08u;
+static uint8_t s_display_ctrl = 0x04u;
 
-
-
-
-
-
-
-static const uint8_t display_digit_addr[4] = { 0x34u, 0x35u, 0x36u, 0x37u };
-
-const uint8_t display_font[16] = {
-    0x3F,
-    0x06,
-    0x5B,
-    0x4F,
-    0x66,
-    0x6D,
-    0x7D,
-    0x07,
-    0x7F,
-    0x6F,
-    0x77,
-    0x7C,
-    0x39,
-    0x5E,
-    0x79,
-    0x71,
-};
-
-
-
-
-
-static uint8_t s_ctrl_reg = 0;
-
-static _Bool display_push_ctrl(void)
+static _Bool lcd_expander_write(uint8_t data)
 {
-    return I2C1_WriteByte(0x24u, s_ctrl_reg);
+    return I2C1_WriteByte(
+        0x27u,
+        (uint8_t)(data | s_backlight)
+    );
 }
+
+
+static _Bool lcd_write_nibble(uint8_t data)
+{
+    if (!lcd_expander_write(data | 0x04u))
+        return 0;
+
+    _delay((unsigned long)((1)*(32000000UL/4000000.0)));
+
+    if (!lcd_expander_write(data & (uint8_t)~0x04u))
+        return 0;
+
+    _delay((unsigned long)((50)*(32000000UL/4000000.0)));
+
+    return 1;
+}
+
+
+static _Bool lcd_send(uint8_t data, _Bool is_data)
+{
+    uint8_t mode = is_data ? 0x01u : 0u;
+
+    uint8_t high = (data & 0xF0u) | mode;
+    uint8_t low = ((data << 4) & 0xF0u) | mode;
+
+    if (!lcd_write_nibble(high))
+        return 0;
+
+    return lcd_write_nibble(low);
+}
+
+static _Bool lcd_command(uint8_t cmd)
+{
+    if (!lcd_send(cmd, 0))
+        return 0;
+
+    if (cmd == 0x01u || cmd == 0x02u)
+    {
+        _delay((unsigned long)((2)*(32000000UL/4000.0)));
+    }
+
+    return 1;
+}
+
+
+
+
 
 void display_init(void)
 {
+    s_backlight = 0x08u;
+    s_display_ctrl = 0x04u;
 
-    s_ctrl_reg = (uint8_t)((4u << 4) | (0u << 3) | 1u);
-    display_push_ctrl();
-    display_clear_all();
+    _delay((unsigned long)((50)*(32000000UL/4000.0)));
+
+    lcd_expander_write(0x00u);
+
+
+    lcd_write_nibble(0x30u);
+    _delay((unsigned long)((5)*(32000000UL/4000.0)));
+
+    lcd_write_nibble(0x30u);
+    _delay((unsigned long)((150)*(32000000UL/4000000.0)));
+
+    lcd_write_nibble(0x30u);
+    _delay((unsigned long)((150)*(32000000UL/4000000.0)));
+
+
+    lcd_write_nibble(0x20u);
+
+
+    lcd_command(0x28u);
+
+
+    lcd_command(0x08u);
+
+    lcd_command(0x01u);
+
+
+    lcd_command(0x06u);
+
+
+    lcd_command(0x08u | s_display_ctrl);
+}
+
+
+
+
+
+_Bool display_clear(void)
+{
+    return lcd_command(0x01u);
+}
+
+_Bool display_set_cursor(uint8_t col, uint8_t row)
+{
+    if (col >= 16u || row >= 2u)
+        return 0;
+
+    uint8_t addr = (row == 0u) ? 0x00u : 0x40u;
+
+    return lcd_command(
+        0x80u | (addr + col)
+    );
+}
+
+_Bool display_write_char(char c)
+{
+    return lcd_send((uint8_t)c, 1);
+}
+
+_Bool display_write_string(const char *str)
+{
+    if (!str)
+        return 0;
+
+    while (*str)
+    {
+        if (!display_write_char(*str++))
+            return 0;
+    }
+
+    return 1;
 }
 
 _Bool display_display_on(_Bool on)
 {
-    if (on) {
-        s_ctrl_reg |= 0x01u;
-    } else {
-        s_ctrl_reg &= (uint8_t)~0x01u;
-    }
-    return display_push_ctrl();
+    if (on)
+        s_display_ctrl |= 0x04u;
+    else
+        s_display_ctrl &= (uint8_t)~0x04u;
+
+    return lcd_command(
+        0x08u | s_display_ctrl
+    );
 }
 
-_Bool display_set_brightness(uint8_t brightness)
+_Bool display_backlight(_Bool on)
 {
-    if (brightness > 7u) brightness = 7u;
-    s_ctrl_reg = (uint8_t)((s_ctrl_reg & 0x8Fu) | (brightness << 4));
-    return display_push_ctrl();
+    s_backlight = on ? 0x08u : 0u;
+
+    return lcd_expander_write(0x00u);
 }
 
-_Bool display_write_digit_raw(uint8_t position, uint8_t segments)
+
+
+
+
+
+_Bool display_write_number3(uint16_t value)
 {
-    if (position >= 4) return 0;
-    return I2C1_WriteByte(display_digit_addr[position], segments);
+    if (value > 999u)
+        return 0;
+
+    char hundreds = '0' + (value / 100u);
+    char tens = '0' + ((value / 10u) % 10u);
+    char units = '0' + (value % 10u);
+
+    if (!display_write_char(hundreds))
+        return 0;
+
+    if (!display_write_char(tens))
+        return 0;
+
+    return display_write_char(units);
 }
 
-_Bool display_write_digit_hex(uint8_t position, uint8_t value, _Bool dot)
-{
-    if (value > 15u) return 0;
-    uint8_t segs = display_font[value];
-    if (dot) segs |= 0x80u;
-    return display_write_digit_raw(position, segs);
-}
-
-_Bool display_clear_digit(uint8_t position)
-{
-    return display_write_digit_raw(position, 0x00u);
-}
-
-_Bool display_clear_all(void)
-{
-    _Bool ok = 1;
-    for (uint8_t i = 0; i < 4; i++) {
-        ok = display_clear_digit(i) && ok;
-    }
-    return ok;
-}
 
 _Bool display_write_number(uint16_t value)
 {
-    if (value > 9999u) return 0;
+    char buf[5];
+    uint8_t i = sizeof(buf);
 
-    uint8_t digits[4];
-    for (int8_t i = 4 - 1; i >= 0; i--) {
-        digits[i] = (uint8_t)(value % 10u);
+    do
+    {
+        buf[--i] = '0' + (value % 10u);
         value /= 10u;
+
+    } while (value && i);
+
+    while (i < sizeof(buf))
+    {
+        if (!display_write_char(buf[i++]))
+            return 0;
     }
 
-    _Bool ok = 1;
-    _Bool leading = 1;
-    for (uint8_t i = 0; i < 4; i++) {
-        _Bool isLast = (i == 4 - 1);
-        if (leading && digits[i] == 0 && !isLast) {
-            ok = display_clear_digit(i) && ok;
-        } else {
-            leading = 0;
-            ok = display_write_digit_hex(i, digits[i], 0) && ok;
-        }
-    }
-    return ok;
+    return 1;
 }
 
-_Bool display_read_keys(uint8_t *key_code, _Bool *pressed)
+
+
+
+
+_Bool display_update(uint16_t iron_temp,
+                    uint16_t air_temp,
+                    uint8_t fan_speed)
 {
-    uint8_t raw;
-    if (!I2C1_Read(0x27u, &raw, 1)) {
-        return 0;
-    }
-    if (key_code) *key_code = (uint8_t)(raw & 0x3Fu);
-    if (pressed) *pressed = ((raw & 0x40u) != 0u);
-    return 1;
+    _Bool ok = 1;
+
+    if (iron_temp > 999u)
+        iron_temp = 999u;
+
+    if (air_temp > 999u)
+        air_temp = 999u;
+
+    if (fan_speed > 100u)
+        fan_speed = 100u;
+
+
+    ok = display_set_cursor(0, 0) && ok;
+    ok = display_write_string("IRON:") && ok;
+    ok = display_write_number3(iron_temp) && ok;
+
+    ok = display_set_cursor(9, 0) && ok;
+    ok = display_write_string("AIR:") && ok;
+    ok = display_write_number3(air_temp) && ok;
+
+
+    ok = display_set_cursor(0, 1) && ok;
+    ok = display_write_string("FAN:") && ok;
+    ok = display_write_number3(fan_speed) && ok;
+    ok = display_write_char('%') && ok;
+
+    return ok;
 }

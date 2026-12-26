@@ -116,20 +116,20 @@ Version 4.0 HI-TECH Software Intermediate Code
 "22 ./i2c1.h
 [; ;./i2c1.h: 22: void I2C1_Init(void);
 [v _I2C1_Init `(v ~T0 @X0 0 ef ]
-"72 ./display.h
-[; ;./display.h: 72: void display_init(void);
+"11 ./display.h
+[; ;./display.h: 11: void display_init(void);
 [v _display_init `(v ~T0 @X0 0 ef ]
-"78
-[; ;./display.h: 78: _Bool display_set_brightness(uint8_t brightness);
-[v _display_set_brightness `(a ~T0 @X0 0 ef1`uc ]
+"47 main.c
+[; ;main.c: 47:     display_set_brightness(1);
+[v _display_set_brightness `(i ~T0 @X0 0 e? ]
 "17 ./adc.h
 [; ;./adc.h: 17: uint16_t ADC_Read(uint8_t channel);
 [v _ADC_Read `(us ~T0 @X0 0 ef1`uc ]
 "13 ./pid.h
 [; ;./pid.h: 13: void tempSit(uint16_t tempNa);
 [v _tempSit `(v ~T0 @X0 0 ef1`us ]
-"94 ./display.h
-[; ;./display.h: 94: _Bool display_write_number(uint16_t value);
+"21 ./display.h
+[; ;./display.h: 21: _Bool display_write_number(uint16_t value);
 [v _display_write_number `(a ~T0 @X0 0 ef1`us ]
 "7 ./header.h
 [p x FEXTOSC  =  OFF     ]
@@ -919,7 +919,7 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e ( _display_init ..  ]
 "47
 [; ;main.c: 47:     display_set_brightness(1);
-[e ( _display_set_brightness (1 -> -> 1 `i `uc ]
+[e ( _display_set_brightness -> 1 `i ]
 "52
 [; ;main.c: 52:     uint16_t srt_temp =
 [v _srt_temp `us ~T0 @X0 1 a ]
