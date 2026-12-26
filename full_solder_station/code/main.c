@@ -26,6 +26,7 @@ static uint16_t avr_t[AVG_SAMPLES];
 static uint16_t iron_temp_sum;
 static uint8_t ADC_Read_i = 0u;
 static uint8_t iron_sensor_valid = 0u;
+static uint8_t iron_filter_initialized = 0u;
 
 uint8_t SW_Dp = 0u;
 
@@ -192,13 +193,35 @@ void main(void)
             iron_sensor_valid =
                 (new_sample > 4u) && (new_sample < 1019u);
 
-            iron_temp_sum -= avr_t[ADC_Read_i];
-            avr_t[ADC_Read_i] = new_sample;
-            iron_temp_sum += new_sample;
-
-            ADC_Read_i++;
-            if (ADC_Read_i >= AVG_SAMPLES)
+            if (!iron_sensor_valid)
+            {
+                // Discard the old filter history on a sensor fault. On the
+                // first valid sample after recovery, prime the whole window
+                // with that sample so the PID cannot see a false near-zero
+                // average and command maximum heater power.
+                iron_filter_initialized = 0u;
+                iron_temp_sum = 0u;
                 ADC_Read_i = 0u;
+            }
+            else if (!iron_filter_initialized)
+            {
+                uint8_t i;
+                iron_temp_sum = (uint16_t)(new_sample * AVG_SAMPLES);
+                for (i = 0u; i < AVG_SAMPLES; i++)
+                    avr_t[i] = new_sample;
+                ADC_Read_i = 0u;
+                iron_filter_initialized = 1u;
+            }
+            else
+            {
+                iron_temp_sum -= avr_t[ADC_Read_i];
+                avr_t[ADC_Read_i] = new_sample;
+                iron_temp_sum += new_sample;
+
+                ADC_Read_i++;
+                if (ADC_Read_i >= AVG_SAMPLES)
+                    ADC_Read_i = 0u;
+            }
         }
 
         // Poll the iron setpoint potentiometer at 100 Hz.
