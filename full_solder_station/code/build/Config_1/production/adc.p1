@@ -658,8 +658,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;adc.c: 21:     uint16_t adc;
 [v _adc `us ~T0 @X0 1 a ]
 "23
-[; ;adc.c: 23:     ADCON1bits.PREF = (channel == 5) ? 0b11 : 0b00;
-[e = . . _ADCON1bits 0 0 -> ? == -> _channel `i -> 5 `i : -> 3 `i -> 0 `i `uc ]
+[; ;adc.c: 23:     ADCON1bits.PREF = (channel == 20u) ? 0b11 : 0b00;
+[e = . . _ADCON1bits 0 0 -> ? == -> _channel `ui -> 20 `ui : -> 3 `i -> 0 `i `uc ]
 "24
 [; ;adc.c: 24:     ADCON0bits.CHS = channel;
 [e = . . _ADCON0bits 0 2 _channel ]
@@ -680,8 +680,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 [; ;adc.c: 31:     adc = ((uint16_t)ADRESH << 8) | ADRESL;
 [e = _adc -> | << -> -> _ADRESH `us `ui -> 8 `i -> _ADRESL `ui `us ]
 "33
-[; ;adc.c: 33:     if (channel == 4)
-[e $ ! == -> _channel `i -> 4 `i 515  ]
+[; ;adc.c: 33:     if (channel == 4u)
+[e $ ! == -> _channel `ui -> 4 `ui 515  ]
 "34
 [; ;adc.c: 34:         adc = (adc * 47UL) / 60UL;
 [e = _adc -> / * -> _adc `ul -> 47 `ul -> 60 `ul `us ]

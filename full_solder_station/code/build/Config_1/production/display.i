@@ -139,6 +139,8 @@ _Bool display_backlight(_Bool on);
 _Bool display_write_number(uint16_t value);
 _Bool display_write_number3(uint16_t value);
 
+_Bool display_iron_temp(uint16_t iron_temp, _Bool show_setpoint);
+
 _Bool display_update(uint16_t iron_temp,
                     uint16_t air_temp,
                     uint8_t fan_speed);
@@ -6072,7 +6074,7 @@ extern __bank0 __bit __powerdown;
 extern __bank0 __bit __timeout;
 # 29 "D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\\pic\\include\\xc.h" 2 3
 # 5 "./i2c1.h" 2
-# 22 "./i2c1.h"
+# 21 "./i2c1.h"
 void I2C1_Init(void);
 
 
@@ -6290,6 +6292,24 @@ _Bool display_write_number(uint16_t value)
 
 
 
+_Bool display_iron_temp(uint16_t iron_temp, _Bool show_setpoint)
+{
+    _Bool ok = 1;
+
+    if (iron_temp > 999u)
+        iron_temp = 999u;
+
+    ok = display_set_cursor(5, 0) && ok;
+    ok = display_write_number3(iron_temp) && ok;
+
+
+    ok = display_set_cursor(8, 0) && ok;
+    ok = display_write_char(show_setpoint ? '*' : ' ') && ok;
+
+    return ok;
+}
+
+
 _Bool display_update(uint16_t iron_temp,
                     uint16_t air_temp,
                     uint8_t fan_speed)
@@ -6315,10 +6335,9 @@ _Bool display_update(uint16_t iron_temp,
     ok = display_write_number3(air_temp) && ok;
 
 
-    ok = display_set_cursor(0, 1) && ok;
+    ok = display_set_cursor(9, 1) && ok;
     ok = display_write_string("FAN:") && ok;
     ok = display_write_number3(fan_speed) && ok;
-    ok = display_write_char('%') && ok;
 
     return ok;
 }

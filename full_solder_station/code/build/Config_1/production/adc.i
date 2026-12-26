@@ -12,6 +12,7 @@
 
 
 
+
 # 1 "D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\\pic\\include\\xc.h" 1 3
 # 18 "D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\\pic\\include\\xc.h" 3
 extern const char __xc8_OPTIM_SPEED;
@@ -6031,8 +6032,8 @@ extern __bank0 unsigned char __resetbits;
 extern __bank0 __bit __powerdown;
 extern __bank0 __bit __timeout;
 # 29 "D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\\pic\\include\\xc.h" 2 3
-# 4 "./adc.h" 2
-# 16 "./adc.h"
+# 5 "./adc.h" 2
+# 20 "./adc.h"
 void ADC_Init(void);
 uint16_t ADC_Read(uint8_t channel);
 # 2 "adc.c" 2
@@ -6057,7 +6058,7 @@ uint16_t ADC_Read(uint8_t channel)
 {
     uint16_t adc;
 
-    ADCON1bits.PREF = (channel == 5) ? 0b11 : 0b00;
+    ADCON1bits.PREF = (channel == 20u) ? 0b11 : 0b00;
     ADCON0bits.CHS = channel;
 
     _delay((unsigned long)((5)*(32000000UL/4000000.0)));
@@ -6067,7 +6068,7 @@ uint16_t ADC_Read(uint8_t channel)
 
     adc = ((uint16_t)ADRESH << 8) | ADRESL;
 
-    if (channel == 4)
+    if (channel == 4u)
         adc = (adc * 47UL) / 60UL;
 
     return adc;

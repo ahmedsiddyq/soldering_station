@@ -6036,7 +6036,7 @@ extern __bank0 __bit __timeout;
 
 # 1 "D:\\apps\\mplab_platform\\XC8\\pic\\include\\c99\\stdbool.h" 1 3
 # 7 "./i2c1.h" 2
-# 22 "./i2c1.h"
+# 21 "./i2c1.h"
 void I2C1_Init(void);
 
 
@@ -6050,7 +6050,12 @@ _Bool I2C1_WriteByte(uint8_t addr7, uint8_t data);
 
 _Bool I2C1_Read(uint8_t addr7, uint8_t *data, uint8_t len);
 # 1 "i2c1.c" 2
-# 20 "i2c1.c"
+
+
+
+
+
+
 static void I2C1_WaitIdle(void)
 {
 
@@ -6110,7 +6115,11 @@ static uint8_t I2C1_GetByte(_Bool ackIt)
 
 void I2C1_Init(void)
 {
-# 94 "i2c1.c"
+
+
+
+
+
     SSP1CON1 = 0x00;
     SSP1CON1bits.SSPM = 0b1000;
     SSP1STATbits.SMP = 1;

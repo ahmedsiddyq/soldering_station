@@ -6060,4 +6060,8 @@ void PWM_SetDuty(uint16_t permille)
 {
     if (permille > 1000) permille = 1000;
     PWM3DC = permille << 6;
+
+
+
+    LATAbits.LATA5 = (permille > 0u) ? 1u : 0u;
 }

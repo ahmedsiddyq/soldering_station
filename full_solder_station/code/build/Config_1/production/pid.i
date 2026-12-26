@@ -6034,7 +6034,7 @@ extern __bank0 __bit __timeout;
 
 
 # 1 "./adc.h" 1
-# 16 "./adc.h"
+# 20 "./adc.h"
 void ADC_Init(void);
 uint16_t ADC_Read(uint8_t channel);
 # 6 "./pid.h" 2
@@ -6060,7 +6060,7 @@ void tempSit(uint16_t tempNa);
 
 void tempSit(uint16_t tempNa){
 int32_t temp_now = (int32_t)tempNa;
-int32_t set_now = (int32_t)(((ADC_Read(4) * 35U) / 45U) + 200U);
+int32_t set_now = (int32_t)(((ADC_Read(4u) * 35U) / 45U) + 200U);
 
 int32_t err = set_now - temp_now;
 

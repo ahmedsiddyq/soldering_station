@@ -6079,44 +6079,47 @@ extern __bank0 __bit __timeout;
 # 39 "./header.h" 2
 
 # 1 "./pin_deffiine.h" 1
-# 21 "./pin_deffiine.h"
+# 32 "./pin_deffiine.h"
 void pins(void)
 {
 
+    LATAbits.LATA5 = 0;
+    LATBbits.LATB5 = 0;
+    LATBbits.LATB6 = 0;
 
 
-    TRISAbits.TRISA5 = 1;
+    TRISAbits.TRISA5 = 0;
     TRISAbits.TRISA4 = 1;
-
-    TRISCbits.TRISC4 = 0;
     TRISCbits.TRISC5 = 1;
-
+    TRISCbits.TRISC4 = 1;
+    TRISCbits.TRISC3 = 1;
+    TRISCbits.TRISC6 = 1;
+    TRISCbits.TRISC7 = 1;
+    TRISBbits.TRISB6 = 0;
+    TRISBbits.TRISB5 = 0;
+    TRISBbits.TRISB4 = 1;
+    TRISCbits.TRISC2 = 1;
+    TRISCbits.TRISC1 = 1;
     TRISCbits.TRISC0 = 0;
     TRISAbits.TRISA2 = 1;
 
 
-    LATCbits.LATC3 = 0;
-    TRISCbits.TRISC3 = 0;
-
-
-
-
-
-
-    ANSELAbits.ANSA5 = 1;
     ANSELAbits.ANSA4 = 1;
-    ANSELAbits.ANSA2 = 0;
-
+    ANSELCbits.ANSC4 = 1;
     ANSELCbits.ANSC5 = 1;
-    ANSELCbits.ANSC4 = 0;
-    ANSELCbits.ANSC3 = 0;
+
+
+    ANSELAbits.ANSA5 = 0;
+    ANSELAbits.ANSA2 = 0;
+    ANSELBbits.ANSB4 = 0;
+    ANSELBbits.ANSB5 = 0;
+    ANSELBbits.ANSB6 = 0;
     ANSELCbits.ANSC0 = 0;
-    ANSELCbits.ANSC2 = 0;
     ANSELCbits.ANSC1 = 0;
-
-
-
-
+    ANSELCbits.ANSC2 = 0;
+    ANSELCbits.ANSC3 = 0;
+    ANSELCbits.ANSC6 = 0;
+    ANSELCbits.ANSC7 = 0;
 
 
     PPSLOCK = 0x55;
@@ -6124,43 +6127,20 @@ void pins(void)
     PPSLOCKbits.PPSLOCKED = 0;
 
 
-
-
-
-
-
     RC0PPS = 0x05;
-
-
     RXPPS = 0x02;
 
 
-
-RC4PPS = 0x03;
-
+    RB5PPS = 0x03;
 
 
 
+    SSP1CLKPPS = 0x0C;
+    SSP1DATPPS = 0x12;
 
 
-    TRISCbits.TRISC2 = 1;
-    TRISCbits.TRISC1 = 1;
-
-
-    SSP1CLKPPS = 0x12;
-    SSP1DATPPS = 0x11;
-
-
-    RC2PPS = 0x07;
-    RC1PPS = 0x08;
-
-
-
-WPUCbits.WPUC2 = 1;
-WPUCbits.WPUC1 = 1;
-
-
-
+    RB4PPS = 0x07;
+    RC2PPS = 0x08;
 
     PPSLOCK = 0x55;
     PPSLOCK = 0xAA;
@@ -6196,7 +6176,7 @@ void UART_Write16String(uint16_t value, const char *str);
 # 42 "./header.h" 2
 
 # 1 "./adc.h" 1
-# 16 "./adc.h"
+# 20 "./adc.h"
 void ADC_Init(void);
 uint16_t ADC_Read(uint8_t channel);
 # 43 "./header.h" 2
@@ -6254,13 +6234,15 @@ _Bool display_backlight(_Bool on);
 _Bool display_write_number(uint16_t value);
 _Bool display_write_number3(uint16_t value);
 
+_Bool display_iron_temp(uint16_t iron_temp, _Bool show_setpoint);
+
 _Bool display_update(uint16_t iron_temp,
                     uint16_t air_temp,
                     uint8_t fan_speed);
 # 46 "./header.h" 2
 
 # 1 "./i2c1.h" 1
-# 22 "./i2c1.h"
+# 21 "./i2c1.h"
 void I2C1_Init(void);
 
 
@@ -6311,12 +6293,13 @@ void main(void)
     display_init();
 
     display_backlight(1);
+    display_update(0u, 0u, 0u);
 
 
 
 
     uint16_t srt_temp =
-        (uint16_t)(((((ADC_Read(4) * 35U) / 45U) + 200U) * 351UL) / 553UL);
+        (uint16_t)(((((ADC_Read(4u) * 35U) / 45U) + 200U) * 351UL) / 553UL);
 
     uint16_t oldsrt_temp = srt_temp;
 
@@ -6333,7 +6316,7 @@ void main(void)
 
 
         srt_temp =
-            (uint16_t)(((((ADC_Read(4) * 35U) / 45U) + 200U) * 351UL) / 553UL);
+            (uint16_t)(((((ADC_Read(4u) * 35U) / 45U) + 200U) * 351UL) / 553UL);
 
 
 
@@ -6377,18 +6360,18 @@ void main(void)
 
 
 
-            if (!SW_Dp)
-            {
+            uint16_t fan_adc = ADC_Read(21u);
+            uint8_t fan_percent =
+                (uint8_t)((fan_adc * 100UL) / 1023UL);
 
 
-                display_write_number(temp_avg_c);
-            }
-            else
-            {
+
+            uint16_t iron_display_temp = SW_Dp ? srt_temp : temp_avg_c;
 
 
-                display_write_number(srt_temp+8000);
-            }
+
+            display_update(iron_display_temp, 0u, fan_percent);
+            display_iron_temp(iron_display_temp, (SW_Dp != 0u));
         }
 
 
@@ -6406,7 +6389,7 @@ void main(void)
 
 
             avr_t[ADC_Read_i] =
-                ADC_Read(5);
+                ADC_Read(20u);
 
 
             ADC_Read_i++;

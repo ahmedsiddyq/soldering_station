@@ -1,5 +1,27 @@
 Version 4.0 HI-TECH Software Intermediate Code
-"604 D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h
+"755 D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 755:     struct {
+[s S45 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S45 . LATA0 LATA1 LATA2 LATA3 LATA4 LATA5 ]
+"754
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 754: typedef union {
+[u S44 `S45 1 ]
+[n S44 . . ]
+"764
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 764: extern volatile LATAbits_t LATAbits __attribute__((address(0x018)));
+[v _LATAbits `VS44 ~T0 @X0 0 e@24 ]
+"805
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 805:     struct {
+[s S47 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S47 . . LATB4 LATB5 LATB6 LATB7 ]
+"804
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 804: typedef union {
+[u S46 `S47 1 ]
+[n S46 . . ]
+"813
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 813: extern volatile LATBbits_t LATBbits __attribute__((address(0x019)));
+[v _LATBbits `VS46 ~T0 @X0 0 e@25 ]
+"604
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 604:     struct {
 [s S39 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
 [n S39 . TRISA0 TRISA1 TRISA2 TRISA3 TRISA4 TRISA5 ]
@@ -21,17 +43,17 @@ Version 4.0 HI-TECH Software Intermediate Code
 "704
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 704: extern volatile TRISCbits_t TRISCbits __attribute__((address(0x014)));
 [v _TRISCbits `VS42 ~T0 @X0 0 e@20 ]
-"844
-[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 844:     struct {
-[s S49 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S49 . LATC0 LATC1 LATC2 LATC3 LATC4 LATC5 LATC6 LATC7 ]
-"843
-[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 843: typedef union {
-[u S48 `S49 1 ]
-[n S48 . . ]
-"855
-[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 855: extern volatile LATCbits_t LATCbits __attribute__((address(0x01A)));
-[v _LATCbits `VS48 ~T0 @X0 0 e@26 ]
+"654
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 654:     struct {
+[s S41 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S41 . . TRISB4 TRISB5 TRISB6 TRISB7 ]
+"653
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 653: typedef union {
+[u S40 `S41 1 ]
+[n S40 . . ]
+"662
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 662: extern volatile TRISBbits_t TRISBbits __attribute__((address(0x013)));
+[v _TRISBbits `VS40 ~T0 @X0 0 e@19 ]
 "8100
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8100:     struct {
 [s S436 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
@@ -54,6 +76,17 @@ Version 4.0 HI-TECH Software Intermediate Code
 "8808
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8808: extern volatile ANSELCbits_t ANSELCbits __attribute__((address(0x1F4E)));
 [v _ANSELCbits `VS467 ~T0 @X0 0 e@8014 ]
+"8485
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8485:     struct {
+[s S452 :4 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S452 . . ANSB4 ANSB5 ANSB6 ANSB7 ]
+"8484
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8484: typedef union {
+[u S451 `S452 1 ]
+[n S451 . . ]
+"8493
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8493: extern volatile ANSELBbits_t ANSELBbits __attribute__((address(0x1F43)));
+[v _ANSELBbits `VS451 ~T0 @X0 0 e@8003 ]
 "5990
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 5990: extern volatile unsigned char PPSLOCK __attribute__((address(0x1E8F)));
 [v _PPSLOCK `Vuc ~T0 @X0 0 e@7823 ]
@@ -74,38 +107,27 @@ Version 4.0 HI-TECH Software Intermediate Code
 "6733
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 6733: extern volatile unsigned char RXPPS __attribute__((address(0x1ECB)));
 [v _RXPPS `Vuc ~T0 @X0 0 e@7883 ]
-"7862
-[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 7862: extern volatile unsigned char RC4PPS __attribute__((address(0x1F24)));
-[v _RC4PPS `Vuc ~T0 @X0 0 e@7972 ]
+"7456
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 7456: extern volatile unsigned char RB5PPS __attribute__((address(0x1F1D)));
+[v _RB5PPS `Vuc ~T0 @X0 0 e@7965 ]
 "6526
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 6526: extern volatile unsigned char SSP1CLKPPS __attribute__((address(0x1EC5)));
 [v _SSP1CLKPPS `Vuc ~T0 @X0 0 e@7877 ]
 "6592
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 6592: extern volatile unsigned char SSP1DATPPS __attribute__((address(0x1EC6)));
 [v _SSP1DATPPS `Vuc ~T0 @X0 0 e@7878 ]
+"7398
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 7398: extern volatile unsigned char RB4PPS __attribute__((address(0x1F1C)));
+[v _RB4PPS `Vuc ~T0 @X0 0 e@7964 ]
 "7746
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 7746: extern volatile unsigned char RC2PPS __attribute__((address(0x1F22)));
 [v _RC2PPS `Vuc ~T0 @X0 0 e@7970 ]
-"7688
-[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 7688: extern volatile unsigned char RC1PPS __attribute__((address(0x1F21)));
-[v _RC1PPS `Vuc ~T0 @X0 0 e@7969 ]
-"8859
-[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8859:     struct {
-[s S470 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
-[n S470 . WPUC0 WPUC1 WPUC2 WPUC3 WPUC4 WPUC5 WPUC6 WPUC7 ]
-"8858
-[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8858: typedef union {
-[u S469 `S470 1 ]
-[n S469 . . ]
-"8870
-[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 8870: extern volatile WPUCbits_t WPUCbits __attribute__((address(0x1F4F)));
-[v _WPUCbits `VS469 ~T0 @X0 0 e@8015 ]
 [p mainexit ]
 "6 ./uart.h
 [; ;./uart.h: 6: void UART_Init(uint32_t baud);
 [v _UART_Init `(v ~T0 @X0 0 ef1`ul ]
-"16 ./adc.h
-[; ;./adc.h: 16: void ADC_Init(void);
+"20 ./adc.h
+[; ;./adc.h: 20: void ADC_Init(void);
 [v _ADC_Init `(v ~T0 @X0 0 ef ]
 "9 ./timer_1ms.h
 [; ;./timer_1ms.h: 9: void Timer0_1ms_Init(void);
@@ -113,8 +135,8 @@ Version 4.0 HI-TECH Software Intermediate Code
 "7 ./pwm.h
 [; ;./pwm.h: 7: void PWM_Init(void);
 [v _PWM_Init `(v ~T0 @X0 0 ef ]
-"22 ./i2c1.h
-[; ;./i2c1.h: 22: void I2C1_Init(void);
+"21 ./i2c1.h
+[; ;./i2c1.h: 21: void I2C1_Init(void);
 [v _I2C1_Init `(v ~T0 @X0 0 ef ]
 "11 ./display.h
 [; ;./display.h: 11: void display_init(void);
@@ -122,15 +144,18 @@ Version 4.0 HI-TECH Software Intermediate Code
 "19
 [; ;./display.h: 19: _Bool display_backlight(_Bool on);
 [v _display_backlight `(a ~T0 @X0 0 ef1`a ]
-"17 ./adc.h
-[; ;./adc.h: 17: uint16_t ADC_Read(uint8_t channel);
+"26
+[; ;./display.h: 26: _Bool display_update(uint16_t iron_temp,
+[v _display_update `(a ~T0 @X0 0 ef3`us`us`uc ]
+"21 ./adc.h
+[; ;./adc.h: 21: uint16_t ADC_Read(uint8_t channel);
 [v _ADC_Read `(us ~T0 @X0 0 ef1`uc ]
 "13 ./pid.h
 [; ;./pid.h: 13: void tempSit(uint16_t tempNa);
 [v _tempSit `(v ~T0 @X0 0 ef1`us ]
-"21 ./display.h
-[; ;./display.h: 21: _Bool display_write_number(uint16_t value);
-[v _display_write_number `(a ~T0 @X0 0 ef1`us ]
+"24 ./display.h
+[; ;./display.h: 24: _Bool display_iron_temp(uint16_t iron_temp, _Bool show_setpoint);
+[v _display_iron_temp `(a ~T0 @X0 0 ef2`us`a ]
 "7 ./header.h
 [p x FEXTOSC  =  OFF     ]
 "8
@@ -717,118 +742,148 @@ Version 4.0 HI-TECH Software Intermediate Code
 "9570
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 9570: __asm("TOSH equ 01FEFh");
 [; <" TOSH equ 01FEFh ;# ">
-"21 ./pin_deffiine.h
-[; ;./pin_deffiine.h: 21: void pins(void)
+"32 ./pin_deffiine.h
+[; ;./pin_deffiine.h: 32: void pins(void)
 [v _pins `(v ~T0 @X0 1 ef ]
-"22
-[; ;./pin_deffiine.h: 22: {
+"33
+[; ;./pin_deffiine.h: 33: {
 {
 [e :U _pins ]
 [f ]
-"26
-[; ;./pin_deffiine.h: 26:     TRISAbits.TRISA5 = 1;
-[e = . . _TRISAbits 0 5 -> -> 1 `i `uc ]
-"27
-[; ;./pin_deffiine.h: 27:     TRISAbits.TRISA4 = 1;
-[e = . . _TRISAbits 0 4 -> -> 1 `i `uc ]
-"29
-[; ;./pin_deffiine.h: 29:     TRISCbits.TRISC4 = 0;
-[e = . . _TRISCbits 0 4 -> -> 0 `i `uc ]
-"30
-[; ;./pin_deffiine.h: 30:     TRISCbits.TRISC5 = 1;
-[e = . . _TRISCbits 0 5 -> -> 1 `i `uc ]
-"32
-[; ;./pin_deffiine.h: 32:     TRISCbits.TRISC0 = 0;
-[e = . . _TRISCbits 0 0 -> -> 0 `i `uc ]
-"33
-[; ;./pin_deffiine.h: 33:     TRISAbits.TRISA2 = 1;
-[e = . . _TRISAbits 0 2 -> -> 1 `i `uc ]
+"35
+[; ;./pin_deffiine.h: 35:     LATAbits.LATA5 = 0;
+[e = . . _LATAbits 0 5 -> -> 0 `i `uc ]
 "36
-[; ;./pin_deffiine.h: 36:     LATCbits.LATC3 = 0;
-[e = . . _LATCbits 0 3 -> -> 0 `i `uc ]
+[; ;./pin_deffiine.h: 36:     LATBbits.LATB5 = 0;
+[e = . . _LATBbits 0 2 -> -> 0 `i `uc ]
 "37
-[; ;./pin_deffiine.h: 37:     TRISCbits.TRISC3 = 0;
-[e = . . _TRISCbits 0 3 -> -> 0 `i `uc ]
+[; ;./pin_deffiine.h: 37:     LATBbits.LATB6 = 0;
+[e = . . _LATBbits 0 3 -> -> 0 `i `uc ]
+"40
+[; ;./pin_deffiine.h: 40:     TRISAbits.TRISA5 = 0;
+[e = . . _TRISAbits 0 5 -> -> 0 `i `uc ]
+"41
+[; ;./pin_deffiine.h: 41:     TRISAbits.TRISA4 = 1;
+[e = . . _TRISAbits 0 4 -> -> 1 `i `uc ]
+"42
+[; ;./pin_deffiine.h: 42:     TRISCbits.TRISC5 = 1;
+[e = . . _TRISCbits 0 5 -> -> 1 `i `uc ]
+"43
+[; ;./pin_deffiine.h: 43:     TRISCbits.TRISC4 = 1;
+[e = . . _TRISCbits 0 4 -> -> 1 `i `uc ]
 "44
-[; ;./pin_deffiine.h: 44:     ANSELAbits.ANSA5 = 1;
-[e = . . _ANSELAbits 0 5 -> -> 1 `i `uc ]
+[; ;./pin_deffiine.h: 44:     TRISCbits.TRISC3 = 1;
+[e = . . _TRISCbits 0 3 -> -> 1 `i `uc ]
 "45
-[; ;./pin_deffiine.h: 45:     ANSELAbits.ANSA4 = 1;
-[e = . . _ANSELAbits 0 4 -> -> 1 `i `uc ]
+[; ;./pin_deffiine.h: 45:     TRISCbits.TRISC6 = 1;
+[e = . . _TRISCbits 0 6 -> -> 1 `i `uc ]
 "46
-[; ;./pin_deffiine.h: 46:     ANSELAbits.ANSA2 = 0;
-[e = . . _ANSELAbits 0 2 -> -> 0 `i `uc ]
+[; ;./pin_deffiine.h: 46:     TRISCbits.TRISC7 = 1;
+[e = . . _TRISCbits 0 7 -> -> 1 `i `uc ]
+"47
+[; ;./pin_deffiine.h: 47:     TRISBbits.TRISB6 = 0;
+[e = . . _TRISBbits 0 3 -> -> 0 `i `uc ]
 "48
-[; ;./pin_deffiine.h: 48:     ANSELCbits.ANSC5 = 1;
-[e = . . _ANSELCbits 0 5 -> -> 1 `i `uc ]
+[; ;./pin_deffiine.h: 48:     TRISBbits.TRISB5 = 0;
+[e = . . _TRISBbits 0 2 -> -> 0 `i `uc ]
 "49
-[; ;./pin_deffiine.h: 49:     ANSELCbits.ANSC4 = 0;
-[e = . . _ANSELCbits 0 4 -> -> 0 `i `uc ]
+[; ;./pin_deffiine.h: 49:     TRISBbits.TRISB4 = 1;
+[e = . . _TRISBbits 0 1 -> -> 1 `i `uc ]
 "50
-[; ;./pin_deffiine.h: 50:     ANSELCbits.ANSC3 = 0;
-[e = . . _ANSELCbits 0 3 -> -> 0 `i `uc ]
-"51
-[; ;./pin_deffiine.h: 51:     ANSELCbits.ANSC0 = 0;
-[e = . . _ANSELCbits 0 0 -> -> 0 `i `uc ]
-"52
-[; ;./pin_deffiine.h: 52:     ANSELCbits.ANSC2 = 0;
-[e = . . _ANSELCbits 0 2 -> -> 0 `i `uc ]
-"53
-[; ;./pin_deffiine.h: 53:     ANSELCbits.ANSC1 = 0;
-[e = . . _ANSELCbits 0 1 -> -> 0 `i `uc ]
-"60
-[; ;./pin_deffiine.h: 60:     PPSLOCK = 0x55;
-[e = _PPSLOCK -> -> 85 `i `uc ]
-"61
-[; ;./pin_deffiine.h: 61:     PPSLOCK = 0xAA;
-[e = _PPSLOCK -> -> 170 `i `uc ]
-"62
-[; ;./pin_deffiine.h: 62:     PPSLOCKbits.PPSLOCKED = 0;
-[e = . . _PPSLOCKbits 0 0 -> -> 0 `i `uc ]
-"70
-[; ;./pin_deffiine.h: 70:     RC0PPS = 0x05;
-[e = _RC0PPS -> -> 5 `i `uc ]
-"73
-[; ;./pin_deffiine.h: 73:     RXPPS = 0x02;
-[e = _RXPPS -> -> 2 `i `uc ]
-"77
-[; ;./pin_deffiine.h: 77: RC4PPS = 0x03;
-[e = _RC4PPS -> -> 3 `i `uc ]
-"84
-[; ;./pin_deffiine.h: 84:     TRISCbits.TRISC2 = 1;
+[; ;./pin_deffiine.h: 50:     TRISCbits.TRISC2 = 1;
 [e = . . _TRISCbits 0 2 -> -> 1 `i `uc ]
-"85
-[; ;./pin_deffiine.h: 85:     TRISCbits.TRISC1 = 1;
+"51
+[; ;./pin_deffiine.h: 51:     TRISCbits.TRISC1 = 1;
 [e = . . _TRISCbits 0 1 -> -> 1 `i `uc ]
-"88
-[; ;./pin_deffiine.h: 88:     SSP1CLKPPS = 0x12;
-[e = _SSP1CLKPPS -> -> 18 `i `uc ]
-"89
-[; ;./pin_deffiine.h: 89:     SSP1DATPPS = 0x11;
-[e = _SSP1DATPPS -> -> 17 `i `uc ]
-"92
-[; ;./pin_deffiine.h: 92:     RC2PPS = 0x07;
-[e = _RC2PPS -> -> 7 `i `uc ]
-"93
-[; ;./pin_deffiine.h: 93:     RC1PPS = 0x08;
-[e = _RC1PPS -> -> 8 `i `uc ]
-"97
-[; ;./pin_deffiine.h: 97: WPUCbits.WPUC2 = 1;
-[e = . . _WPUCbits 0 2 -> -> 1 `i `uc ]
-"98
-[; ;./pin_deffiine.h: 98: WPUCbits.WPUC1 = 1;
-[e = . . _WPUCbits 0 1 -> -> 1 `i `uc ]
-"103
-[; ;./pin_deffiine.h: 103:     PPSLOCK = 0x55;
+"52
+[; ;./pin_deffiine.h: 52:     TRISCbits.TRISC0 = 0;
+[e = . . _TRISCbits 0 0 -> -> 0 `i `uc ]
+"53
+[; ;./pin_deffiine.h: 53:     TRISAbits.TRISA2 = 1;
+[e = . . _TRISAbits 0 2 -> -> 1 `i `uc ]
+"56
+[; ;./pin_deffiine.h: 56:     ANSELAbits.ANSA4 = 1;
+[e = . . _ANSELAbits 0 4 -> -> 1 `i `uc ]
+"57
+[; ;./pin_deffiine.h: 57:     ANSELCbits.ANSC4 = 1;
+[e = . . _ANSELCbits 0 4 -> -> 1 `i `uc ]
+"58
+[; ;./pin_deffiine.h: 58:     ANSELCbits.ANSC5 = 1;
+[e = . . _ANSELCbits 0 5 -> -> 1 `i `uc ]
+"61
+[; ;./pin_deffiine.h: 61:     ANSELAbits.ANSA5 = 0;
+[e = . . _ANSELAbits 0 5 -> -> 0 `i `uc ]
+"62
+[; ;./pin_deffiine.h: 62:     ANSELAbits.ANSA2 = 0;
+[e = . . _ANSELAbits 0 2 -> -> 0 `i `uc ]
+"63
+[; ;./pin_deffiine.h: 63:     ANSELBbits.ANSB4 = 0;
+[e = . . _ANSELBbits 0 1 -> -> 0 `i `uc ]
+"64
+[; ;./pin_deffiine.h: 64:     ANSELBbits.ANSB5 = 0;
+[e = . . _ANSELBbits 0 2 -> -> 0 `i `uc ]
+"65
+[; ;./pin_deffiine.h: 65:     ANSELBbits.ANSB6 = 0;
+[e = . . _ANSELBbits 0 3 -> -> 0 `i `uc ]
+"66
+[; ;./pin_deffiine.h: 66:     ANSELCbits.ANSC0 = 0;
+[e = . . _ANSELCbits 0 0 -> -> 0 `i `uc ]
+"67
+[; ;./pin_deffiine.h: 67:     ANSELCbits.ANSC1 = 0;
+[e = . . _ANSELCbits 0 1 -> -> 0 `i `uc ]
+"68
+[; ;./pin_deffiine.h: 68:     ANSELCbits.ANSC2 = 0;
+[e = . . _ANSELCbits 0 2 -> -> 0 `i `uc ]
+"69
+[; ;./pin_deffiine.h: 69:     ANSELCbits.ANSC3 = 0;
+[e = . . _ANSELCbits 0 3 -> -> 0 `i `uc ]
+"70
+[; ;./pin_deffiine.h: 70:     ANSELCbits.ANSC6 = 0;
+[e = . . _ANSELCbits 0 6 -> -> 0 `i `uc ]
+"71
+[; ;./pin_deffiine.h: 71:     ANSELCbits.ANSC7 = 0;
+[e = . . _ANSELCbits 0 7 -> -> 0 `i `uc ]
+"74
+[; ;./pin_deffiine.h: 74:     PPSLOCK = 0x55;
 [e = _PPSLOCK -> -> 85 `i `uc ]
-"104
-[; ;./pin_deffiine.h: 104:     PPSLOCK = 0xAA;
+"75
+[; ;./pin_deffiine.h: 75:     PPSLOCK = 0xAA;
 [e = _PPSLOCK -> -> 170 `i `uc ]
-"105
-[; ;./pin_deffiine.h: 105:     PPSLOCKbits.PPSLOCKED = 1;
+"76
+[; ;./pin_deffiine.h: 76:     PPSLOCKbits.PPSLOCKED = 0;
+[e = . . _PPSLOCKbits 0 0 -> -> 0 `i `uc ]
+"79
+[; ;./pin_deffiine.h: 79:     RC0PPS = 0x05;
+[e = _RC0PPS -> -> 5 `i `uc ]
+"80
+[; ;./pin_deffiine.h: 80:     RXPPS = 0x02;
+[e = _RXPPS -> -> 2 `i `uc ]
+"83
+[; ;./pin_deffiine.h: 83:     RB5PPS = 0x03;
+[e = _RB5PPS -> -> 3 `i `uc ]
+"87
+[; ;./pin_deffiine.h: 87:     SSP1CLKPPS = 0x0C;
+[e = _SSP1CLKPPS -> -> 12 `i `uc ]
+"88
+[; ;./pin_deffiine.h: 88:     SSP1DATPPS = 0x12;
+[e = _SSP1DATPPS -> -> 18 `i `uc ]
+"91
+[; ;./pin_deffiine.h: 91:     RB4PPS = 0x07;
+[e = _RB4PPS -> -> 7 `i `uc ]
+"92
+[; ;./pin_deffiine.h: 92:     RC2PPS = 0x08;
+[e = _RC2PPS -> -> 8 `i `uc ]
+"94
+[; ;./pin_deffiine.h: 94:     PPSLOCK = 0x55;
+[e = _PPSLOCK -> -> 85 `i `uc ]
+"95
+[; ;./pin_deffiine.h: 95:     PPSLOCK = 0xAA;
+[e = _PPSLOCK -> -> 170 `i `uc ]
+"96
+[; ;./pin_deffiine.h: 96:     PPSLOCKbits.PPSLOCKED = 1;
 [e = . . _PPSLOCKbits 0 0 -> -> 1 `i `uc ]
-"106
-[; ;./pin_deffiine.h: 106: }
+"97
+[; ;./pin_deffiine.h: 97: }
 [e :UE 507 ]
 }
 "8 ./pid.h
@@ -920,223 +975,218 @@ Version 4.0 HI-TECH Software Intermediate Code
 "47
 [; ;main.c: 47:     display_backlight(1);
 [e ( _display_backlight (1 -> -> 1 `i `a ]
-"52
-[; ;main.c: 52:     uint16_t srt_temp =
+"48
+[; ;main.c: 48:     display_update(0u, 0u, 0u);
+[e ( _display_update (3 , , -> -> 0 `ui `us -> -> 0 `ui `us -> -> 0 `ui `uc ]
+"53
+[; ;main.c: 53:     uint16_t srt_temp =
 [v _srt_temp `us ~T0 @X0 1 a ]
-[e = _srt_temp -> / * -> + / * -> ( _ADC_Read (1 -> -> 4 `i `uc `ui -> 35 `ui -> 45 `ui -> 200 `ui `ul -> 351 `ul -> 553 `ul `us ]
-"55
-[; ;main.c: 55:     uint16_t oldsrt_temp = srt_temp;
+[e = _srt_temp -> / * -> + / * -> ( _ADC_Read (1 -> -> 4 `ui `uc `ui -> 35 `ui -> 45 `ui -> 200 `ui `ul -> 351 `ul -> 553 `ul `us ]
+"56
+[; ;main.c: 56:     uint16_t oldsrt_temp = srt_temp;
 [v _oldsrt_temp `us ~T0 @X0 1 a ]
 [e = _oldsrt_temp _srt_temp ]
-"57
-[; ;main.c: 57:     int32_t dtt = 0;
+"58
+[; ;main.c: 58:     int32_t dtt = 0;
 [v _dtt `l ~T0 @X0 1 a ]
 [e = _dtt -> -> 0 `i `l ]
-"62
-[; ;main.c: 62:     while (1)
-[e :U 510 ]
 "63
-[; ;main.c: 63:     {
+[; ;main.c: 63:     while (1)
+[e :U 510 ]
+"64
+[; ;main.c: 64:     {
 {
-"69
-[; ;main.c: 69:         srt_temp =
-[e = _srt_temp -> / * -> + / * -> ( _ADC_Read (1 -> -> 4 `i `uc `ui -> 35 `ui -> 45 `ui -> 200 `ui `ul -> 351 `ul -> 553 `ul `us ]
-"77
-[; ;main.c: 77:         if (pid_en)
-[e $ ! != -> _pid_en `i -> 0 `i 512  ]
+"70
+[; ;main.c: 70:         srt_temp =
+[e = _srt_temp -> / * -> + / * -> ( _ADC_Read (1 -> -> 4 `ui `uc `ui -> 35 `ui -> 45 `ui -> 200 `ui `ul -> 351 `ul -> 553 `ul `us ]
 "78
-[; ;main.c: 78:         {
-{
+[; ;main.c: 78:         if (pid_en)
+[e $ ! != -> _pid_en `i -> 0 `i 512  ]
 "79
-[; ;main.c: 79:             uint32_t sum = 0;
+[; ;main.c: 79:         {
+{
+"80
+[; ;main.c: 80:             uint32_t sum = 0;
 [v _sum `ul ~T0 @X0 1 a ]
 [e = _sum -> -> -> 0 `i `l `ul ]
-"84
-[; ;main.c: 84:             for (uint8_t p = 0; p < 50; p++)
+"85
+[; ;main.c: 85:             for (uint8_t p = 0; p < 50; p++)
 {
 [v _p `uc ~T0 @X0 1 a ]
 [e = _p -> -> 0 `i `uc ]
 [e $ < -> _p `i -> 50 `i 513  ]
 [e $U 514  ]
 [e :U 513 ]
-"85
-[; ;main.c: 85:             {
-{
 "86
-[; ;main.c: 86:                 sum += avr_t[p];
-[e =+ _sum -> *U + &U _avr_t * -> _p `ux -> -> # *U &U _avr_t `ui `ux `ul ]
+[; ;main.c: 86:             {
+{
 "87
-[; ;main.c: 87:             }
+[; ;main.c: 87:                 sum += avr_t[p];
+[e =+ _sum -> *U + &U _avr_t * -> _p `ux -> -> # *U &U _avr_t `ui `ux `ul ]
+"88
+[; ;main.c: 88:             }
 }
 [e ++ _p -> -> 1 `i `uc ]
 [e $ < -> _p `i -> 50 `i 513  ]
 [e :U 514 ]
 }
-"92
-[; ;main.c: 92:             temp_avg =
+"93
+[; ;main.c: 93:             temp_avg =
 [e = _temp_avg -> / _sum -> -> -> 50 `i `l `ul `us ]
-"98
-[; ;main.c: 98:             tempSit(temp_avg);
+"99
+[; ;main.c: 99:             tempSit(temp_avg);
 [e ( _tempSit (1 _temp_avg ]
-"103
-[; ;main.c: 103:             pid_en = 0;
+"104
+[; ;main.c: 104:             pid_en = 0;
 [e = _pid_en -> -> 0 `i `uc ]
-"108
-[; ;main.c: 108:             uint16_t temp_avg_c =
+"109
+[; ;main.c: 109:             uint16_t temp_avg_c =
 [v _temp_avg_c `us ~T0 @X0 1 a ]
 [e = _temp_avg_c -> / * -> _temp_avg `ul -> 351 `ul -> 553 `ul `us ]
-"114
-[; ;main.c: 114:             if (!SW_Dp)
-[e $ ! ! != -> _SW_Dp `i -> 0 `i 516  ]
 "115
-[; ;main.c: 115:             {
-{
-"118
-[; ;main.c: 118:                 display_write_number(temp_avg_c);
-[e ( _display_write_number (1 _temp_avg_c ]
-"119
-[; ;main.c: 119:             }
-}
-[e $U 517  ]
-"120
-[; ;main.c: 120:             else
-[e :U 516 ]
+[; ;main.c: 115:             uint16_t fan_adc = ADC_Read(21u);
+[v _fan_adc `us ~T0 @X0 1 a ]
+[e = _fan_adc ( _ADC_Read (1 -> -> 21 `ui `uc ]
+"116
+[; ;main.c: 116:             uint8_t fan_percent =
+[v _fan_percent `uc ~T0 @X0 1 a ]
+[e = _fan_percent -> / * -> _fan_adc `ul -> 100 `ul -> 1023 `ul `uc ]
 "121
-[; ;main.c: 121:             {
-{
-"124
-[; ;main.c: 124:                 display_write_number(srt_temp+8000);
-[e ( _display_write_number (1 -> + -> _srt_temp `ui -> -> 8000 `i `ui `us ]
+[; ;main.c: 121:             uint16_t iron_display_temp = SW_Dp ? srt_temp : temp_avg_c;
+[v _iron_display_temp `us ~T0 @X0 1 a ]
+[e = _iron_display_temp -> ? != -> _SW_Dp `i -> 0 `i : -> _srt_temp `ui -> _temp_avg_c `ui `us ]
 "125
-[; ;main.c: 125:             }
-}
-[e :U 517 ]
+[; ;main.c: 125:             display_update(iron_display_temp, 0u, fan_percent);
+[e ( _display_update (3 , , _iron_display_temp -> -> 0 `ui `us _fan_percent ]
 "126
-[; ;main.c: 126:         }
+[; ;main.c: 126:             display_iron_temp(iron_display_temp, (SW_Dp != 0u));
+[e ( _display_iron_temp (2 , _iron_display_temp -> -> != -> _SW_Dp `ui -> 0 `ui `i `a ]
+"127
+[; ;main.c: 127:         }
 }
 [e :U 512 ]
-"133
-[; ;main.c: 133:         if (tick_1ms)
-[e $ ! != -> _tick_1ms `i -> 0 `i 518  ]
 "134
-[; ;main.c: 134:         {
-{
+[; ;main.c: 134:         if (tick_1ms)
+[e $ ! != -> _tick_1ms `i -> 0 `i 516  ]
 "135
-[; ;main.c: 135:             tick_1ms = 0;
+[; ;main.c: 135:         {
+{
+"136
+[; ;main.c: 136:             tick_1ms = 0;
 [e = _tick_1ms -> -> 0 `i `uc ]
-"142
-[; ;main.c: 142:             avr_t[ADC_Read_i] =
-[e = *U + &U _avr_t * -> _ADC_Read_i `ux -> -> # *U &U _avr_t `ui `ux ( _ADC_Read (1 -> -> 5 `i `uc ]
-"146
-[; ;main.c: 146:             ADC_Read_i++;
+"143
+[; ;main.c: 143:             avr_t[ADC_Read_i] =
+[e = *U + &U _avr_t * -> _ADC_Read_i `ux -> -> # *U &U _avr_t `ui `ux ( _ADC_Read (1 -> -> 20 `ui `uc ]
+"147
+[; ;main.c: 147:             ADC_Read_i++;
 [e ++ _ADC_Read_i -> -> 1 `i `uc ]
-"151
-[; ;main.c: 151:             if (ADC_Read_i >= 50)
-[e $ ! >= -> _ADC_Read_i `i -> 50 `i 519  ]
 "152
-[; ;main.c: 152:             {
-{
+[; ;main.c: 152:             if (ADC_Read_i >= 50)
+[e $ ! >= -> _ADC_Read_i `i -> 50 `i 517  ]
 "153
-[; ;main.c: 153:                 ADC_Read_i = 0;
-[e = _ADC_Read_i -> -> 0 `i `uc ]
+[; ;main.c: 153:             {
+{
 "154
-[; ;main.c: 154:             }
+[; ;main.c: 154:                 ADC_Read_i = 0;
+[e = _ADC_Read_i -> -> 0 `i `uc ]
+"155
+[; ;main.c: 155:             }
 }
-[e :U 519 ]
-"161
-[; ;main.c: 161:             tick_pid++;
+[e :U 517 ]
+"162
+[; ;main.c: 162:             tick_pid++;
 [e ++ _tick_pid -> -> 1 `i `us ]
-"164
-[; ;main.c: 164:             if (tick_pid >= 200)
-[e $ ! >= -> _tick_pid `ui -> -> 200 `i `ui 520  ]
 "165
-[; ;main.c: 165:             {
-{
+[; ;main.c: 165:             if (tick_pid >= 200)
+[e $ ! >= -> _tick_pid `ui -> -> 200 `i `ui 518  ]
 "166
-[; ;main.c: 166:                 tick_pid = 0;
+[; ;main.c: 166:             {
+{
+"167
+[; ;main.c: 167:                 tick_pid = 0;
 [e = _tick_pid -> -> 0 `i `us ]
-"168
-[; ;main.c: 168:                 pid_en = 1;
-[e = _pid_en -> -> 1 `i `uc ]
 "169
-[; ;main.c: 169:             }
-}
-[e :U 520 ]
-"176
-[; ;main.c: 176:             if (SW_Dp)
-[e $ ! != -> _SW_Dp `i -> 0 `i 521  ]
-"177
-[; ;main.c: 177:             {
-{
-"178
-[; ;main.c: 178:                 tick_1s++;
-[e ++ _tick_1s -> -> 1 `i `us ]
-"181
-[; ;main.c: 181:                 if (tick_1s >= 3000)
-[e $ ! >= -> _tick_1s `ui -> -> 3000 `i `ui 522  ]
-"182
-[; ;main.c: 182:                 {
-{
-"183
-[; ;main.c: 183:                     tick_1s = 0;
-[e = _tick_1s -> -> 0 `i `us ]
-"185
-[; ;main.c: 185:                     SW_Dp = 0;
-[e = _SW_Dp -> -> 0 `i `uc ]
-"186
-[; ;main.c: 186:                 }
-}
-[e :U 522 ]
-"187
-[; ;main.c: 187:             }
-}
-[e :U 521 ]
-"194
-[; ;main.c: 194:             dtt =
-[e = _dtt - -> _srt_temp `l -> _oldsrt_temp `l ]
-"201
-[; ;main.c: 201:             if (dtt < 0)
-[e $ ! < _dtt -> -> 0 `i `l 523  ]
-"202
-[; ;main.c: 202:             {
-{
-"203
-[; ;main.c: 203:                 dtt = -dtt;
-[e = _dtt -U _dtt ]
-"204
-[; ;main.c: 204:             }
-}
-[e :U 523 ]
-"211
-[; ;main.c: 211:             if (dtt > 10)
-[e $ ! > _dtt -> -> 10 `i `l 524  ]
-"212
-[; ;main.c: 212:             {
-{
-"213
-[; ;main.c: 213:                 oldsrt_temp = srt_temp;
-[e = _oldsrt_temp _srt_temp ]
-"215
-[; ;main.c: 215:                 SW_Dp = 1;
-[e = _SW_Dp -> -> 1 `i `uc ]
-"217
-[; ;main.c: 217:                 tick_1s = 0;
-[e = _tick_1s -> -> 0 `i `us ]
-"218
-[; ;main.c: 218:             }
-}
-[e :U 524 ]
-"219
-[; ;main.c: 219:         }
+[; ;main.c: 169:                 pid_en = 1;
+[e = _pid_en -> -> 1 `i `uc ]
+"170
+[; ;main.c: 170:             }
 }
 [e :U 518 ]
+"177
+[; ;main.c: 177:             if (SW_Dp)
+[e $ ! != -> _SW_Dp `i -> 0 `i 519  ]
+"178
+[; ;main.c: 178:             {
+{
+"179
+[; ;main.c: 179:                 tick_1s++;
+[e ++ _tick_1s -> -> 1 `i `us ]
+"182
+[; ;main.c: 182:                 if (tick_1s >= 3000)
+[e $ ! >= -> _tick_1s `ui -> -> 3000 `i `ui 520  ]
+"183
+[; ;main.c: 183:                 {
+{
+"184
+[; ;main.c: 184:                     tick_1s = 0;
+[e = _tick_1s -> -> 0 `i `us ]
+"186
+[; ;main.c: 186:                     SW_Dp = 0;
+[e = _SW_Dp -> -> 0 `i `uc ]
+"187
+[; ;main.c: 187:                 }
+}
+[e :U 520 ]
+"188
+[; ;main.c: 188:             }
+}
+[e :U 519 ]
+"195
+[; ;main.c: 195:             dtt =
+[e = _dtt - -> _srt_temp `l -> _oldsrt_temp `l ]
+"202
+[; ;main.c: 202:             if (dtt < 0)
+[e $ ! < _dtt -> -> 0 `i `l 521  ]
+"203
+[; ;main.c: 203:             {
+{
+"204
+[; ;main.c: 204:                 dtt = -dtt;
+[e = _dtt -U _dtt ]
+"205
+[; ;main.c: 205:             }
+}
+[e :U 521 ]
+"212
+[; ;main.c: 212:             if (dtt > 10)
+[e $ ! > _dtt -> -> 10 `i `l 522  ]
+"213
+[; ;main.c: 213:             {
+{
+"214
+[; ;main.c: 214:                 oldsrt_temp = srt_temp;
+[e = _oldsrt_temp _srt_temp ]
+"216
+[; ;main.c: 216:                 SW_Dp = 1;
+[e = _SW_Dp -> -> 1 `i `uc ]
+"218
+[; ;main.c: 218:                 tick_1s = 0;
+[e = _tick_1s -> -> 0 `i `us ]
+"219
+[; ;main.c: 219:             }
+}
+[e :U 522 ]
 "220
-[; ;main.c: 220:     }
+[; ;main.c: 220:         }
+}
+[e :U 516 ]
+"221
+[; ;main.c: 221:     }
 }
 [e :U 509 ]
 [e $U 510  ]
 [e :U 511 ]
-"221
-[; ;main.c: 221: }
+"222
+[; ;main.c: 222: }
 [e :UE 508 ]
 }

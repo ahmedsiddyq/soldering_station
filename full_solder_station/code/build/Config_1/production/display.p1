@@ -1,10 +1,10 @@
 Version 4.0 HI-TECH Software Intermediate Code
-"29 ./i2c1.h
-[; ;./i2c1.h: 29: _Bool I2C1_WriteByte(uint8_t addr7, uint8_t data);
+"28 ./i2c1.h
+[; ;./i2c1.h: 28: _Bool I2C1_WriteByte(uint8_t addr7, uint8_t data);
 [v _I2C1_WriteByte `(a ~T0 @X0 0 ef2`uc`uc ]
-[v F213 `(v ~T0 @X0 1 tf1`ul ]
+[v F216 `(v ~T0 @X0 1 tf1`ul ]
 "12 D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\builtins.h
-[v __delay `JF213 ~T0 @X0 0 e ]
+[v __delay `JF216 ~T0 @X0 0 e ]
 [p i __delay ]
 "111 D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 111: __asm("INDF0 equ 00h");
@@ -1080,86 +1080,128 @@ Version 4.0 HI-TECH Software Intermediate Code
 [e :UE 535 ]
 }
 "224
-[; ;display.c: 224: _Bool display_update(uint16_t iron_temp,
-[v _display_update `(a ~T0 @X0 1 ef3`us`us`uc ]
-"227
-[; ;display.c: 227: {
-{
-[e :U _display_update ]
-"224
-[; ;display.c: 224: _Bool display_update(uint16_t iron_temp,
-[v _iron_temp `us ~T0 @X0 1 r1 ]
+[; ;display.c: 224: _Bool display_iron_temp(uint16_t iron_temp, _Bool show_setpoint)
+[v _display_iron_temp `(a ~T0 @X0 1 ef2`us`a ]
 "225
-[; ;display.c: 225:                     uint16_t air_temp,
-[v _air_temp `us ~T0 @X0 1 r2 ]
-"226
-[; ;display.c: 226:                     uint8_t fan_speed)
-[v _fan_speed `uc ~T0 @X0 1 r3 ]
-"227
-[; ;display.c: 227: {
+[; ;display.c: 225: {
+{
+[e :U _display_iron_temp ]
+"224
+[; ;display.c: 224: _Bool display_iron_temp(uint16_t iron_temp, _Bool show_setpoint)
+[v _iron_temp `us ~T0 @X0 1 r1 ]
+[v _show_setpoint `a ~T0 @X0 1 r2 ]
+"225
+[; ;display.c: 225: {
 [f ]
-"228
-[; ;display.c: 228:     _Bool ok = 1;
+"226
+[; ;display.c: 226:     _Bool ok = 1;
 [v _ok `a ~T0 @X0 1 a ]
 [e = _ok -> -> 1 `i `a ]
-"230
-[; ;display.c: 230:     if (iron_temp > 999u)
+"228
+[; ;display.c: 228:     if (iron_temp > 999u)
 [e $ ! > -> _iron_temp `ui -> 999 `ui 544  ]
-"231
-[; ;display.c: 231:         iron_temp = 999u;
+"229
+[; ;display.c: 229:         iron_temp = 999u;
 [e = _iron_temp -> -> 999 `ui `us ]
 [e :U 544 ]
-"233
-[; ;display.c: 233:     if (air_temp > 999u)
-[e $ ! > -> _air_temp `ui -> 999 `ui 545  ]
-"234
-[; ;display.c: 234:         air_temp = 999u;
-[e = _air_temp -> -> 999 `ui `us ]
-[e :U 545 ]
-"236
-[; ;display.c: 236:     if (fan_speed > 100u)
-[e $ ! > -> _fan_speed `ui -> 100 `ui 546  ]
-"237
-[; ;display.c: 237:         fan_speed = 100u;
-[e = _fan_speed -> -> 100 `ui `uc ]
-[e :U 546 ]
-"240
-[; ;display.c: 240:     ok = display_set_cursor(0, 0) && ok;
-[e = _ok -> -> && != -> ( _display_set_cursor (2 , -> -> 0 `i `uc -> -> 0 `i `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"241
-[; ;display.c: 241:     ok = display_write_string("IRON:") && ok;
-[e = _ok -> -> && != -> ( _display_write_string (1 :s 2C `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"242
-[; ;display.c: 242:     ok = display_write_number3(iron_temp) && ok;
+"231
+[; ;display.c: 231:     ok = display_set_cursor(5, 0) && ok;
+[e = _ok -> -> && != -> ( _display_set_cursor (2 , -> -> 5 `i `uc -> -> 0 `i `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
+"232
+[; ;display.c: 232:     ok = display_write_number3(iron_temp) && ok;
 [e = _ok -> -> && != -> ( _display_write_number3 (1 _iron_temp `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"244
-[; ;display.c: 244:     ok = display_set_cursor(9, 0) && ok;
-[e = _ok -> -> && != -> ( _display_set_cursor (2 , -> -> 9 `i `uc -> -> 0 `i `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"245
-[; ;display.c: 245:     ok = display_write_string("AIR:") && ok;
-[e = _ok -> -> && != -> ( _display_write_string (1 :s 4C `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"246
-[; ;display.c: 246:     ok = display_write_number3(air_temp) && ok;
-[e = _ok -> -> && != -> ( _display_write_number3 (1 _air_temp `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"249
-[; ;display.c: 249:     ok = display_set_cursor(0, 1) && ok;
-[e = _ok -> -> && != -> ( _display_set_cursor (2 , -> -> 0 `i `uc -> -> 1 `i `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"250
-[; ;display.c: 250:     ok = display_write_string("FAN:") && ok;
-[e = _ok -> -> && != -> ( _display_write_string (1 :s 6C `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"251
-[; ;display.c: 251:     ok = display_write_number3(fan_speed) && ok;
-[e = _ok -> -> && != -> ( _display_write_number3 (1 -> _fan_speed `us `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"252
-[; ;display.c: 252:     ok = display_write_char('%') && ok;
-[e = _ok -> -> && != -> ( _display_write_char (1 -> -> 37 `ui `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
-"254
-[; ;display.c: 254:     return ok;
+"235
+[; ;display.c: 235:     ok = display_set_cursor(8, 0) && ok;
+[e = _ok -> -> && != -> ( _display_set_cursor (2 , -> -> 8 `i `uc -> -> 0 `i `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
+"236
+[; ;display.c: 236:     ok = display_write_char(show_setpoint ? '*' : ' ') && ok;
+[e = _ok -> -> && != -> ( _display_write_char (1 -> ? != -> _show_setpoint `i -> 0 `i : -> 42 `ui -> 32 `ui `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
+"238
+[; ;display.c: 238:     return ok;
 [e ) _ok ]
 [e $UE 543  ]
-"255
-[; ;display.c: 255: }
+"239
+[; ;display.c: 239: }
 [e :UE 543 ]
+}
+"242
+[; ;display.c: 242: _Bool display_update(uint16_t iron_temp,
+[v _display_update `(a ~T0 @X0 1 ef3`us`us`uc ]
+"245
+[; ;display.c: 245: {
+{
+[e :U _display_update ]
+"242
+[; ;display.c: 242: _Bool display_update(uint16_t iron_temp,
+[v _iron_temp `us ~T0 @X0 1 r1 ]
+"243
+[; ;display.c: 243:                     uint16_t air_temp,
+[v _air_temp `us ~T0 @X0 1 r2 ]
+"244
+[; ;display.c: 244:                     uint8_t fan_speed)
+[v _fan_speed `uc ~T0 @X0 1 r3 ]
+"245
+[; ;display.c: 245: {
+[f ]
+"246
+[; ;display.c: 246:     _Bool ok = 1;
+[v _ok `a ~T0 @X0 1 a ]
+[e = _ok -> -> 1 `i `a ]
+"248
+[; ;display.c: 248:     if (iron_temp > 999u)
+[e $ ! > -> _iron_temp `ui -> 999 `ui 546  ]
+"249
+[; ;display.c: 249:         iron_temp = 999u;
+[e = _iron_temp -> -> 999 `ui `us ]
+[e :U 546 ]
+"251
+[; ;display.c: 251:     if (air_temp > 999u)
+[e $ ! > -> _air_temp `ui -> 999 `ui 547  ]
+"252
+[; ;display.c: 252:         air_temp = 999u;
+[e = _air_temp -> -> 999 `ui `us ]
+[e :U 547 ]
+"254
+[; ;display.c: 254:     if (fan_speed > 100u)
+[e $ ! > -> _fan_speed `ui -> 100 `ui 548  ]
+"255
+[; ;display.c: 255:         fan_speed = 100u;
+[e = _fan_speed -> -> 100 `ui `uc ]
+[e :U 548 ]
+"258
+[; ;display.c: 258:     ok = display_set_cursor(0, 0) && ok;
+[e = _ok -> -> && != -> ( _display_set_cursor (2 , -> -> 0 `i `uc -> -> 0 `i `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
+"259
+[; ;display.c: 259:     ok = display_write_string("IRON:") && ok;
+[e = _ok -> -> && != -> ( _display_write_string (1 :s 2C `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
+"260
+[; ;display.c: 260:     ok = display_write_number3(iron_temp) && ok;
+[e = _ok -> -> && != -> ( _display_write_number3 (1 _iron_temp `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
+"262
+[; ;display.c: 262:     ok = display_set_cursor(9, 0) && ok;
+[e = _ok -> -> && != -> ( _display_set_cursor (2 , -> -> 9 `i `uc -> -> 0 `i `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
+"263
+[; ;display.c: 263:     ok = display_write_string("AIR:") && ok;
+[e = _ok -> -> && != -> ( _display_write_string (1 :s 4C `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
+"264
+[; ;display.c: 264:     ok = display_write_number3(air_temp) && ok;
+[e = _ok -> -> && != -> ( _display_write_number3 (1 _air_temp `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
+"267
+[; ;display.c: 267:     ok = display_set_cursor(9, 1) && ok;
+[e = _ok -> -> && != -> ( _display_set_cursor (2 , -> -> 9 `i `uc -> -> 1 `i `uc `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
+"268
+[; ;display.c: 268:     ok = display_write_string("FAN:") && ok;
+[e = _ok -> -> && != -> ( _display_write_string (1 :s 6C `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
+"269
+[; ;display.c: 269:     ok = display_write_number3(fan_speed) && ok;
+[e = _ok -> -> && != -> ( _display_write_number3 (1 -> _fan_speed `us `i -> 0 `i != -> _ok `i -> 0 `i `i `a ]
+"271
+[; ;display.c: 271:     return ok;
+[e ) _ok ]
+[e $UE 545  ]
+"272
+[; ;display.c: 272: }
+[e :UE 545 ]
 }
 [a 3C 65 73 82 58 0 ]
 [a 4C 65 73 82 58 0 ]

@@ -72,6 +72,17 @@ Version 4.0 HI-TECH Software Intermediate Code
 "4249 D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 4249: extern volatile unsigned short PWM3DC __attribute__((address(0x314)));
 [v _PWM3DC `Vus ~T0 @X0 0 e@788 ]
+"755
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 755:     struct {
+[s S45 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 :1 `uc 1 ]
+[n S45 . LATA0 LATA1 LATA2 LATA3 LATA4 LATA5 ]
+"754
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 754: typedef union {
+[u S44 `S45 1 ]
+[n S44 . . ]
+"764
+[; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 764: extern volatile LATAbits_t LATAbits __attribute__((address(0x018)));
+[v _LATAbits `VS44 ~T0 @X0 0 e@24 ]
 "111 D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h
 [; ;D:/apps/packs/Microchip/PIC16F1xxxx_DFP/1.9.163/xc8\pic\include\proc\pic16f15243.h: 111: __asm("INDF0 equ 00h");
 [; <" INDF0 equ 00h ;# ">
@@ -678,7 +689,10 @@ Version 4.0 HI-TECH Software Intermediate Code
 "23
 [; ;pwm.c: 23:     PWM3DC = permille << 6;
 [e = _PWM3DC -> << -> _permille `ui -> 6 `i `us ]
-"24
-[; ;pwm.c: 24: }
+"27
+[; ;pwm.c: 27:     LATAbits.LATA5 = (permille > 0u) ? 1u : 0u;
+[e = . . _LATAbits 0 5 -> ? > -> _permille `ui -> 0 `ui : -> 1 `ui -> 0 `ui `uc ]
+"28
+[; ;pwm.c: 28: }
 [e :UE 508 ]
 }
