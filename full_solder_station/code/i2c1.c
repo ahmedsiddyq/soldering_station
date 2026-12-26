@@ -21,13 +21,6 @@ static void I2C1_Start(void)
     while (SSP1CON2bits.SEN) { ; }
 }
 
-static void I2C1_RepeatedStart(void)
-{
-    I2C1_WaitIdle();
-    SSP1CON2bits.RSEN = 1;  // generate Restart condition (self-clears)
-    while (SSP1CON2bits.RSEN) { ; }
-}
-
 static void I2C1_Stop(void)
 {
     I2C1_WaitIdle();
@@ -42,23 +35,6 @@ static bool I2C1_PutByte(uint8_t b)
     SSP1BUF = b;
     I2C1_WaitIdle();                 // wait for the 9 clocks (8 data + ACK) to finish
     return (SSP1CON2bits.ACKSTAT == 0);  // ACKSTAT: 0 = ACK, 1 = NACK
-}
-
-// Receive one byte; ACK it if 'ackIt' is true, otherwise NAK it (used
-// to terminate a read per the I2C spec).
-static uint8_t I2C1_GetByte(bool ackIt)
-{
-    I2C1_WaitIdle();
-    SSP1CON2bits.RCEN = 1;           // enable receive mode (self-clears when byte is in)
-    while (SSP1CON2bits.RCEN) { ; }
-    uint8_t b = SSP1BUF;
-
-    I2C1_WaitIdle();
-    SSP1CON2bits.ACKDT = ackIt ? 0 : 1;  // 0 = send ACK, 1 = send NACK
-    SSP1CON2bits.ACKEN = 1;              // initiate ACK/NACK sequence (self-clears)
-    while (SSP1CON2bits.ACKEN) { ; }
-
-    return b;
 }
 
 void I2C1_Init(void)
@@ -79,42 +55,12 @@ void I2C1_Init(void)
     SSP1CON1bits.SSPEN = 1;        // enable MSSP1, pins now under module control
 }
 
-bool I2C1_Write(uint8_t addr7, const uint8_t *data, uint8_t len)
-{
-    bool ok = true;
-
-    I2C1_Start();
-    ok = I2C1_PutByte((uint8_t)(addr7 << 1) | 0u); // address + Write bit
-
-    for (uint8_t i = 0; ok && (i < len); i++) {
-        ok = I2C1_PutByte(data[i]);
-    }
-
-    I2C1_Stop();
-    return ok;
-}
-
 bool I2C1_WriteByte(uint8_t addr7, uint8_t data)
 {
-    return I2C1_Write(addr7, &data, 1);
-}
-
-bool I2C1_Read(uint8_t addr7, uint8_t *data, uint8_t len)
-{
-    if (len == 0) return false;
-
     I2C1_Start();
-    bool ok = I2C1_PutByte((uint8_t)(addr7 << 1) | 1u); // address + Read bit
-    if (!ok) {
-        I2C1_Stop();
-        return false;
-    }
-
-    for (uint8_t i = 0; i < len; i++) {
-        bool lastByte = (i == (len - 1));
-        data[i] = I2C1_GetByte(!lastByte); // ACK all but the last byte
-    }
-
+    bool ok = I2C1_PutByte((uint8_t)((addr7 << 1) | 0u));
+    if (ok)
+        ok = I2C1_PutByte(data);
     I2C1_Stop();
-    return true;
+    return ok;
 }
