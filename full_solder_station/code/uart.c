@@ -2,15 +2,16 @@
 #include "uart.h"
 #define _XTAL_FREQ 32000000UL
 
-void UART_Init(uint32_t baud)
+void UART_Init(void)
 {
     BAUD1CONbits.BRG16 = 1;   // 16-bit baud rate generator
     TX1STAbits.BRGH    = 1;   // high speed
     TX1STAbits.SYNC    = 0;   // asynchronous mode
 
-    uint32_t spbrg = (_XTAL_FREQ / (4UL * baud)) - 1;
-    SP1BRGL = (uint8_t)(spbrg & 0xFF);
-    SP1BRGH = (uint8_t)(spbrg >> 8);
+    // Fixed 9600 baud at Fosc = 32 MHz, BRGH=1 and BRG16=1.
+    // SPBRG=832 gives approximately 9604 baud (+0.04%).
+    SP1BRGL = 0x40;
+    SP1BRGH = 0x03;
 
     TX1STAbits.TX9  = 0;
     RC1STAbits.RX9  = 0;
